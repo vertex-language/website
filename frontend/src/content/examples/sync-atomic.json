@@ -1,0 +1,14 @@
+[
+ {
+  "name": "counter",
+  "title": "Count across threads without a lock",
+  "for": [
+   "AtomicUint",
+   "AtomicUint.fetchAdd",
+   "Ordering"
+  ],
+  "code": "package main\n\nimport \"thread\"\nimport { Arc } from \"sync\"\nimport { AtomicUint, Ordering } from \"sync/atomic\"\n\nfunc main() {\n    let count = Arc.new(AtomicUint.new(0))\n    var handles = vec[]\n    for _ in 0..8 {\n        let count = count.clone()\n        handles.push(thread.spawn(func() {\n            for _ in 0..1000 {\n                count.fetchAdd(1, Ordering.Relaxed)\n            }\n        }))\n    }\n    for h in handles {\n        h.join().unwrap()\n    }\n    println(\"{}\", count.load(Ordering.SeqCst))\n}",
+  "output": "8000",
+  "run": true
+ }
+]

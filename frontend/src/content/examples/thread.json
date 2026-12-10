@@ -1,0 +1,24 @@
+[
+ {
+  "name": "scope",
+  "title": "Borrow local data from threads with a scope",
+  "for": [
+   "scope",
+   "Scope.spawn"
+  ],
+  "code": "package main\n\nimport \"thread\"\n\nfunc main() {\n    let words = vec[\"alpha\", \"beta\", \"gamma\", \"delta\"]\n    let (left, right) = words.splitAt(2)\n    thread.scope(func(s) {\n        let a = s.spawn(func() { left.len() })\n        let b = s.spawn(func() { right.len() })\n        println(\"{} + {} words\", a.join().unwrap(), b.join().unwrap())\n    })\n}",
+  "output": "2 + 2 words",
+  "run": true
+ },
+ {
+  "name": "spawn",
+  "title": "Spawn threads and collect their results",
+  "for": [
+   "spawn",
+   "JoinHandle.join"
+  ],
+  "code": "package main\n\nimport \"thread\"\n\nfunc main() {\n    var handles = vec[]\n    for id in 0..4 {\n        handles.push(thread.spawn(func() -> uint64 {\n            var sum: uint64 = 0\n            for n in 0..1000 {\n                sum += (n * id) as uint64\n            }\n            sum\n        }))\n    }\n    var total: uint64 = 0\n    for h in handles {\n        total += h.join().unwrap()\n    }\n    println(\"total: {total}\")\n}",
+  "output": "total: 2997000",
+  "run": true
+ }
+]

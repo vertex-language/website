@@ -1,0 +1,25 @@
+[
+ {
+  "name": "client",
+  "title": "Connect to a server and inspect the handshake",
+  "for": [
+   "connect",
+   "ConnectionInfo"
+  ],
+  "code": "package main\n\nimport \"env\"\nimport \"tls\"\nimport { Reader, Writer } from \"io\"\n\nasync func main() -> Result<(), tls.Error> {\n    let args = env.args()\n    let addr = if args.len() > 1 { args[1].clone() } else { \"example.com:443\".toString() }\n    let host = match addr.rfind(\":\") {\n        Some(i) => string.from(&addr[0..i])\n        None => addr.clone()\n    }\n\n    var stream = tls.connect(&addr).await?\n    let info = stream.info()\n    println(\"connected to {addr}\")\n    println(\"  version:      {:?}\", info.version())\n    println(\"  cipher suite: {}\", info.cipherSuite())\n    println(\"  key exchange: {}\", info.group())\n    let leaf = &info.peerCertificates()[0]\n    println(\"  certificate:  {} (issued by {})\", leaf.subject(), leaf.issuer())\n\n    let request = format(\"GET / HTTP/1.1\\r\\nHost: {host}\\r\\nConnection: close\\r\\nUser-Agent: vertex-tls\\r\\n\\r\\n\")\n    if let Err(e) = stream.writeAll(request.asBytes()).await {\n        println(\"write failed: {e}\")\n        return Ok(())\n    }\n    var body: Vec<uint8> = Vec.new()\n    match stream.readToEnd(&mut body).await {\n        Ok(_) => {}\n        Err(e) => println(\"(read ended: {e})\")\n    }\n    let text = string.fromUtf8Lossy(body.asSlice()).intoOwned()\n    match text.find(\"\\r\\n\") {\n        Some(i) => println(\"  response:     {}\", &text[0..i])\n        None => println(\"  response:     {} bytes\", body.len())\n    }\n    Ok(())\n}",
+  "output": "",
+  "run": false
+ },
+ {
+  "name": "echo-server",
+  "title": "An echo server over TLS",
+  "for": [
+   "ServerConfig",
+   "Identity",
+   "listen"
+  ],
+  "code": "package main\n\nimport \"fs\"\nimport \"env\"\nimport \"tls\"\nimport { Reader, Writer } from \"io\"\nimport { TcpListener } from \"net\"\nimport testing from \"tls/testing\"\nimport \"task\"\n\nasync func main() -> Result<(), tls.Error> {\n    let args = env.args()\n    let addr = if args.len() > 1 { args[1].clone() } else { \"127.0.0.1:8443\".toString() }\n    let ca = testing.Authority.new()\n    let _ = fs.writeText(\"ca.pem\", &ca.certificate().toPem()).await\n    let config = tls.ServerConfig.new(ca.issue(&[\"localhost\", \"127.0.0.1\"])).withAlpn(&[\"http/1.1\"])\n\n    let listener = TcpListener.bind(addr.asStr()).await.unwrap()\n    println(\"listening on {addr} (CA in ca.pem)\")\n    loop {\n        let (tcp, peer) = listener.accept().await.unwrap()\n        let config = config.clone()\n        task.spawn(async {\n            var stream = match config.accept(tcp).await {\n                Ok(s) => s\n                Err(e) => {\n                    println(\"{peer}: handshake failed: {e}\")\n                    return\n                }\n            }\n            println(\"{peer}: {} {} alpn={:?}\", stream.info().cipherSuite(), stream.info().group(), stream.info().alpn())\n            var buf: [uint8; 4096] = [0; 4096]\n            loop {\n                let n = match stream.read(&mut buf).await {\n                    Ok(0) => break\n                    Ok(n) => n\n                    Err(e) => {\n                        println(\"{peer}: {e}\")\n                        break\n                    }\n                }\n                // Answer HTTP requests so curl gets a response.\n                if string.fromUtf8Lossy(&buf[0..n]).startsWith(\"GET \") {\n                    let _ = stream.writeAll(b\"HTTP/1.1 200 OK\\r\\nContent-Length: 13\\r\\nConnection: close\\r\\n\\r\\nhello, tls!\\r\\n\").await\n                    break\n                }\n                if stream.writeAll(&buf[0..n]).await.isErr() {\n                    break\n                }\n            }\n            let _ = stream.close().await\n        })\n    }\n}",
+  "output": "",
+  "run": false
+ }
+]

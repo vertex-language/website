@@ -1,0 +1,16 @@
+[
+ {
+  "name": "basics",
+  "title": "Work with operations that can fail",
+  "for": [
+   "Result",
+   "Result.map",
+   "Result.mapErr",
+   "Result.unwrapOr",
+   "Result.andThen"
+  ],
+  "code": "package main\n\nfunc parsePort(s: &string) -> Result<uint16, string> {\n    s.parse().mapErr(func(_) { format(\"{s:?} isn't a port\") })\n}\n\nfunc main() {\n    println(\"{:?}\", parsePort(\"8080\"))\n    println(\"{:?}\", parsePort(\"http\"))\n    println(\"{}\", parsePort(\"oops\").unwrapOr(80))\n\n    let doubled = parsePort(\"1000\").map(func(p) { p * 2 })\n    println(\"{:?}\", doubled)\n\n    let checked = parsePort(\"80\").andThen(func(p) {\n        if p < 1024 { Err(\"needs root\".toString()) } else { Ok(p) }\n    })\n    println(\"{:?}\", checked)\n}",
+  "output": "Ok(8080)\nErr(\"\\\"http\\\" isn't a port\")\n80\nOk(2000)\nErr(\"needs root\")",
+  "run": true
+ }
+]

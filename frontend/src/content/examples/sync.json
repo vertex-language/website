@@ -1,0 +1,37 @@
+[
+ {
+  "name": "mutex",
+  "title": "Share a counter between threads",
+  "for": [
+   "Arc",
+   "Mutex",
+   "Mutex.lock"
+  ],
+  "code": "package main\n\nimport \"thread\"\nimport { Arc, Mutex } from \"sync\"\n\nfunc main() {\n    let total = Arc.new(Mutex.new(0))\n    var handles = vec[]\n    for _ in 0..4 {\n        let total = total.clone()\n        handles.push(thread.spawn(func() {\n            for _ in 0..25 {\n                *total.lock() += 1\n            }\n        }))\n    }\n    for h in handles {\n        h.join().unwrap()\n    }\n    println(\"{}\", *total.lock())\n}",
+  "output": "100",
+  "run": true
+ },
+ {
+  "name": "oncelock",
+  "title": "Initialize a value once",
+  "for": [
+   "OnceLock",
+   "OnceLock.getOrInit"
+  ],
+  "code": "package main\n\nimport { OnceLock } from \"sync\"\n\nfunc main() {\n    let cell: OnceLock<string> = OnceLock.new()\n    let first = cell.getOrInit(func() { \"computed once\".toString() })\n    println(\"{first}\")\n    let second = cell.getOrInit(func() { \"never runs\".toString() })\n    println(\"{second}\")\n}",
+  "output": "computed once\ncomputed once",
+  "run": true
+ },
+ {
+  "name": "rwlock",
+  "title": "Many readers, one writer",
+  "for": [
+   "RwLock",
+   "RwLock.read",
+   "RwLock.write"
+  ],
+  "code": "package main\n\nimport { RwLock } from \"sync\"\n\nfunc main() {\n    let config = RwLock.new(vec[\"debug=false\"])\n    {\n        let r1 = config.read()\n        let r2 = config.read()\n        println(\"two readers see {} setting(s)\", r1.len() + r2.len() - r1.len())\n    }\n    config.write().push(\"port=8080\")\n    println(\"now {} settings\", config.read().len())\n}",
+  "output": "two readers see 1 setting(s)\nnow 2 settings",
+  "run": true
+ }
+]

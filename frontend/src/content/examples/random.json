@@ -1,0 +1,15 @@
+[
+ {
+  "name": "basics",
+  "title": "Random numbers, choices and shuffles",
+  "for": [
+   "int",
+   "choice",
+   "shuffle",
+   "Seeded"
+  ],
+  "code": "package main\n\nimport \"random\"\nimport { Seeded } from \"random\"\n\nfunc main() {\n    let roll = random.int(1..7)\n    println(\"rolled a number from 1 to 6: {}\", roll >= 1 && roll <= 6)\n\n    // A seeded generator gives the same sequence every run.\n    var rng = Seeded.new(42)\n    var cards = vec[\"A\", \"K\", \"Q\", \"J\"]\n    rng.shuffle(&mut cards)\n    println(\"{:?}\", cards)\n}",
+  "output": "rolled a number from 1 to 6: true\n[\"K\", \"A\", \"Q\", \"J\"]",
+  "run": true
+ }
+]

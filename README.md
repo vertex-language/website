@@ -1,6 +1,6 @@
-# Vertex Documentation Website
+# Vertex website
 
-The open source documentation website for [Vertex](https://github.com/vertex-language). It is a read-only site that introduces the language, its packages, and its SDKs.
+The website for [Vertex](https://github.com/vertex-language): the home page, the docs and grammar, the language tour, the package reference, and the Obsidian backend's docs. [DESIGN.md](DESIGN.md) describes its type, colour, layout and writing style.
 
 ## Layout
 
@@ -8,7 +8,6 @@ The open source documentation website for [Vertex](https://github.com/vertex-lan
 | --- | --- |
 | `frontend/` | The site: a React and TypeScript single-page app built with Vite |
 | `backend/` | A small Go HTTP server that serves the compiled bundle |
-| `docs-src/` | Markdown sources for the language docs |
 
 ## Run locally
 
@@ -39,7 +38,35 @@ The image listens on port 8080 and honors `$PORT`, so it runs on Cloud Run as-is
 
 ## Editing the docs
 
-The language docs are Markdown in `docs-src/`. After editing, run `npm run docs` in `frontend/` to compile every example with `vsc` and regenerate the pages. This needs the `vsc` compiler on your `PATH`.
+Each docs page is a Markdown file in `frontend/src/content/docs/`. Its `# Title` and first paragraph become the page's title and lead, and its `##` headings fill "On this page". `frontend/src/content/docs.ts` sets the order and groups that the sidebar and section tabs show.
+
+Code samples come from [`vertex/docs/snippets`](https://github.com/vertex-language/vertex/tree/main/docs/snippets), which are checked to build and run. A fence written as ` ```snippet:hello ` shows `hello.vs`. To pick up changes to the snippets, regenerate `frontend/src/content/snippets.ts` from them rather than editing it by hand.
+
+## Generated content
+
+Some of the site is generated from the other repositories. Run these from this folder, with `vertex`, `obsidian`, `http`, `tls` and `crypto` checked out beside it:
+
+| Command | Writes | From |
+| --- | --- | --- |
+| `node scripts/gen-api.mjs --vertex ../vertex --module http=../http --module tls=../tls --module crypto=../crypto` | `frontend/src/content/api/` | The public API of the standard library and the official modules |
+| `node scripts/check-examples.mjs` | `frontend/src/content/examples/` | `examples/<package>/*.vs`, built and run with the installed `vertex` |
+| `node scripts/gen-grammar.mjs` | `frontend/src/content/docs/grammar-*.md` | `vertex/src/doc/reference/grammar.md` |
+| `node scripts/gen-art.mjs` | `frontend/public/art/` | Nothing: the artwork is rendered from code |
+
+### Package examples
+
+Each example is a whole program in `examples/<package>/<name>.vs`, where `<package>` is the package name with `/` written as `-` (`encoding-hex`). It starts with a header:
+
+```vertex
+// title: Write a file and read it back
+// for: writeTextBlocking, readTextBlocking
+// run: build
+package main
+```
+
+`for` names the functions, types or `Type.method`s the example sits under on the package page; without it, the example goes in the page's Examples section. `run: build` checks that it compiles without running it, for servers and code that needs the network. `check-examples.mjs` fails if any example doesn't build, and warns about a `for` name the page doesn't have.
+
+The Obsidian pages are Markdown in `frontend/src/content/obsidian/`.
 
 ## License
 

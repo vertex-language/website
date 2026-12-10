@@ -1,0 +1,15 @@
+[
+ {
+  "name": "join",
+  "title": "Build and take apart paths",
+  "for": [
+   "Path",
+   "Path.join",
+   "Path.fileName",
+   "Path.parent"
+  ],
+  "code": "package main\n\nimport { Path } from \"path\"\n\nfunc main() {\n    let dir = Path.from(\"/home/ada/projects\")\n    let file = dir.join(\"vertex\").join(\"main.vs\")\n    println(\"{}\", file.asStr())\n    println(\"name: {}\", file.fileName().unwrapOr(\"?\"))\n    println(\"stem: {}\", file.fileStem().unwrapOr(\"?\"))\n    println(\"parent: {}\", file.parent().unwrapOr(\"?\"))\n    println(\"absolute: {}\", file.isAbsolute())\n}",
+  "output": "/home/ada/projects/vertex/main.vs\nname: main.vs\nstem: main\nparent: /home/ada/projects/vertex\nabsolute: true",
+  "run": true
+ }
+]

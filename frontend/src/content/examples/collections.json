@@ -1,0 +1,26 @@
+[
+ {
+  "name": "hashmap",
+  "title": "Count words with a HashMap",
+  "for": [
+   "HashMap",
+   "HashMap.entry",
+   "HashMap.get"
+  ],
+  "code": "package main\n\nimport { HashMap } from \"collections\"\n\nfunc main() {\n    var counts = HashMap.new()\n    for word in \"the cat and the hat and the bat\".split(\" \") {\n        *counts.entry(word).orInsert(0) += 1\n    }\n    println(\"the: {}\", counts.get(&\"the\").unwrap())\n    println(\"cat: {}\", counts.get(&\"cat\").unwrap())\n    println(\"dog: {:?}\", counts.get(&\"dog\"))\n}",
+  "output": "the: 3\ncat: 1\ndog: None",
+  "run": true
+ },
+ {
+  "name": "hashset",
+  "title": "Keep unique values with a HashSet",
+  "for": [
+   "HashSet",
+   "HashSet.insert",
+   "HashSet.contains"
+  ],
+  "code": "package main\n\nimport { HashSet } from \"collections\"\n\nfunc main() {\n    var seen = HashSet.new()\n    for n in vec[3, 1, 3, 2, 1] {\n        if !seen.insert(n) {\n            println(\"{n} again\")\n        }\n    }\n    println(\"{} unique, has 2: {}\", seen.len(), seen.contains(&2))\n}",
+  "output": "3 again\n1 again\n3 unique, has 2: true",
+  "run": true
+ }
+]

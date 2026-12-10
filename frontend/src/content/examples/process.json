@@ -1,0 +1,14 @@
+[
+ {
+  "name": "command",
+  "title": "Run another program and capture its output",
+  "for": [
+   "Command",
+   "Command.outputBlocking",
+   "ExitStatus"
+  ],
+  "code": "package main\n\nimport \"io\"\nimport { Command } from \"process\"\n\nfunc main() -> io.Result<()> {\n    let out = Command.new(\"echo\").arg(\"hello from a child process\").outputBlocking()?\n    print(\"{}\", String.fromUtf8(out.stdout).unwrap())\n    println(\"success: {}\", out.status.success())\n    Ok(())\n}",
+  "output": "hello from a child process\nsuccess: true",
+  "run": true
+ }
+]

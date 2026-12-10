@@ -1,0 +1,26 @@
+[
+ {
+  "name": "hash",
+  "title": "Hash data with SHA-256, SHA3-256 and BLAKE3",
+  "for": [
+   "Sha256",
+   "Sha256.hash",
+   "Blake3"
+  ],
+  "code": "package main\n\nimport \"env\"\nimport { Sha256, Sha3_256, Blake3 } from \"crypto\"\n\nfunc main() {\n    let args = env.args()\n    let inputs = if args.len() > 1 { args[1..].toVec() } else { vec[\"hello\".toString()] }\n    for input in &inputs {\n        let data = input.asBytes()\n        println(\"{input:?}\")\n        println(\"  sha256    {}\", Sha256.hash(data))\n        println(\"  sha3-256  {}\", Sha3_256.hash(data))\n        println(\"  blake3    {}\", Blake3.hash(data))\n    }\n\n    // Streaming gives the same digest as one-shot, compared in constant time.\n    var hasher = Sha256.new()\n    hasher.update(b\"hel\")\n    hasher.update(b\"lo\")\n    assert(hasher.finalize() == Sha256.hash(b\"hello\"))\n}",
+  "output": "\"hello\"\n  sha256    2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\n  sha3-256  3338be694f50c5f338814986cdf0686453a888b84f424d792af4b9202398f392\n  blake3    ea8f163db38682925e4491c5e58d4bb3506ef8c14eb78a86e908c5624a67200f",
+  "run": true
+ },
+ {
+  "name": "seal",
+  "title": "Encrypt and decrypt with a key",
+  "for": [
+   "sealBox",
+   "unbox",
+   "Aes256Gcm"
+  ],
+  "code": "package main\n\nimport { Aes256Gcm, SymmetricKey, sealBox, unbox } from \"crypto\"\nimport \"crypto\"\nimport \"random\"\n\nfunc main() -> Result<(), crypto.Error> {\n    let key = SymmetricKey.generate(32)?\n\n    let sealed = sealBox(&key, b\"top secret payload\")?\n    let opened = unbox(&key, sealed.asSlice())?\n    println(\"sealBox: {} bytes sealed, opened {:?}\", sealed.len(), string.fromUtf8(opened.asSlice().toVec()).unwrap())\n\n    let aead = Aes256Gcm.fromKey(&key)?\n    var nonce: [uint8; 12] = [0; 12]\n    random.fill(&mut nonce)\n    var ciphertext = aead.seal(&nonce, b\"secret message\", b\"header v1\")\n    let plain = aead.open(&nonce, ciphertext.asSlice(), b\"header v1\")?\n    println(\"aes-256-gcm: opened {:?}\", string.fromUtf8(plain.asSlice().toVec()).unwrap())\n\n    // Any change to the ciphertext or the associated data fails to open.\n    ciphertext[0] ^= 1\n    match aead.open(&nonce, ciphertext.asSlice(), b\"header v1\") {\n        Ok(_) => println(\"tampered ciphertext opened (unexpected)\")\n        Err(e) => println(\"tampered ciphertext: {e}\")\n    }\n    Ok(())\n}",
+  "output": "sealBox: 59 bytes sealed, opened \"top secret payload\"\naes-256-gcm: opened \"secret message\"\ntampered ciphertext: crypto: verification failed",
+  "run": true
+ }
+]

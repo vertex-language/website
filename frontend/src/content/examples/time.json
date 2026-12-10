@@ -1,0 +1,26 @@
+[
+ {
+  "name": "duration",
+  "title": "Measure how long something takes",
+  "for": [
+   "Instant",
+   "Duration",
+   "sleepBlocking"
+  ],
+  "code": "package main\n\nimport \"time\"\nimport { Duration, Instant } from \"time\"\n\nfunc main() {\n    let start = Instant.now()\n    time.sleepBlocking(Duration.fromMillis(120))\n    let took = start.elapsed()\n    println(\"slept for at least 120ms: {}\", took >= Duration.fromMillis(120))\n\n    let timeout = Duration.fromSecs(90)\n    println(\"{} seconds is {} minutes\", timeout.asSecs(), timeout.asSecs() / 60)\n}",
+  "output": "slept for at least 120ms: true\n90 seconds is 1 minutes",
+  "run": true
+ },
+ {
+  "name": "interval",
+  "title": "Tick on a fixed schedule",
+  "for": [
+   "interval",
+   "Interval.tick",
+   "sleep"
+  ],
+  "code": "package main\n\nimport \"time\"\nimport { Duration } from \"time\"\n\nasync func main() {\n    var ticker = time.interval(Duration.fromMillis(50))\n    for i in 0..3 {\n        ticker.tick().await\n        println(\"tick {i}\")\n    }\n    time.sleep(Duration.fromMillis(10)).await\n    println(\"done\")\n}",
+  "output": "tick 0\ntick 1\ntick 2\ndone",
+  "run": true
+ }
+]

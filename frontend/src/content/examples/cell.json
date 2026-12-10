@@ -1,0 +1,14 @@
+[
+ {
+  "name": "refcell",
+  "title": "Change a value behind a shared reference",
+  "for": [
+   "Cell",
+   "RefCell",
+   "RefCell.borrowMut"
+  ],
+  "code": "package main\n\nimport { Cell, RefCell } from \"cell\"\n\nfunc main() {\n    let hits = Cell.new(0)\n    hits.set(hits.get() + 1)\n    println(\"hits: {}\", hits.get())\n\n    let log = RefCell.new(vec[])\n    log.borrowMut().push(\"started\")\n    log.borrowMut().push(\"stopped\")\n    println(\"{:?}\", log.borrow())\n}",
+  "output": "hits: 1\n[\"started\", \"stopped\"]",
+  "run": true
+ }
+]

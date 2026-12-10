@@ -1,0 +1,14 @@
+[
+ {
+  "name": "shared",
+  "title": "Share a value inside one thread",
+  "for": [
+   "Rc",
+   "Rc.strongCount",
+   "Weak"
+  ],
+  "code": "package main\n\nimport { Rc } from \"rc\"\n\nfunc main() {\n    let config = Rc.new(vec[\"debug\", \"verbose\"])\n    let a = config.clone()\n    let b = config.clone()\n    println(\"{} owners\", Rc.strongCount(&config))\n    drop(a)\n    drop(b)\n    println(\"{} owner\", Rc.strongCount(&config))\n}",
+  "output": "3 owners\n1 owner",
+  "run": true
+ }
+]

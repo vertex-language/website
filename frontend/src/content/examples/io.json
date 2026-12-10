@@ -1,0 +1,25 @@
+[
+ {
+  "name": "buffered",
+  "title": "Read a file line by line",
+  "for": [
+   "BufReader",
+   "BufReader.linesBlocking"
+  ],
+  "code": "package main\n\nimport \"fs\"\nimport \"io\"\nimport { File } from \"fs\"\nimport { BufReader } from \"io\"\n\nfunc main() -> io.Result<()> {\n    fs.writeTextBlocking(\"log.txt\", \"INFO start\\nWARN disk 91%\\nINFO done\\n\")?\n    let reader = BufReader.new(File.openBlocking(\"log.txt\")?)\n    for line in reader.linesBlocking() {\n        let line = line?\n        if line.startsWith(\"WARN\") {\n            println(\"{line}\")\n        }\n    }\n    fs.removeFileBlocking(\"log.txt\")?\n    Ok(())\n}",
+  "output": "WARN disk 91%",
+  "run": true
+ },
+ {
+  "name": "errors",
+  "title": "Inspect what went wrong",
+  "for": [
+   "Error",
+   "ErrorKind",
+   "Error.kind"
+  ],
+  "code": "package main\n\nimport \"fs\"\nimport { ErrorKind } from \"io\"\n\nfunc main() {\n    match fs.readTextBlocking(\"does-not-exist.txt\") {\n        Ok(_) => println(\"found it\")\n        Err(e) if e.kind() == ErrorKind.NotFound => println(\"no such file\")\n        Err(e) => println(\"other error: {e}\")\n    }\n}",
+  "output": "no such file",
+  "run": true
+ }
+]

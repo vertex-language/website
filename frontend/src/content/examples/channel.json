@@ -1,0 +1,26 @@
+[
+ {
+  "name": "async",
+  "title": "A bounded channel between tasks",
+  "for": [
+   "bounded",
+   "Sender.send",
+   "Receiver.recv"
+  ],
+  "code": "package main\n\nimport \"channel\"\nimport \"task\"\nimport { Sender } from \"channel\"\n\nasync func produce(tx: Sender<&static string>) {\n    for word in vec[\"one\", \"two\", \"three\"] {\n        tx.send(word).await.unwrap()\n    }\n}\n\nasync func main() {\n    let (tx, rx) = channel.bounded(2)\n    let producer = task.spawn(produce(tx))\n    for _ in 0..3 {\n        println(\"{}\", rx.recv().await.unwrap())\n    }\n    producer.await\n}",
+  "output": "one\ntwo\nthree",
+  "run": true
+ },
+ {
+  "name": "threads",
+  "title": "Send values from one thread to another",
+  "for": [
+   "unbounded",
+   "Sender.sendBlocking",
+   "Receiver.recvBlocking"
+  ],
+  "code": "package main\n\nimport \"channel\"\nimport \"thread\"\n\nfunc main() {\n    let (tx, rx) = channel.unbounded()\n    let producer = thread.spawn(func() {\n        for n in 1..4 {\n            tx.sendBlocking(n * 10).unwrap()\n        }\n    })\n    for _ in 0..3 {\n        println(\"got {}\", rx.recvBlocking().unwrap())\n    }\n    producer.join().unwrap()\n}",
+  "output": "got 10\ngot 20\ngot 30",
+  "run": true
+ }
+]

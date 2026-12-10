@@ -1,0 +1,10 @@
+[
+ {
+  "name": "search",
+  "title": "Search, split and trim text",
+  "for": [],
+  "code": "package main\n\nfunc main() {\n    let line = \"  name = Ada Lovelace  \"\n    let trimmed = line.trim()\n    println(\"{trimmed:?}\")\n\n    if let Some((key, value)) = trimmed.splitOnce(\" = \") {\n        println(\"key: {key}, value: {value}\")\n    }\n    println(\"starts with name: {}\", trimmed.startsWith(\"name\"))\n    println(\"contains Ada: {}\", trimmed.contains(\"Ada\"))\n\n    let csv = \"red,green,blue\"\n    let parts: Vec<&string> = csv.split(\",\").collect()\n    println(\"{:?}\", parts)\n    println(\"{}\", csv.replace(\",\", \" | \"))\n}",
+  "output": "\"name = Ada Lovelace\"\nkey: name, value: Ada Lovelace\nstarts with name: true\ncontains Ada: true\n[\"red\", \"green\", \"blue\"]\nred | green | blue",
+  "run": true
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "name": "build",
+  "title": "Build and change strings",
+  "for": [
+   "String",
+   "String.pushStr",
+   "String.insert"
+  ],
+  "code": "package main\n\nfunc main() {\n    var s = String.new()\n    s.pushStr(\"hello\")\n    s.push(' ')\n    s.pushStr(\"world\")\n    println(\"{s} ({} bytes)\", s.len())\n\n    s.insert(0, '>')\n    s.truncate(6)\n    println(\"{s}\")\n    println(\"{}\", \"ab\".repeat(3))\n    println(\"{}\", \"Hello Vertex\".toUppercase())\n}",
+  "output": "hello world (11 bytes)\n>hello\nababab\nHELLO VERTEX",
+  "run": true
+ },
+ {
+  "name": "convert",
+  "title": "Turn bytes and values into text",
+  "for": [
+   "String.fromUtf8",
+   "ToString"
+  ],
+  "code": "package main\n\nfunc main() {\n    let bytes = vec[104, 105]\n    match String.fromUtf8(bytes) {\n        Ok(text) => println(\"decoded {text:?}\")\n        Err(e) => println(\"not UTF-8: {e}\")\n    }\n    let n = 42.toString()\n    println(\"{n} has {} digits\", n.len())\n}",
+  "output": "decoded \"hi\"\n42 has 2 digits",
+  "run": true
+ }
+]

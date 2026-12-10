@@ -1,0 +1,15 @@
+[
+ {
+  "name": "order",
+  "title": "Compare, clamp and sort by key",
+  "for": [
+   "max",
+   "clamp",
+   "Ordering",
+   "Reverse"
+  ],
+  "code": "package main\n\nimport \"cmp\"\nimport { Reverse } from \"cmp\"\n\nfunc main() {\n    println(\"{}\", cmp.max(3, 9))\n    println(\"{}\", cmp.clamp(150, 0, 100))\n    println(\"{:?}\", 2.cmp(&5))\n\n    var scores = vec[(\"ada\", 92), (\"bo\", 78), (\"cy\", 85)]\n    scores.sortByKey(func(s) { Reverse { value: s.1 } })\n    println(\"{:?}\", scores)\n}",
+  "output": "9\n100\nLess\n[(\"ada\", 92), (\"cy\", 85), (\"bo\", 78)]",
+  "run": true
+ }
+]

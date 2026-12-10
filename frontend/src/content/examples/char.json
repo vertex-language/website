@@ -1,0 +1,12 @@
+[
+ {
+  "name": "classify",
+  "title": "Inspect characters",
+  "for": [
+   "char"
+  ],
+  "code": "package main\n\nfunc main() {\n    for c in \"Vx 9é!\".chars() {\n        println(\"{c:?}: alphabetic {}, digit {}, upper {}\", c.isAlphabetic(), c.isDigit(10), c.isUppercase())\n    }\n    println(\"{:?}\", '7'.toDigit(10))\n    println(\"{}\", 'é'.lenUtf8())\n}",
+  "output": "'V': alphabetic true, digit false, upper true\n'x': alphabetic true, digit false, upper false\n' ': alphabetic false, digit false, upper false\n'9': alphabetic false, digit true, upper false\n'é': alphabetic true, digit false, upper false\n'!': alphabetic false, digit false, upper false\nSome(7)\n2",
+  "run": true
+ }
+]

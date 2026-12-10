@@ -1,0 +1,196 @@
+:root {
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
+
+  --gray-0: #fff;
+  --gray-50: #f9f9f9;
+  --gray-75: #f3f3f3;
+  --gray-100: #e8e8e8;
+  --gray-200: #cdcdcd;
+  --gray-300: #afafaf;
+  --gray-400: #8f8f8f;
+  --gray-500: #5d5d5d;
+  --gray-600: #414141;
+  --gray-700: #303030;
+  --gray-800: #212121;
+  --gray-900: #181818;
+  --black: #000;
+
+  --text: #0d0d0d;
+  --text-body: #282828;
+  --text-heading: #181818;
+  --text-secondary: #5d5d5d;
+  --text-tertiary: #8f8f8f;
+  --border: rgba(0, 0, 0, 0.1);
+  --hover: rgba(0, 0, 0, 0.04);
+  --active: rgba(0, 0, 0, 0.07);
+
+  /* Code: the GitHub light palette the developer docs use */
+  --tok-keyword: #d73a49;
+  --tok-string: #032f62;
+  --tok-number: #005cc5;
+  --tok-comment: #6a737d;
+  --tok-type: #6f42c1;
+  --tok-func: #005cc5;
+  --tok-attr: #e36209;
+  --tok-plain: #24292e;
+
+  --header-h: 64px;
+  --tabs-h: 48px;
+  --page-max: 1440px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: calc(var(--header-h) + var(--tabs-h) + 24px);
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+pre,
+figure,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons: pills, as everywhere in the system */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 16px;
+}
+
+.btn-primary {
+  background: #000;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--gray-700);
+}
+
+.btn-secondary {
+  background: var(--hover);
+  color: #000;
+}
+
+.btn-secondary:hover {
+  background: var(--active);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: #000;
+}
+
+.btn-outline:hover {
+  background: var(--hover);
+}
+
+.btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Tokens for highlighted code */
+.tok-keyword { color: var(--tok-keyword); }
+.tok-string { color: var(--tok-string); }
+.tok-number { color: var(--tok-number); }
+.tok-comment { color: var(--tok-comment); }
+.tok-type { color: var(--tok-type); }
+.tok-func { color: var(--tok-func); }
+.tok-attr { color: var(--tok-attr); }
+.tok-prompt { color: var(--gray-300); user-select: none; }
+.tok-command { color: var(--tok-func); }

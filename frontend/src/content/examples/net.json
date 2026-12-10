@@ -1,0 +1,26 @@
+[
+ {
+  "name": "address",
+  "title": "Parse and check IP addresses",
+  "for": [
+   "IpAddress",
+   "Ipv4Address",
+   "SocketAddress",
+   "IpPrefix"
+  ],
+  "code": "package main\n\nimport { IpAddress, IpPrefix, SocketAddress } from \"net\"\n\nfunc main() {\n    let ip: IpAddress = \"192.168.1.20\".parse().unwrap()\n    println(\"{ip}: private {}, loopback {}\", ip.isPrivate(), ip.isLoopback())\n\n    let addr: SocketAddress = \"[::1]:8080\".parse().unwrap()\n    println(\"{} on port {}, v6: {}\", addr.ip(), addr.port(), addr.isV6())\n\n    let lan: IpPrefix = \"192.168.0.0/16\".parse().unwrap()\n    println(\"{lan} contains {ip}: {}\", lan.contains(&ip))\n}",
+  "output": "192.168.1.20: private true, loopback false\n::1 on port 8080, v6: true\n192.168.0.0/16 contains 192.168.1.20: true",
+  "run": true
+ },
+ {
+  "name": "tcp",
+  "title": "A TCP echo server",
+  "for": [
+   "TcpListener",
+   "TcpStream"
+  ],
+  "code": "package main\n\nimport \"io\"\nimport \"task\"\nimport { TcpListener, TcpStream } from \"net\"\nimport { Reader, Writer } from \"io\"\n\nasync func echo(var stream: TcpStream) -> io.Result<()> {\n    var buf = [0u8; 1024]\n    loop {\n        let n = stream.read(&mut buf).await?\n        if n == 0 {\n            return Ok(())\n        }\n        stream.writeAll(&buf[..n]).await?\n    }\n}\n\nasync func main() -> io.Result<()> {\n    let listener = TcpListener.bind(\"127.0.0.1:7000\").await?\n    println(\"echo server on {}\", listener.localAddress()?)\n    loop {\n        let (stream, peer) = listener.accept().await?\n        println(\"connection from {peer}\")\n        task.spawn(echo(stream))\n    }\n}",
+  "output": "",
+  "run": false
+ }
+]

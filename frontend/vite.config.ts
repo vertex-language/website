@@ -8,6 +8,13 @@ export default defineConfig({
     // Single-page app — all routes serve index.html
     rollupOptions: {
       input: 'index.html',
+      output: {
+        // Libraries change less often than the site, so they cache separately.
+        manualChunks(id) {
+          if (id.includes('node_modules/react-markdown') || id.includes('node_modules/remark') || id.includes('node_modules/micromark') || id.includes('node_modules/mdast') || id.includes('node_modules/hast') || id.includes('node_modules/unified')) return 'markdown'
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react'
+        },
+      },
     },
   },
   server: {

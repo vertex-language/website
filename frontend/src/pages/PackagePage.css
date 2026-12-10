@@ -1,0 +1,272 @@
+.docs-side-link.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.api-article {
+  max-width: 820px;
+}
+
+.api-title {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.api-loading {
+  margin-top: 32px;
+  color: var(--text-tertiary);
+}
+
+.api-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.api-overview > .prose {
+  margin-top: 8px;
+}
+
+.api-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.api-section {
+  margin-top: 56px;
+}
+
+.api-section-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+}
+
+.api-section-types {
+  margin-bottom: 8px;
+}
+
+.api-doc {
+  margin-top: 12px;
+}
+
+.api-doc > :first-child {
+  margin-top: 0;
+}
+
+/* One function or method */
+.api-item {
+  padding: 28px 0 4px;
+}
+
+.api-item + .api-item {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.api-item-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.api-item-heading a {
+  min-width: 0;
+}
+
+.api-item-heading code,
+.api-type-heading code {
+  overflow-wrap: anywhere;
+}
+
+.api-item-heading code {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--text-heading);
+}
+
+.api-item-heading a:hover code {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.api-badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--gray-75);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.api-sig {
+  overflow-x: auto;
+  padding: 12px 16px;
+  border: 0.5px solid rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  background: var(--gray-50);
+  font-size: 13.5px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--tok-plain);
+}
+
+/* A type */
+.api-type {
+  padding-top: 48px;
+}
+
+.api-type-heading {
+  margin-bottom: 12px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.api-type-heading a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.api-type-heading code {
+  font-size: 21px;
+  color: var(--text-heading);
+}
+
+.api-kind {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.api-note {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+.api-traits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.api-traits-label {
+  margin-right: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.api-chip {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--gray-75);
+  font-size: 12px;
+  color: var(--text-body);
+}
+
+.api-block {
+  margin-top: 24px;
+}
+
+.api-block-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-heading);
+}
+
+.api-table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.api-table td {
+  padding: 10px 16px 10px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-body);
+}
+
+.api-table td p {
+  margin: 0;
+}
+
+.api-table code {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.api-type-ref {
+  color: var(--tok-plain);
+}
+
+/* Examples */
+.api-example {
+  margin: 20px 0 8px;
+}
+
+.api-example .code-block {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.api-example-output {
+  padding: 10px 16px 12px;
+  border: 0.5px solid rgba(0, 0, 0, 0.05);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.api-example-output-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.api-example-output pre {
+  overflow-x: auto;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-body);
+  white-space: pre-wrap;
+}
+
+.api-example:not(:has(.api-example-output)) .code-block {
+  border-radius: 8px;
+}
+
+.card-title-code {
+  font-size: 15px;
+}
+
+.toc-sub a {
+  padding-left: 20px;
+}

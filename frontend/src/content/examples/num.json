@@ -1,0 +1,12 @@
+[
+ {
+  "name": "parse",
+  "title": "Parse numbers and do checked math",
+  "for": [
+   "int32"
+  ],
+  "code": "package main\n\nfunc main() {\n    let n: int32 = \"1234\".parse().unwrap()\n    println(\"{}\", n + 1)\n\n    let bad: Result<int32, _> = \"12ab\".parse()\n    println(\"{:?}\", bad.isErr())\n\n    println(\"{:?}\", int32.MAX.checkedAdd(1))\n    println(\"{}\", int32.MAX.saturatingAdd(1))\n    println(\"{}\", 250u8.wrappingAdd(10))\n    println(\"{:.4}\", 2.0f64.sqrt())\n    println(\"{}\", (-7i32).abs().pow(2))\n}",
+  "output": "1235\ntrue\nNone\n2147483647\n4\n1.4142\n49",
+  "run": true
+ }
+]

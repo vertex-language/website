@@ -1,0 +1,13 @@
+[
+ {
+  "name": "exchange",
+  "title": "Agree on a shared secret",
+  "for": [
+   "PrivateKey.sharedSecret",
+   "PrivateKey.generate"
+  ],
+  "code": "package main\n\nimport \"crypto\"\nimport { Sha256, X25519MlKem768 } from \"crypto\"\nimport x25519 from \"crypto/x25519\"\nimport hybrid from \"crypto/hybrid\"\n\nfunc main() -> Result<(), crypto.Error> {\n    let alice = x25519.PrivateKey.generate()\n    let bob = x25519.PrivateKey.generate()\n    let aliceSecret = alice.sharedSecret(&bob.publicKey())?\n    let bobSecret = bob.sharedSecret(&alice.publicKey())?\n    let aliceKey = aliceSecret.deriveKey<Sha256>(b\"salt\", b\"session key\", 32)?\n    let bobKey = bobSecret.deriveKey<Sha256>(b\"salt\", b\"session key\", 32)?\n    println(\"x25519: both sides derived the same key: {}\", aliceKey == bobKey)\n\n    let receiver = hybrid.PrivateKey<X25519MlKem768>.generate()\n    let (senderSecret, ciphertext) = receiver.publicKey().encapsulate()\n    let receiverSecret = receiver.decapsulate(ciphertext.asSlice())?\n    println(\"x25519mlkem768: {} byte ciphertext, same secret: {}\", ciphertext.len(), senderSecret == receiverSecret)\n    Ok(())\n}",
+  "output": "x25519: both sides derived the same key: true\nx25519mlkem768: 1120 byte ciphertext, same secret: true",
+  "run": true
+ }
+]

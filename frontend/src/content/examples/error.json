@@ -1,0 +1,13 @@
+[
+ {
+  "name": "custom",
+  "title": "Define an error type",
+  "for": [
+   "Error",
+   "AnyError"
+  ],
+  "code": "package main\n\nimport \"error\"\nimport \"fmt\"\nimport { AnyError } from \"error\"\n\n@derive(Debug)\nenum ConfigError {\n    Missing(string)\n    Invalid { key: string; value: string }\n}\n\nimplement fmt.Display for ConfigError {\n    func fmt(&self, f: &mut fmt.Formatter) -> fmt.Result {\n        match self {\n            ConfigError.Missing(key) => write(f, \"missing key {key}\")\n            ConfigError.Invalid { key, value } => write(f, \"{key} can't be {value:?}\")\n        }\n    }\n}\n\nimplement error.Error for ConfigError {}\n\nfunc load() -> Result<(), AnyError> {\n    Err(AnyError.new(ConfigError.Invalid { key: \"port\".toString(), value: \"abc\".toString() }))\n}\n\nfunc main() {\n    if let Err(e) = load() {\n        println(\"error: {e}\")\n        println(\"is a ConfigError: {}\", e.is<ConfigError>())\n    }\n}",
+  "output": "error: port can't be \"abc\"\nis a ConfigError: true",
+  "run": true
+ }
+]

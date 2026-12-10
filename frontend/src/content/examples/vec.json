@@ -1,0 +1,16 @@
+[
+ {
+  "name": "basics",
+  "title": "Add, remove and sort items",
+  "for": [
+   "Vec",
+   "Vec.push",
+   "Vec.pop",
+   "Vec.retain",
+   "Vec.insert"
+  ],
+  "code": "package main\n\nfunc main() {\n    var queue = vec[\"write docs\", \"fix bug\"]\n    queue.push(\"ship release\")\n    queue.insert(0, \"review PR\")\n    println(\"{:?}\", queue)\n\n    let last = queue.pop()\n    println(\"popped {:?}, {} left\", last, queue.len())\n\n    queue.retain(func(task) { !task.contains(\"bug\") })\n    queue.sort()\n    println(\"{:?}\", queue)\n\n    var nums = vec[5, 3, 5, 1, 3]\n    nums.sort()\n    nums.dedup()\n    println(\"{:?}\", nums)\n}",
+  "output": "[\"review PR\", \"write docs\", \"fix bug\", \"ship release\"]\npopped Some(\"ship release\"), 3 left\n[\"review PR\", \"write docs\"]\n[1, 3, 5]",
+  "run": true
+ }
+]

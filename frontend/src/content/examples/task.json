@@ -1,0 +1,35 @@
+[
+ {
+  "name": "join",
+  "title": "Run two things at once",
+  "for": [
+   "join"
+  ],
+  "code": "package main\n\nimport \"task\"\nimport \"time\"\nimport { Duration, Instant } from \"time\"\n\nasync func brew(drink: &static string, ms: uint64) -> &static string {\n    time.sleep(Duration.fromMillis(ms)).await\n    drink\n}\n\nasync func main() {\n    let start = Instant.now()\n    let (a, b) = task.join(brew(\"tea\", 300), brew(\"coffee\", 200)).await\n    println(\"{a} and {b}, together in about {}ms\", start.elapsed().asMillis() / 100 * 100)\n}",
+  "output": "tea and coffee, together in about 300ms",
+  "run": true
+ },
+ {
+  "name": "spawn",
+  "title": "Spawn tasks on the worker pool",
+  "for": [
+   "spawn",
+   "joinAll",
+   "TaskHandle"
+  ],
+  "code": "package main\n\nimport \"task\"\n\nasync func square(n: uint64) -> uint64 {\n    n * n\n}\n\nasync func main() {\n    var handles = vec[]\n    for n in 1..6 {\n        handles.push(task.spawn(square(n)))\n    }\n    let results = task.joinAll(handles).await\n    println(\"{:?}\", results)\n}",
+  "output": "[1, 4, 9, 16, 25]",
+  "run": true
+ },
+ {
+  "name": "timeout",
+  "title": "Give up after a deadline",
+  "for": [
+   "timeout",
+   "TimedOut"
+  ],
+  "code": "package main\n\nimport \"task\"\nimport \"time\"\nimport { Duration } from \"time\"\n\nasync func slow() -> &static string {\n    time.sleep(Duration.fromSecs(5)).await\n    \"finished\"\n}\n\nasync func main() {\n    match task.timeout(Duration.fromMillis(100), slow()).await {\n        Ok(v) => println(\"{v}\")\n        Err(_) => println(\"timed out after 100ms\")\n    }\n}",
+  "output": "timed out after 100ms",
+  "run": true
+ }
+]

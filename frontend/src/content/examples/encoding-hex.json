@@ -1,0 +1,13 @@
+[
+ {
+  "name": "roundtrip",
+  "title": "Encode bytes as hex and decode them back",
+  "for": [
+   "encode",
+   "decode"
+  ],
+  "code": "package main\n\nimport \"encoding/hex\"\n\nfunc main() {\n    let text = hex.encode(b\"vertex\")\n    println(\"{text}\")\n    let bytes = hex.decode(&text).unwrap()\n    println(\"{} bytes back\", bytes.len())\n}",
+  "output": "766572746578\n6 bytes back",
+  "run": true
+ }
+]

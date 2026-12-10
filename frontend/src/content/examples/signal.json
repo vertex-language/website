@@ -1,0 +1,14 @@
+[
+ {
+  "name": "ctrlc",
+  "title": "Shut down cleanly on Ctrl-C",
+  "for": [
+   "ctrlC",
+   "on",
+   "Signal"
+  ],
+  "code": "package main\n\nimport \"signal\"\nimport \"time\"\nimport \"task\"\nimport { Duration } from \"time\"\n\nasync func work() {\n    loop {\n        println(\"working…\")\n        time.sleep(Duration.fromSecs(1)).await\n    }\n}\n\nasync func main() {\n    let worker = task.spawn(work())\n    signal.ctrlC().await\n    println(\"stopping\")\n    worker.cancel()\n}",
+  "output": "",
+  "run": false
+ }
+]

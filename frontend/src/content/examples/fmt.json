@@ -1,0 +1,14 @@
+[
+ {
+  "name": "display",
+  "title": "Make your own type printable",
+  "for": [
+   "Display",
+   "Debug",
+   "Formatter"
+  ],
+  "code": "package main\n\nimport \"fmt\"\n\n@derive(Debug)\nstruct Point {\n    x: int32\n    y: int32\n}\n\nimplement fmt.Display for Point {\n    func fmt(&self, f: &mut fmt.Formatter) -> fmt.Result {\n        write(f, \"({}, {})\", self.x, self.y)\n    }\n}\n\nfunc main() {\n    let p = Point { x: 3, y: -4 }\n    println(\"{p}\")\n    println(\"{p:?}\")\n    println(\"{:>12}|\", format(\"{p}\"))\n    println(\"{:.3} {:08.2} {:x} {:#b}\", 3.14159, 2.5, 255, 5)\n}",
+  "output": "(3, -4)\nPoint { x: 3, y: -4 }\n     (3, -4)|\n3.142 00002.50 ff 0b101",
+  "run": true
+ }
+]

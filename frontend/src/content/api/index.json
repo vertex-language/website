@@ -1,0 +1,339 @@
+{
+ "groups": [
+  {
+   "title": "Core",
+   "packages": [
+    {
+     "name": "fmt",
+     "summary": "Format values as text, and the traits that make a type printable.",
+     "items": 95
+    },
+    {
+     "name": "string",
+     "summary": "string, the owned, growable UTF-8 text type.",
+     "items": 43
+    },
+    {
+     "name": "str",
+     "summary": "Functions for working with borrowed text, &string.",
+     "items": 100
+    },
+    {
+     "name": "char",
+     "summary": "The char type: a single Unicode scalar value.",
+     "items": 55
+    },
+    {
+     "name": "option",
+     "summary": "Option, a value that may be missing.",
+     "items": 43
+    },
+    {
+     "name": "result",
+     "summary": "Result, the outcome of something that can fail.",
+     "items": 32
+    },
+    {
+     "name": "error",
+     "summary": "The Error trait, shared by every error type.",
+     "items": 13
+    },
+    {
+     "name": "cmp",
+     "summary": "Compare and order values.",
+     "items": 32
+    },
+    {
+     "name": "clone",
+     "summary": "Make explicit copies of values.",
+     "items": 3
+    },
+    {
+     "name": "default",
+     "summary": "Give types a default value.",
+     "items": 2
+    },
+    {
+     "name": "convert",
+     "summary": "Convert between types.",
+     "items": 14
+    },
+    {
+     "name": "hash",
+     "summary": "Hash values, for maps and sets.",
+     "items": 29
+    },
+    {
+     "name": "ops",
+     "summary": "The traits behind operators, indexing and calls.",
+     "items": 103
+    },
+    {
+     "name": "iter",
+     "summary": "Iterators and the adapters that transform them.",
+     "items": 120
+    },
+    {
+     "name": "mem",
+     "summary": "Sizes, swaps and other low-level memory helpers.",
+     "items": 31
+    },
+    {
+     "name": "num",
+     "summary": "Numbers: parsing, limits and checked arithmetic.",
+     "items": 832
+    },
+    {
+     "name": "any",
+     "summary": "Inspect types at run time.",
+     "items": 9
+    },
+    {
+     "name": "marker",
+     "summary": "Marker traits such as Copy, Send and Sync.",
+     "items": 5
+    }
+   ]
+  },
+  {
+   "title": "Data",
+   "packages": [
+    {
+     "name": "collections",
+     "summary": "Hash maps, sets, deques, priority queues and sorted maps.",
+     "items": 110
+    },
+    {
+     "name": "vec",
+     "summary": "Vec, a growable list.",
+     "items": 35
+    },
+    {
+     "name": "slice",
+     "summary": "Work with views into contiguous sequences.",
+     "items": 28
+    },
+    {
+     "name": "array",
+     "summary": "Fixed-size arrays.",
+     "items": 4
+    },
+    {
+     "name": "boxed",
+     "summary": "Box, a value on the heap with one owner.",
+     "items": 8
+    },
+    {
+     "name": "rc",
+     "summary": "Rc and Weak: shared ownership within one thread.",
+     "items": 16
+    },
+    {
+     "name": "cell",
+     "summary": "Change values behind a shared reference.",
+     "items": 52
+    },
+    {
+     "name": "bytes",
+     "summary": "Byte buffers that are cheap to clone and slice.",
+     "items": 196
+    },
+    {
+     "name": "encoding/hex",
+     "summary": "Encode bytes as hexadecimal text and decode them back.",
+     "items": 4
+    },
+    {
+     "name": "encoding/base64",
+     "summary": "Encode bytes as Base64 text, standard or URL-safe, and decode them back.",
+     "items": 7
+    }
+   ]
+  },
+  {
+   "title": "System",
+   "packages": [
+    {
+     "name": "fs",
+     "summary": "Read and write files and directories.",
+     "items": 78
+    },
+    {
+     "name": "io",
+     "summary": "Readers, writers and the errors they return.",
+     "items": 96
+    },
+    {
+     "name": "path",
+     "summary": "Build and take apart file system paths.",
+     "items": 20
+    },
+    {
+     "name": "env",
+     "summary": "Arguments, environment variables and the working directory.",
+     "items": 12
+    },
+    {
+     "name": "process",
+     "summary": "Run other programs and control this one.",
+     "items": 44
+    },
+    {
+     "name": "signal",
+     "summary": "Handle operating system signals.",
+     "items": 5
+    },
+    {
+     "name": "random",
+     "summary": "Random numbers from the operating system.",
+     "items": 22
+    },
+    {
+     "name": "ffi",
+     "summary": "Types for talking to C.",
+     "items": 29
+    }
+   ]
+  },
+  {
+   "title": "Concurrency",
+   "packages": [
+    {
+     "name": "thread",
+     "summary": "Spawn threads and wait for them.",
+     "items": 34
+    },
+    {
+     "name": "sync",
+     "summary": "Share state between threads: Arc, Mutex, RwLock and more.",
+     "items": 52
+    },
+    {
+     "name": "sync/atomic",
+     "summary": "Atomic integers and flags.",
+     "items": 232
+    },
+    {
+     "name": "channel",
+     "summary": "Send values between threads and tasks.",
+     "items": 16
+    },
+    {
+     "name": "task",
+     "summary": "The async runtime: spawn, join, sleep and scopes.",
+     "items": 97
+    },
+    {
+     "name": "future",
+     "summary": "The Future trait behind async and await.",
+     "items": 30
+    },
+    {
+     "name": "time",
+     "summary": "Durations, instants and timers.",
+     "items": 76
+    }
+   ]
+  },
+  {
+   "title": "Networking",
+   "packages": [
+    {
+     "name": "net",
+     "summary": "TCP, UDP, addresses and DNS lookups.",
+     "items": 220
+    }
+   ]
+  },
+  {
+   "title": "Official modules",
+   "packages": [
+    {
+     "name": "http",
+     "summary": "Official HTTP/1.1 client and server package for Vertex.",
+     "items": 33
+    },
+    {
+     "name": "tls",
+     "summary": "TLS 1.3 for Vertex, in Vertex: clients, servers, and a sans-I/O core.",
+     "items": 25
+    },
+    {
+     "name": "tls/testing",
+     "summary": "Certificates for tests: a throwaway CA that issues certificates for any name, so tests run real TLS without files or the OS's roots.",
+     "items": 1
+    },
+    {
+     "name": "crypto",
+     "summary": "Official cryptography package for Vertex.",
+     "items": 51
+    },
+    {
+     "name": "crypto/ecdh",
+     "summary": "Elliptic Curve Diffie–Hellman over NIST curves P-256, P-384 and P-521.",
+     "items": 2
+    },
+    {
+     "name": "crypto/ecdsa",
+     "summary": "ECDSA over NIST curves P-256, P-384 and P-521 (FIPS 186-4, RFC 6979).",
+     "items": 3
+    },
+    {
+     "name": "crypto/ed25519",
+     "summary": "Ed25519 signatures (RFC 8032) with ZIP 215 verification rules.",
+     "items": 3
+    },
+    {
+     "name": "crypto/hazmat",
+     "summary": "Hazardous low-level primitives.",
+     "items": 7
+    },
+    {
+     "name": "crypto/hpke",
+     "summary": "Hybrid Public Key Encryption — HPKE Base Mode (RFC 9180).",
+     "items": 6
+    },
+    {
+     "name": "crypto/hybrid",
+     "summary": "Hybrid post-quantum key encapsulation.",
+     "items": 3
+    },
+    {
+     "name": "crypto/insecure",
+     "summary": "Broken hashes, for old protocols only: `Sha1` and `Md5`.",
+     "items": 2
+    },
+    {
+     "name": "crypto/mldsa",
+     "summary": "ML-DSA (FIPS 204): post-quantum digital signatures (ML-DSA-44, ML-DSA-65, ML-DSA-87).",
+     "items": 7
+    },
+    {
+     "name": "crypto/mlkem",
+     "summary": "ML-KEM (FIPS 203): ML-KEM-768 and ML-KEM-1024.",
+     "items": 4
+    },
+    {
+     "name": "crypto/password",
+     "summary": "Password hashing: Argon2id (OWASP defaults, PHC format), plus verification of Argon2id, scrypt, and bcrypt hashes, and low-level PBKDF2, scrypt and Argon2id builders.",
+     "items": 8
+    },
+    {
+     "name": "crypto/rsa",
+     "summary": "RSA signatures and encryption: RSASSA-PSS, RSASSA-PKCS1-v1_5, and RSAES-OAEP (RFC 8017).",
+     "items": 8
+    },
+    {
+     "name": "crypto/x25519",
+     "summary": "X25519 key agreement (RFC 7748).",
+     "items": 2
+    },
+    {
+     "name": "crypto/x509",
+     "summary": "Issuing certificates, for tests, private CAs and ACME.",
+     "items": 8
+    }
+   ]
+  }
+ ]
+}

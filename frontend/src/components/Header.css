@@ -1,0 +1,139 @@
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: 40px;
+  background: var(--gray-75);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #fff;
+}
+
+.site-header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #000;
+}
+
+.wordmark-text {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.wordmark-suffix {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+}
+
+.site-nav {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  transition: background-color 0.15s ease;
+}
+
+.site-nav-link:hover {
+  background: #f3f3f3;
+}
+
+.site-nav-link.active {
+  background: #ededed;
+  color: #282828;
+}
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  color: #000;
+  transition: background-color 0.15s ease;
+}
+
+.icon-button:hover {
+  background: var(--hover);
+}
+
+.show-mobile {
+  display: none;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px var(--gutter) 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-nav-link {
+  padding: 12px 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.mobile-nav .btn {
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .site-nav,
+  .hide-mobile {
+    display: none;
+  }
+
+  .show-mobile {
+    display: inline-flex;
+  }
+}

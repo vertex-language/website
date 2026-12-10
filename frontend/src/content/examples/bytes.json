@@ -1,0 +1,15 @@
+[
+ {
+  "name": "buffer",
+  "title": "Write and read binary data",
+  "for": [
+   "ByteBuffer",
+   "BufMut",
+   "Buf",
+   "Bytes"
+  ],
+  "code": "package main\n\nimport { ByteBuffer, Bytes } from \"bytes\"\n\nfunc main() {\n    var buf = ByteBuffer.new()\n    buf.putUint16Be(0xCAFE)\n    buf.putUint32Le(7)\n    buf.putSlice(b\"ok\")\n    println(\"{} bytes written\", buf.len())\n\n    println(\"magic {:x}\", buf.getUint16Be())\n    println(\"count {}\", buf.getUint32Le())\n    println(\"{} bytes left\", buf.remaining())\n\n    let frame = Bytes.fromStatic(b\"header:body\")\n    let header = frame.slice(0..6)\n    println(\"{:?}\", header)\n}",
+  "output": "8 bytes written\nmagic cafe\ncount 7\n2 bytes left\nb\"header\"",
+  "run": true
+ }
+]

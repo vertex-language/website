@@ -1,0 +1,14 @@
+[
+ {
+  "name": "roundtrip",
+  "title": "Encode bytes as Base64",
+  "for": [
+   "encode",
+   "encodeUrlNoPad",
+   "decode"
+  ],
+  "code": "package main\n\nimport \"encoding/base64\"\n\nfunc main() {\n    println(\"{}\", base64.encode(b\"hello, vertex\"))\n    println(\"{}\", base64.encodeUrlNoPad(b\"\\xfb\\xff\"))\n    let back = base64.decode(\"aGVsbG8=\").unwrap()\n    println(\"{}\", String.fromUtf8(back).unwrap())\n}",
+  "output": "aGVsbG8sIHZlcnRleA==\n-_8\nhello",
+  "run": true
+ }
+]

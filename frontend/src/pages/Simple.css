@@ -1,0 +1,276 @@
+.page {
+  padding-top: 96px;
+  padding-bottom: 40px;
+}
+
+.page-head {
+  max-width: 760px;
+}
+
+.page-title {
+  font-size: 56px;
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.page-lead {
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--text-secondary);
+}
+
+.page-section {
+  margin-top: 96px;
+}
+
+.page-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.page-section-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+/* Learn */
+.tour {
+  margin-top: 72px;
+  display: grid;
+  gap: 64px;
+}
+
+.tour-group {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+}
+
+.tour-heading {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.tour-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.tour-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tour-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tour-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.tour-title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.tour-lead {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+.tour-arrow {
+  color: var(--text-tertiary);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.tour-item:hover .tour-arrow {
+  color: #000;
+  transform: translateX(3px);
+}
+
+/* Packages */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.module-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  font-size: 22px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.module-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.module-name {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.module-card:hover .module-name {
+  color: var(--text-secondary);
+}
+
+.module-text {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+.module-add {
+  margin-top: 6px;
+  overflow-x: auto;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--text-tertiary);
+}
+
+.std-table {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.std-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.std-area {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.std-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.std-names code {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: var(--gray-75);
+  font-size: 13px;
+}
+
+/* Community */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--gray-50);
+  transition: background-color 0.2s ease;
+}
+
+.way:hover {
+  background: var(--gray-75);
+}
+
+.way svg:first-child {
+  margin-bottom: 40px;
+}
+
+.way-title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.way-text {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+.way-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.license .page-lead {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.not-found {
+  min-height: 50vh;
+}
+
+.not-found-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 56px;
+  }
+
+  .page-title {
+    font-size: 40px;
+  }
+
+  .tour-group,
+  .std-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .module-grid,
+  .ways {
+    grid-template-columns: 1fr;
+  }
+}
