@@ -30,6 +30,12 @@ const examples = [
     output: 'listening on http://localhost:8080',
   },
   {
+    label: 'GPU',
+    file: 'saxpy.vs',
+    code: snippets.saxpy,
+    output: '4',
+  },
+  {
     label: 'Async',
     file: 'brew.vs',
     code: snippets.async,
@@ -91,8 +97,12 @@ const concepts = [
 const modules = [
   { name: 'http', kind: 'Official module', text: 'HTTP/1.1 clients and servers, with HTTPS', to: '/packages/http', tone: 'a' },
   { name: 'tls', kind: 'Official module', text: 'TLS 1.3 with post-quantum key exchange', to: '/packages/tls', tone: 'b' },
-  { name: 'crypto', kind: 'Official module', text: 'SHA-2, HMAC, HKDF and ChaCha20-Poly1305', to: '/packages/crypto', tone: 'c' },
-  { name: 'std', kind: 'Standard library', text: 'Files, threads, channels, async and networking', to: '/packages', tone: 'd' },
+  { name: 'crypto', kind: 'Official module', text: 'Hashes, ciphers, signatures, post-quantum keys and X.509', to: '/packages/crypto', tone: 'c' },
+  { name: 'websocket', kind: 'Official module', text: 'WebSocket clients and servers on top of http', to: '/packages/websocket', tone: 'd' },
+  { name: 'tensor', kind: 'Official module', text: 'N-dimensional arrays on the GPU or the CPU', to: '/packages/tensor', tone: 'b' },
+  { name: 'window', kind: 'Official module', text: 'Windows, input, the clipboard and native dialogs', to: '/packages/window', tone: 'a' },
+  { name: 'url', kind: 'Official module', text: 'URLs, parsed the way browsers parse them', to: '/packages/url', tone: 'd' },
+  { name: 'std', kind: 'Standard library', text: 'Files, threads, channels, async, networking and the GPU', to: '/packages', tone: 'c' },
 ]
 
 const commands = [
@@ -103,12 +113,19 @@ const commands = [
   ['vertex build --release', 'Build optimized native programs'],
 ]
 
-const installCommand = 'git clone https://github.com/vertex-language/vertex && cd vertex && ./x install'
+const installCommands = [
+  { system: 'macOS and Linux', prompt: '$ ', command: 'curl -fsSL https://vertex-language.github.io/install.sh | sh' },
+  { system: 'Windows', prompt: 'PS> ', command: 'irm https://vertex-language.github.io/install.ps1 | iex' },
+]
 
 export function Home() {
   usePageTitle()
   const [active, setActive] = useState(0)
   const ex = examples[active]
+  const [system, setSystem] = useState(() =>
+    typeof navigator !== 'undefined' && /Windows/.test(navigator.userAgent) ? 1 : 0,
+  )
+  const install = installCommands[system]
 
   return (
     <main id="main" className="home">
@@ -170,12 +187,25 @@ export function Home() {
 
       <section className="install container" aria-label="Install">
         <div className="install-row">
-          <span className="install-label">Install from source</span>
+          <span className="install-systems" role="tablist" aria-label="Operating system">
+            {installCommands.map((c, i) => (
+              <button
+                key={c.system}
+                type="button"
+                role="tab"
+                aria-selected={i === system}
+                className={`install-system ${i === system ? 'install-system-active' : ''}`}
+                onClick={() => setSystem(i)}
+              >
+                {c.system}
+              </button>
+            ))}
+          </span>
           <code className="install-command">
-            <span className="tok-prompt">$ </span>
-            {installCommand}
+            <span className="tok-prompt">{install.prompt}</span>
+            {install.command}
           </code>
-          <CopyButton text={installCommand} label="Copy install command" />
+          <CopyButton text={install.command} label="Copy install command" />
         </div>
       </section>
 
@@ -217,6 +247,22 @@ export function Home() {
           </div>
         </div>
         <div className="feature feature-reverse">
+          <div className="feature-copy">
+            <h2 className="feature-title">GPU kernels in the same language</h2>
+            <p className="feature-text">
+              A kernel func runs on the GPU, beside the code that launches it, and the compiler checks
+              both. Kernels run on Metal on a Mac and on NVIDIA GPUs on Linux, and fall back to the CPU
+              anywhere else, with nothing extra to install.
+            </p>
+            <Link className="btn btn-primary" to="/docs/gpu">
+              Run code on the GPU <ArrowRight />
+            </Link>
+          </div>
+          <div className="feature-visual tone-c">
+            <CodeBlock code={snippets.saxpy} lang="vertex" title="saxpy.vs" className="feature-code" />
+          </div>
+        </div>
+        <div className="feature">
           <div className="feature-copy">
             <h2 className="feature-title">A folder is a package</h2>
             <p className="feature-text">

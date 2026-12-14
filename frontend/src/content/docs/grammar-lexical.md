@@ -114,6 +114,7 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
 ```grammar
 @root WEAK_KEYWORDS ->
       `from`
+    | `kernel`
     | `raw`
     | `safe`
     | `union`

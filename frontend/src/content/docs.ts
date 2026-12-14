@@ -43,8 +43,9 @@ export const groups: DocGroup[] = [
     pages: ['values', 'structs', 'enums', 'traits', 'errors', 'ownership', 'functions', 'classes', 'collections'],
   },
   { book: 'docs', title: 'Concurrency', tab: 'Concurrency', pages: ['threads', 'async'] },
+  { book: 'docs', title: 'GPU', tab: 'GPU', pages: ['gpu', 'gpu-kernels', 'tensor'] },
   { book: 'docs', title: 'Packages and modules', tab: 'Packages', pages: ['packages', 'dependencies'] },
-  { book: 'docs', title: 'Libraries', tab: 'Libraries', pages: ['std', 'files', 'http', 'crypto', 'tls'] },
+  { book: 'docs', title: 'Libraries', tab: 'Libraries', pages: ['std', 'files', 'http', 'websocket', 'url', 'crypto', 'tls', 'window', 'platforms'] },
   { book: 'docs', title: 'Tools', tab: 'Tools', pages: ['cli', 'testing', 'c'] },
   {
     book: 'docs',

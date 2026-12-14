@@ -11,6 +11,7 @@ Every program gets `core`, `alloc` and `std`. Their packages are imported by bar
 | System | `fs` · `io` · `env` · `process` · `ffi` |
 | Concurrency | `thread` · `sync` · `channel` · `task` · `time` |
 | Networking | `net` |
+| GPU | `gpu` · `gpu/subgroup` · `simd` |
 
 ## Always in scope
 
@@ -23,5 +24,10 @@ Beyond the standard library, the Vertex project publishes modules with bare name
 | Module | What it does |
 | :--- | :--- |
 | [`http`](/docs/http) | HTTP/1.1 clients and servers, with HTTPS |
-| [`crypto`](/docs/crypto) | Hashes, MACs, key derivation and authenticated encryption |
+| [`websocket`](/docs/websocket) | WebSocket clients and servers, on top of `http` |
+| [`url`](/docs/url) | URLs, parsed the way browsers parse them |
+| [`crypto`](/docs/crypto) | Hashes, ciphers, signatures, post-quantum keys and certificates |
 | [`tls`](/docs/tls) | TLS 1.3 clients and servers |
+| [`tensor`](/docs/tensor) | N-dimensional arrays on the GPU or the CPU |
+| [`window`](/docs/window) | Windows, input, the clipboard and native dialogs |
+| [`windows`, `darwin`](/docs/platforms) | Bindings to Win32 and to Apple's frameworks |

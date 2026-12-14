@@ -112,7 +112,9 @@ Function ->
 
 Receiver -> `(` OuterAttribute* `var`? IDENTIFIER `:` Type `)`
 
-FunctionQualifiers -> `const`? `async`? ItemSafety?[^extern-safe] (`extern` Abi?)?
+FunctionQualifiers ->
+      `kernel`[^kernel]
+    | `const`? `async`? ItemSafety?[^extern-safe] (`extern` Abi?)?
 
 ItemSafety -> `safe`[^extern-safe] | `unsafe`
 
@@ -136,6 +138,7 @@ FunctionReturnType -> `->` Type
 ```
 
 - `[^extern-safe]`: The `safe` function qualifier is only allowed semantically within `extern` blocks.
+- `[^kernel]`: `kernel func f` is `@kernel func f`, a GPU kernel. It is allowed only on a top-level function without a `Receiver`.
 
 - `Receiver`: `func (t: &Task) isOpen()`. `var` makes it a mutable binding, as on any parameter: `func (var t: Task) bumped()`.
 

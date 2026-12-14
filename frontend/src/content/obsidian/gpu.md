@@ -61,6 +61,20 @@ std::fs::write("kernels.ptx", ptx)?;
 
 Without a `gpu` set on the target, PTX is written for `sm_75`.
 
+## Numbers and vectors
+
+Kernels use `f16` and `bf16` as well as `f32` and `f64`. NVIDIA GPUs do `f16` arithmetic natively, and the rest in `f32` rounded once. Vector types (`v32`, `v64`, `v128`) load, store and operate lane by lane. On NVIDIA GPUs, `f64` math such as `sin`, `exp`, `log` and `pow` is within 1 ulp of glibc.
+
+CPU targets take `f16` and `bf16` too: Obsidian rewrites them as integer code that widens to `f32`, computes, and rounds to nearest-even, which gives the same results as hardware bit for bit.
+
+## Matrix units
+
+On NVIDIA GPUs, kernels can use tensor-core matrix multiply-accumulate, `ldmatrix` loads and asynchronous global-to-shared copies, the last two from `sm_80`. On Apple GPUs, they can use 8×8 SIMD-group matrices in `f32` and `f16`. Every thread of a subgroup must reach these together.
+
+## Ending one thread
+
+A trap with the `thread_exit` reason ends only the thread that reaches it, and the rest of the launch carries on. Vertex uses it to turn a panic in one GPU thread into an error the host sees, without stopping the GPU.
+
 ## What's covered
 
-The test kernels cover vector add, SAXPY, reductions, prefix scans, dot products, histograms, naive and tiled matrix work, softmax with subgroup operations, and half-precision vectors.
+The test kernels cover vector add, SAXPY, reductions, prefix scans, dot products, histograms, naive and tiled matrix work, softmax with subgroup operations, and half-precision vectors. They run on Apple silicon through Metal, and on an NVIDIA Tesla T4 (`sm_75`) through CUDA.

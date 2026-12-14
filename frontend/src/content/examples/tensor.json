@@ -1,0 +1,27 @@
+[
+ {
+  "name": "basic",
+  "title": "Create, combine and reduce tensors",
+  "for": [
+   "fromSlice",
+   "ones",
+   "Tensor.matmul",
+   "Tensor.sum"
+  ],
+  "code": "package main\n\nimport \"tensor\"\nimport { Tensor } from \"tensor\"\n\nfunc main() -> tensor.Result<()> {\n    let x: Tensor<float32> = tensor.fromSlice(&[1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0], &[2, 3])\n    let w = tensor.ones<float32>(&[3, 2])\n    let b = tensor.fromSlice(&[0.5f32, -0.5], &[2])\n    let y = &x.matmul(&w) + &b\n    println(\"{y}\")\n    println(\"{:?}\", y)\n    println(\"{}\", x.sum(..).itemBlocking()?)\n    println(\"{}\", x.sum(-1))\n    println(\"{}\", x.max(0))\n    println(\"{}\", (&x * 0.5f32).exp())\n    println(\"{}\", 1.0f32 / &x)\n    println(\"{}\", x.mean(-1))\n    Ok(())\n}",
+  "output": "tensor([[6.5, 5.5],\n        [15.5, 14.5]], dtype=float32, device=Apple M1 (Metal))\nTensor<float32>[2, 2] on Apple M1 (Metal)\n21\ntensor([6.0, 15.0], dtype=float32, device=Apple M1 (Metal))\ntensor([4.0, 5.0, 6.0], dtype=float32, device=Apple M1 (Metal))\ntensor([[1.6487213, 2.7182817, 4.481689],\n        [7.389056, 12.182494, 20.085539]], dtype=float32, device=Apple M1 (Metal))\ntensor([[1.0, 0.5, 0.33333334],\n        [0.25, 0.2, 0.16666667]], dtype=float32, device=Apple M1 (Metal))\ntensor([2.0, 5.0], dtype=float32, device=Apple M1 (Metal))",
+  "run": true
+ },
+ {
+  "name": "mlp",
+  "title": "A two-layer perceptron",
+  "for": [
+   "arange",
+   "Tensor.tanh",
+   "Tensor.reshape"
+  ],
+  "code": "package main\n\nimport \"tensor\"\nimport { Tensor } from \"tensor\"\n\nfunc mlp(x: &Tensor<float32>, w1: &Tensor<float32>, b1: &Tensor<float32>, w2: &Tensor<float32>, b2: &Tensor<float32>) -> Tensor<float32> {\n    let hidden = (x.matmul(w1) + b1).tanh()\n    hidden.matmul(w2) + b2\n}\n\nfunc main() -> tensor.Result<()> {\n    let (batch, inputs, hidden, outputs): (uint, uint, uint, uint) = (4, 8, 16, 3)\n    // Deterministic weights, small enough to keep tanh out of saturation.\n    let x = (tensor.arange<float32>(0.0, (batch * inputs) as float64, 1.0) * 0.37f32 + 0.1f32).sin().reshape(&[batch, inputs])\n    let w1 = (tensor.arange<float32>(0.0, (inputs * hidden) as float64, 1.0) * 0.11f32).cos().reshape(&[inputs, hidden]) * 0.4f32\n    let b1 = tensor.arange<float32>(0.0, hidden as float64, 1.0) * 0.05f32 - 0.3f32\n    let w2 = (tensor.arange<float32>(0.0, (hidden * outputs) as float64, 1.0) * 0.23f32 + 1.0f32).sin().reshape(&[hidden, outputs]) * 0.3f32\n    let b2 = tensor.arange<float32>(0.0, outputs as float64, 1.0) * 0.1f32\n\n    let y = mlp(&x, &w1, &b1, &w2, &b2)\n    println(\"{y}\")\n    println(\"{:?}\", y)\n    println(\"row sums {}\", y.sum(-1))\n    println(\"largest {}\", y.max(..).itemBlocking()?)\n    Ok(())\n}",
+  "output": "tensor([[-0.3049959, -0.21599087, -0.11034338],\n        [-0.22073156, -0.12339946, -0.014301568],\n        [-0.34088418, -0.25884333, -0.15790312],\n        [-0.17924869, -0.07341557, 0.04155089]], dtype=float32, device=Apple M1 (Metal))\nTensor<float32>[4, 3] on Apple M1 (Metal)\nrow sums tensor([-0.6313302, -0.3584326, -0.75763065, -0.21111338], dtype=float32, device=Apple M1 (Metal))\nlargest 0.04155089",
+  "run": true
+ }
+]

@@ -8,7 +8,7 @@
    "PublicKey.verify"
   ],
   "code": "package main\n\nimport \"crypto\"\nimport { P256 } from \"crypto\"\nimport ed25519 from \"crypto/ed25519\"\nimport ecdsa from \"crypto/ecdsa\"\n\nfunc main() -> Result<(), crypto.Error> {\n    let key = ed25519.PrivateKey.generate()\n    let sig = key.sign(b\"sign this message\")\n    key.publicKey().verify(b\"sign this message\", &sig)?\n    println(\"ed25519: signature verifies\")\n    match key.publicKey().verify(b\"another message\", &sig) {\n        Ok(_) => println(\"ed25519: verified the wrong message (unexpected)\")\n        Err(e) => println(\"ed25519: other message: {e}\")\n    }\n\n    let ec = ecdsa.PrivateKey<P256>.generate()\n    let ecSig = ec.sign(b\"hello ecdsa\")\n    let der = ecSig.toDer()\n    let parsed = ecdsa.Signature<P256>.fromDer(der.asSlice())?\n    ec.publicKey().verify(b\"hello ecdsa\", &parsed)?\n    println(\"ecdsa p-256: {} byte DER signature verifies\", der.len())\n    Ok(())\n}",
-  "output": "ed25519: signature verifies\ned25519: other message: crypto: verification failed\necdsa p-256: 72 byte DER signature verifies",
+  "output": "ed25519: signature verifies\ned25519: other message: crypto: verification failed\necdsa p-256: 70 byte DER signature verifies",
   "run": true
  }
 ]

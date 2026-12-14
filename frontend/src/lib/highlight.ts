@@ -11,17 +11,28 @@ const KEYWORDS = new Set([
   'from', 'union',
 ])
 
+// Words that are keywords only before another word: `kernel func`, `group var`, `weak var`.
+const CONTEXTUAL_KEYWORDS: Record<string, string> = { kernel: 'func', group: 'var', weak: 'var' }
+
 const BUILTIN_TYPES = new Set([
-  'int8', 'int16', 'int32', 'int64', 'int', 'uint8', 'uint16', 'uint32', 'uint64', 'uint',
-  'float32', 'float64', 'bool', 'char', 'string', 'never', 'c_int', 'c_char', 'u8',
+  'int8', 'int16', 'int32', 'int64', 'int128', 'int', 'uint8', 'uint16', 'uint32', 'uint64', 'uint128', 'uint',
+  'float16', 'bfloat16', 'float32', 'float64', 'bool', 'char', 'string', 'never', 'cstring',
+  'c_char', 'c_schar', 'c_uchar', 'c_short', 'c_ushort', 'c_int', 'c_uint', 'c_long', 'c_ulong',
+  'c_longlong', 'c_ulonglong', 'c_float', 'c_double', 'c_void', 'u8',
 ])
+
+// SIMD vector shapes, as the prelude names them: `float32x4`, `uint8x16`, `bfloat16x8`.
+const SIMD_TYPE =
+  /^(?:(?:int8|uint8)x(?:2|4|8|16|32|64)|(?:int16|uint16|float16|bfloat16)x(?:2|3|4|8|16|32)|(?:int32|uint32|float32)x(?:2|3|4|8|16)|(?:int64|uint64|float64)x(?:2|4|8))$/
+
+const NUMBER_SUFFIX = '(?:[iu](?:8|16|32|64|128|size)|b?f16|f32|f64|u?int(?:8|16|32|64|128)?|b?float16|float(?:32|64))?'
 
 const VERTEX = new RegExp(
   [
     '(?<comment>//.*)',
     '(?<string>b?"(?:[^"\\\\]|\\\\.)*")',
     '(?<attr>@[A-Za-z_]\\w*)',
-    '(?<number>\\b\\d[\\d_]*(?:\\.\\d+)?(?:u8|u16|u32|u64|i32|i64)?\\b)',
+    `(?<number>\\b(?:0x[\\da-fA-F_]+|0o[0-7_]+|0b[01_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?_*\\d[\\d_]*)?)${NUMBER_SUFFIX}\\b)`,
     '(?<word>[A-Za-z_]\\w*)',
     '(?<space>\\s+)',
     '(?<other>.)',
@@ -37,9 +48,13 @@ const RUST_KEYWORDS = new Set([
 ])
 const RUST_TYPES = new Set(['i8', 'i16', 'i32', 'i64', 'i128', 'u8', 'u16', 'u32', 'u64', 'u128', 'usize', 'isize', 'f32', 'f64', 'bool', 'str', 'char'])
 
-function highlightVertex(src: string, keywords = KEYWORDS, types = BUILTIN_TYPES): Token[] {
+function highlightVertex(src: string, keywords = KEYWORDS, types = BUILTIN_TYPES, vertex = true): Token[] {
   const out: Token[] = []
   const matches = [...src.matchAll(VERTEX)]
+  const nextWord = (i: number) => {
+    for (let j = i + 1; j < matches.length; j++) if (!matches[j].groups!.space) return matches[j][0]
+    return undefined
+  }
   matches.forEach((m, i) => {
     const g = m.groups!
     const text = m[0]
@@ -50,7 +65,10 @@ function highlightVertex(src: string, keywords = KEYWORDS, types = BUILTIN_TYPES
     else if (g.word) {
       const next = matches[i + 1]?.[0]
       if (keywords.has(text)) out.push({ kind: 'keyword', text })
-      else if (types.has(text) || /^[A-Z]/.test(text)) out.push({ kind: 'type', text })
+      else if (vertex && CONTEXTUAL_KEYWORDS[text] && nextWord(i) === CONTEXTUAL_KEYWORDS[text])
+        out.push({ kind: 'keyword', text })
+      else if (types.has(text) || (vertex && SIMD_TYPE.test(text)) || /^[A-Z]/.test(text))
+        out.push({ kind: 'type', text })
       else if (next === '(' || next === '<' || next === '!') out.push({ kind: 'func', text })
       else out.push({ kind: 'plain', text })
     } else out.push({ kind: 'plain', text })
@@ -91,7 +109,7 @@ function highlightMod(src: string): Token[] {
 }
 
 // Obsidian IR: `%values`, `@symbols`, `ns.op` instructions, types, block labels.
-const OBS = /(;[^\n]*|\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|(%[\w.]+)|(@\w+)|(^[ \t]*[A-Za-z_]\w*(?=[(:]))|\b(module|target|export|local|extern|weak|fn|kernel|const|global|tls|align|cc|inline|cold|noreturn|variadic|device|read|write)\b|\b(void|i1|i8|i16|i32|i64|i128|f32|f64|ptr|v128)\b|\b([a-z_][\w]*(?:\.[\w]+)+|br_if|br_table|br|ret|call|tailcall|trap)\b|(-?\b\d+\b)/gm
+const OBS = /(;[^\n]*|\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|(%[\w.]+)|(@\w+)|(^[ \t]*[A-Za-z_]\w*(?=[(:]))|\b(module|target|export|local|extern|weak|fn|kernel|const|global|tls|align|cc|inline|cold|noreturn|variadic|device|group|read|write)\b|\b(void|i1|i8|i16|i32|i64|i128|f16|bf16|f32|f64|ptr|v32|v64|v128|handle)\b|\b([a-z_][\w]*(?:\.[\w]+)+|br_if|br_table|br|ret|call|tailcall|trap)\b|(-?\b\d+\b)/gm
 
 function highlightObs(src: string): Token[] {
   const out: Token[] = []
@@ -166,6 +184,8 @@ export function highlight(src: string, lang: string): Token[] {
     case 'bash':
     case 'sh':
     case 'shell':
+    case 'powershell':
+    case 'ps1':
       return highlightShell(src)
     case 'mod':
       return highlightMod(src)
@@ -175,7 +195,7 @@ export function highlight(src: string, lang: string): Token[] {
       return highlightObs(src)
     case 'rust':
     case 'rs':
-      return highlightVertex(src, RUST_KEYWORDS, RUST_TYPES)
+      return highlightVertex(src, RUST_KEYWORDS, RUST_TYPES, false)
     case 'toml':
       return highlightToml(src)
     default:

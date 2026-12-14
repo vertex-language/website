@@ -29,10 +29,10 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Packages',
     links: [
       { label: 'All packages', to: '/packages' },
-      { label: 'fs', to: '/packages/fs' },
+      { label: 'gpu', to: '/packages/gpu' },
       { label: 'http', to: '/packages/http' },
       { label: 'crypto', to: '/packages/crypto' },
-      { label: 'tls', to: '/packages/tls' },
+      { label: 'tensor', to: '/packages/tensor' },
     ],
   },
   {

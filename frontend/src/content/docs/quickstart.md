@@ -6,21 +6,25 @@ Vertex is a general-purpose language for AI, cloud, systems and apps. It compile
 
 ## Install Vertex
 
-Vertex is built from source. You need `git` and [rustup](https://rustup.rs), which fetches the toolchain the compiler builds with. The installer builds the compiler, `vsc`, and the module tool, `vertex`, then puts them in `~/.vertex` with the standard library.
+On macOS or Linux:
 
 ```bash
-git clone https://github.com/vertex-language/vertex
-cd vertex && ./x install
+curl -fsSL https://vertex-language.github.io/install.sh | sh
 ```
 
-Add the `bin` folder to your `PATH` (the installer prints the line for your shell), then check that it worked:
+On Windows, in PowerShell:
+
+```powershell
+irm https://vertex-language.github.io/install.ps1 | iex
+```
+
+The installer puts the compiler, `vsc`, and the module tool, `vertex`, in `~/.vertex` with the standard library, and adds them to your `PATH`. Open a new terminal and check that it worked:
 
 ```bash
-export PATH="$HOME/.vertex/bin:$PATH"
 vertex --version
 ```
 
-See [Install Vertex](/docs/install) for Windows, custom locations and updating.
+See [Install Vertex](/docs/install) for supported platforms, installer settings and building from source.
 
 ## Write your first program
 

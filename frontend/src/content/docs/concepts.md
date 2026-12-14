@@ -28,10 +28,14 @@ A `class` is a shared object. Copying it shares the same object, and its methods
 
 Threads share state through `Arc` and `Mutex`, and `async func` compiles to a small state machine. Either way, the compiler rules out data races. [Learn more](/docs/threads)
 
+## GPU kernels
+
+A `kernel func` runs on the GPU, written in Vertex beside the code that launches it. It runs on Metal on a Mac, NVIDIA GPUs on Linux, and the CPU anywhere else. [Learn more](/docs/gpu)
+
 ## Packages and modules
 
 A folder is a package, a `vs.mod` makes a module, and imports are string paths. [Learn more](/docs/packages)
 
 ## Native code
 
-`vsc` compiles to native code for macOS, Linux, Windows and Android through its own backend, and calls C functions directly. [Learn more](/docs/c)
+`vsc` compiles to native code for macOS, Linux, Windows and Android through its own backend, Obsidian, and calls C functions directly. [Learn more](/docs/c)

@@ -5,7 +5,7 @@
 //
 //   node scripts/check-examples.mjs [--module http=../http ...] [filter]
 //
-// The official modules default to the sibling checkouts ../http, ../tls and ../crypto.
+// The official modules default to sibling checkouts: ../http, ../tls, ../crypto and so on.
 //
 // Each file starts with a header:
 //   // title: What the example shows
@@ -26,7 +26,7 @@ const vertex = process.env.VERTEX ?? path.join(os.homedir(), '.vertex/bin/vertex
 
 // The official modules, from sibling checkouts unless --module says otherwise.
 const modules = new Map(
-  ['http', 'tls', 'crypto']
+  ['http', 'tls', 'crypto', 'url', 'websocket', 'tensor', 'window']
     .map((m) => [m, path.join(root, '..', m)])
     .filter(([, dir]) => fs.existsSync(path.join(dir, 'vs.mod'))),
 )

@@ -25,6 +25,13 @@ require tls git https://github.com/vertex-language/tls
 require crypto git https://github.com/vertex-language/crypto
 ```
 
+A `require` or `link` line for some platforms only takes `@cfg(...)` before it, as in source. Other platforms don't fetch or build it:
+
+```mod
+@cfg(target_os = "macos") require darwin git https://github.com/vertex-language/darwin
+@cfg(target_os = "windows") require windows git https://github.com/vertex-language/windows
+```
+
 ## vs.sum
 
 `vs.sum` pins every dependency, including indirect ones, to an exact commit and checksum, so every build sees the same code. `vertex` writes it for you. Commit it with your code.

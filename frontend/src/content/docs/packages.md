@@ -44,6 +44,23 @@ A path says who owns what it names: a bare name (`"fs"`, `"http"`) belongs to th
 
 `Option`, `Result`, `Vec`, `Box` and the common traits need no import.
 
+## Code for one platform
+
+`@cfg(...)` before a function, type or import keeps it only on the targets it names:
+
+```vertex
+@cfg(target_os = "windows")
+import { Rc } from "rc"
+
+@cfg(target_os = "macos")
+func platform() -> &static string { "mac" }
+
+@cfg(not(target_os = "macos"))
+func platform() -> &static string { "other" }
+```
+
+It can test `target_os`, `target_family`, `target_arch`, `unix` and `windows`, combined with `all`, `any` and `not`. A `vs.mod` can [require modules for some platforms only](/docs/dependencies#vs-mod) the same way.
+
 ## Visibility
 
 Names are private to their package unless you mark them:

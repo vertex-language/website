@@ -1,0 +1,25 @@
+[
+ {
+  "name": "dialogs",
+  "title": "Ask with a native dialog",
+  "for": [
+   "Window.open"
+  ],
+  "code": "package main\n\nimport \"window\"\nimport \"window/clipboard\"\nimport { FileDialog, MessageDialog, MessageLevel, MessageButtons } from \"window/dialog\"\n\nasync func main() -> window.Result<()> {\n    let path = FileDialog.new()\n        .withTitle(\"Open Project\")\n        .withFilter(\"Vertex\", &[\"vs\"])\n        .pickFile().await?\n    println(\"picked {:?}\", path)\n\n    let answer = MessageDialog.new()\n        .withTitle(\"Copy the path?\")\n        .withLevel(MessageLevel.Info)\n        .withButtons(MessageButtons.YesNo)\n        .show().await?\n    println(\"answered {:?}\", answer)\n    if let Some(p) = path {\n        clipboard.writeText(format(\"{:?}\", p).asStr()).await?\n    }\n    Ok(())\n}",
+  "output": "",
+  "run": false
+ },
+ {
+  "name": "open",
+  "title": "Open a window and handle its events",
+  "for": [
+   "Window",
+   "Window.open",
+   "WindowOptions",
+   "Event"
+  ],
+  "code": "package main\n\nimport \"window\"\nimport { Window, WindowOptions, Event, Key, NamedKey, LogicalSize } from \"window\"\n\nasync func main() -> window.Result<()> {\n    let win = Window.open(\n        WindowOptions.new()\n            .withTitle(\"Vertex\")\n            .withSize(LogicalSize.new(1280.0, 720.0))\n    ).await?\n\n    while let Some(event) = win.next().await {\n        match &event {\n            Event.CloseRequested => break\n            Event.KeyDown(key) if key.key == Key.Named(NamedKey.Escape) => break\n            Event.Resized(size) => println(\"resized to {:?}\", size)\n            _ => {}\n        }\n    }\n    Ok(())\n}",
+  "output": "",
+  "run": false
+ }
+]

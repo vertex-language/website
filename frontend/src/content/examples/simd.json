@@ -1,0 +1,15 @@
+[
+ {
+  "name": "lanes",
+  "title": "Operate on four floats at once",
+  "for": [
+   "Simd",
+   "Simd.fromArray",
+   "Simd.splat",
+   "Simd.reduceSum"
+  ],
+  "code": "package main\n\nfunc main() {\n    let a = float32x4.fromArray([1.0, 2.0, 3.0, 4.0])\n    let c = a * float32x4.splat(0.5) + a\n    println(\"{:?}\", c)\n    println(\"{}\", c.reduceSum())\n    println(\"{}\", c[1])\n}",
+  "output": "[1.5, 3.0, 4.5, 6.0]\n15\n3",
+  "run": true
+ }
+]

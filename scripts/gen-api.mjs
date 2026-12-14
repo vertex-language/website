@@ -35,6 +35,7 @@ const groups = [
   ['System', ['fs', 'io', 'path', 'env', 'process', 'signal', 'random', 'ffi']],
   ['Concurrency', ['thread', 'sync', 'sync/atomic', 'channel', 'task', 'future', 'time']],
   ['Networking', ['net']],
+  ['GPU', ['gpu', 'gpu/subgroup', 'gpu/cuda', 'gpu/metal', 'simd']],
 ]
 
 const summaries = {
@@ -82,6 +83,11 @@ const summaries = {
   future: 'The Future trait behind async and await.',
   time: 'Durations, instants and timers.',
   net: 'TCP, UDP, addresses and DNS lookups.',
+  gpu: 'Kernels, devices, buffers and queues: run code on the GPU.',
+  'gpu/subgroup': 'Exchange values between the lanes of a subgroup.',
+  'gpu/cuda': 'NVIDIA tensor-core matrix multiply and asynchronous copies.',
+  'gpu/metal': 'Apple GPU SIMD-group matrices.',
+  simd: 'SIMD vectors: several numbers operated on together, on CPUs and GPUs.',
 }
 
 // ---------------------------------------------------------------- parsing
@@ -447,6 +453,8 @@ function vsFiles(dir) {
 // Packages with no main file, or whose main file's doc is about internals.
 const overviews = {
   sync: 'Share data between threads: `Arc` for shared ownership, `Mutex` and `RwLock` for access, `Condition`, `Barrier` and `Once` for coordination, and `OnceLock` and `Lazy` for values computed once. Atomic integers are in `sync/atomic`.',
+  gpu: 'Run kernels on the GPU. A `kernel func` uses this package to find its thread (`index`, `globalId`, `localId`, `groupId`) and to wait at `barrier`. Host code opens a `Device`, makes `Buffer`s, orders work on `Queue`s, and launches kernels with `launchBlocking` or `launch`. Without a GPU, kernels run on the CPU fallback.',
+  simd: 'SIMD vectors: `N` lanes of one number type, operated on together. `float32x4` is `Simd<float32, 4>`, and the prelude has a name for each common shape, from 2 to 64 lanes: `float32x4`, `uint8x16`, `int32x3`, `float16x8` and so on.\n\n```vertex\nlet a = float32x4.fromArray([1.0, 2.0, 3.0, 4.0])\nlet c = a * float32x4.splat(0.5) + a // lane by lane: [1.5, 3.0, 4.5, 6.0]\nlet total = c.reduceSum() // 15.0\n```\n\nA vector takes its lane count rounded up to a power of two and is aligned to its size, so `float32x3` is 16 bytes; a packed form is `[float32; 3]`. The same code runs on CPUs and GPUs.',
   net: 'TCP and UDP sockets, IP and socket addresses, prefixes, and name lookup. Listeners share the `Listener` trait, so a server can accept over TCP, Unix sockets or TLS with the same code.',
 }
 
@@ -502,8 +510,19 @@ function firstSentence(doc) {
   return (m ? m[1] : para).replace(/[,:;]\.$/, '.')
 }
 
+// Modules whose main doc doesn't open with a one-line summary.
+const moduleSummaries = {
+  tensor: 'N-dimensional arrays on any GPU device, or on the CPU.',
+  window: "Windows, input, the clipboard and native dialogs, over each system's own APIs.",
+}
+
+// Modules that only bind an operating system's APIs get their own group.
+const bindings = new Set(['windows', 'darwin'])
+const moduleGroup = (name) => (bindings.has(name) ? 'Platform bindings' : 'Official modules')
 const moduleEntries = []
+const bindingEntries = []
 for (const { name, dir } of modules) {
+  const entriesFor = bindings.has(name) ? bindingEntries : moduleEntries
   const src = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir
   const roots = [src]
   // Subpackages (crypto/x509, http/…): folders under the module that hold .vs files, outside examples and tests.
@@ -514,26 +533,27 @@ for (const { name, dir } of modules) {
       const sub = rel ? `${rel}/${e.name}` : e.name
       if (vsFiles(full).length) {
         const data = buildPackage(`${name}/${sub}`, [full])
-        data.group = 'Official modules'
+        data.group = moduleGroup(name)
         data.importPath = `${name}/${sub}`
         data.module = name
         data.summary = firstSentence(data.doc)
         fs.writeFileSync(path.join(outDir, fileName(`${name}/${sub}`)), JSON.stringify(data))
-        moduleEntries.push({ name: `${name}/${sub}`, summary: data.summary, items: data.functions.length + data.types.length })
+        entriesFor.push({ name: `${name}/${sub}`, summary: data.summary, items: data.functions.length + data.types.length })
       }
       walk(full, sub)
     }
   }
   const data = buildPackage(name, roots)
-  data.group = 'Official modules'
+  data.group = moduleGroup(name)
   data.importPath = name
   data.module = name
-  data.summary = firstSentence(data.doc)
+  data.summary = moduleSummaries[name] ?? firstSentence(data.doc)
   fs.writeFileSync(path.join(outDir, fileName(name)), JSON.stringify(data))
-  moduleEntries.push({ name, summary: data.summary, items: data.functions.length + data.types.length })
+  entriesFor.push({ name, summary: data.summary, items: data.functions.length + data.types.length })
   walk(src, '')
 }
 if (moduleEntries.length) index.groups.push({ title: 'Official modules', packages: moduleEntries })
+if (bindingEntries.length) index.groups.push({ title: 'Platform bindings', packages: bindingEntries })
 
 fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(index, null, 1))
 

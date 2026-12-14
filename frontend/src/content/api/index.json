@@ -81,7 +81,7 @@
     {
      "name": "num",
      "summary": "Numbers: parsing, limits and checked arithmetic.",
-     "items": 832
+     "items": 868
     },
     {
      "name": "any",
@@ -161,12 +161,12 @@
     {
      "name": "io",
      "summary": "Readers, writers and the errors they return.",
-     "items": 96
+     "items": 99
     },
     {
      "name": "path",
      "summary": "Build and take apart file system paths.",
-     "items": 20
+     "items": 22
     },
     {
      "name": "env",
@@ -246,12 +246,42 @@
    ]
   },
   {
+   "title": "GPU",
+   "packages": [
+    {
+     "name": "gpu",
+     "summary": "Kernels, devices, buffers and queues: run code on the GPU.",
+     "items": 94
+    },
+    {
+     "name": "gpu/subgroup",
+     "summary": "Exchange values between the lanes of a subgroup.",
+     "items": 17
+    },
+    {
+     "name": "gpu/cuda",
+     "summary": "NVIDIA tensor-core matrix multiply and asynchronous copies.",
+     "items": 16
+    },
+    {
+     "name": "gpu/metal",
+     "summary": "Apple GPU SIMD-group matrices.",
+     "items": 11
+    },
+    {
+     "name": "simd",
+     "summary": "SIMD vectors: several numbers operated on together, on CPUs and GPUs.",
+     "items": 75
+    }
+   ]
+  },
+  {
    "title": "Official modules",
    "packages": [
     {
      "name": "http",
      "summary": "Official HTTP/1.1 client and server package for Vertex.",
-     "items": 33
+     "items": 35
     },
     {
      "name": "tls",
@@ -332,6 +362,141 @@
      "name": "crypto/x509",
      "summary": "Issuing certificates, for tests, private CAs and ACME.",
      "items": 8
+    },
+    {
+     "name": "url",
+     "summary": "URLs, parsed the way browsers parse them.",
+     "items": 14
+    },
+    {
+     "name": "websocket",
+     "summary": "Official WebSocket package for Vertex: RFC 6455 client and server on top of `http` and `tls`.",
+     "items": 29
+    },
+    {
+     "name": "websocket/testing",
+     "summary": "WebSockets in tests, with no sockets: two connected `WebSocket`s, or a client connected to any `http` handler through a real handshake.",
+     "items": 4
+    },
+    {
+     "name": "tensor",
+     "summary": "N-dimensional arrays on any GPU device, or on the CPU.",
+     "items": 47
+    },
+    {
+     "name": "window",
+     "summary": "Windows, input, the clipboard and native dialogs, over each system's own APIs.",
+     "items": 39
+    },
+    {
+     "name": "window/clipboard",
+     "summary": "The system clipboard.",
+     "items": 6
+    },
+    {
+     "name": "window/dialog",
+     "summary": "Native file and message dialogs.",
+     "items": 6
+    },
+    {
+     "name": "window/macos",
+     "summary": "macOS-only settings.",
+     "items": 2
+    },
+    {
+     "name": "window/raw",
+     "summary": "Native handles for `gpu` and other renderers.",
+     "items": 3
+    },
+    {
+     "name": "window/testing",
+     "summary": "A headless backend for tests.",
+     "items": 2
+    }
+   ]
+  },
+  {
+   "title": "Platform bindings",
+   "packages": [
+    {
+     "name": "windows",
+     "summary": "Win32 bindings for Vertex, one package per API area.",
+     "items": 0
+    },
+    {
+     "name": "windows/com",
+     "summary": "COM: apartments, interfaces, and `ComPtr<T>`.",
+     "items": 11
+    },
+    {
+     "name": "windows/dwm",
+     "summary": "The desktop window manager (`windows/dwm`, dwmapi): window attributes such as the dark title bar, rounded corners and backdrops, and frame timing.",
+     "items": 7
+    },
+    {
+     "name": "windows/foundation",
+     "summary": "The base every other `windows` package builds on: handle and scalar types, geometry, GUIDs, errors, and UTF-16 strings.",
+     "items": 40
+    },
+    {
+     "name": "windows/gdi",
+     "summary": "Painting: the paint cycle, device contexts, and brushes.",
+     "items": 15
+    },
+    {
+     "name": "windows/registry",
+     "summary": "The registry (`windows/registry`, advapi32): reading values, such as the user's light or dark app theme.",
+     "items": 4
+    },
+    {
+     "name": "windows/shell",
+     "summary": "The shell: shell items (files and folders as the shell names them) and the common file dialogs.",
+     "items": 8
+    },
+    {
+     "name": "windows/system",
+     "summary": "Kernel services: modules and dynamic loading, threads, events and waits, and global memory (which the clipboard takes).",
+     "items": 21
+    },
+    {
+     "name": "windows/user",
+     "summary": "The window manager (`windows/user`, user32): window classes and windows, messages and the message loop, keyboard and mouse input, cursors, monitors and DPI, the clipboard, message boxes, timers and metrics.",
+     "items": 115
+    },
+    {
+     "name": "darwin",
+     "summary": "Apple platform bindings for Vertex: the Objective-C runtime and Apple's frameworks, one package per framework.",
+     "items": 0
+    },
+    {
+     "name": "darwin/appkit",
+     "summary": "Apple's AppKit framework: the application, windows, views, events, screens, the cursor, the pasteboard, panels, alerts and menus.",
+     "items": 12
+    },
+    {
+     "name": "darwin/coregraphics",
+     "summary": "Apple's CoreGraphics framework: geometry types and display services.",
+     "items": 5
+    },
+    {
+     "name": "darwin/foundation",
+     "summary": "Apple's Foundation framework: strings, dates, URLs, arrays and run loops.",
+     "items": 5
+    },
+    {
+     "name": "darwin/metal",
+     "summary": "Apple's Metal framework: devices, command queues and buffers, buffers, and the value types they take.",
+     "items": 8
+    },
+    {
+     "name": "darwin/objc",
+     "summary": "The Objective-C runtime: classes, selectors, retained objects, autorelease pools, blocks, and typed `objc_msgSend` calls.",
+     "items": 45
+    },
+    {
+     "name": "darwin/quartzcore",
+     "summary": "Apple's QuartzCore framework: Core Animation's Metal layer, its drawables, and display links.",
+     "items": 3
     }
    ]
   }

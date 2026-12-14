@@ -41,7 +41,13 @@ obsidian build main.obs util.obs -O2 -o app
 | `--lib=<path[:sym1,sym2]>` | Link a library, optionally importing only the named symbols |
 | `--no-sign` | Skip ad-hoc code signing on macOS |
 
-On macOS, executables are ad-hoc signed so they run on Apple Silicon straight away.
+On macOS, executables are ad-hoc signed so they run on Apple Silicon straight away. They load at any address under ASLR, with chained fixups for every pointer, and support thread-locals.
+
+## Windows without an SDK
+
+A Windows program imports each function from a named DLL. Obsidian reads the DLLs themselves, from the link's search directories and then `System32`, instead of import libraries from an SDK, so linking needs no Visual Studio and no `link.exe`. To link a Windows program on another system, point `OBSIDIAN_WINDOWS_SYSTEM_DIR` at a copy of a `System32` folder.
+
+Frames of a page or more probe each page as they grow, as Windows requires, so a large frame can't skip the stack's guard page.
 
 ## Shared libraries
 
@@ -67,6 +73,7 @@ Objects and executables carry:
 
 - **DWARF line tables**, from the source locations attached to instructions, so debuggers and profilers map addresses to lines
 - **`.eh_frame` unwind tables** on ELF and Mach-O, and **`.pdata`/`.xdata`** on Windows
+- **`__unwind_info`** in arm64 macOS executables, so backtraces, crash reports and profilers walk every frame
 - **Exception tables** for `call.unwind` landing pads, in the Itanium format
 
 ## Link-time optimization

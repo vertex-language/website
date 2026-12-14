@@ -57,4 +57,4 @@ Every crate except the JIT and the command-line tool is `#![no_std]`, using only
 
 ## In Vertex
 
-`vsc`, the Vertex compiler, lowers Vertex to this IR and hands it to Obsidian, which writes the executable. That's why a Vertex install needs no system linker or C toolchain.
+`vsc`, the Vertex compiler, lowers Vertex to this IR and hands it to Obsidian. Obsidian writes the object files and, on macOS and Windows, links the executable itself, so a Vertex install there needs no Xcode or Visual Studio. On Linux, `vsc` links Obsidian's objects through the system C compiler. A program's GPU kernels go through Obsidian too: once for the GPU, as a `.metallib` or PTX, and once for the host CPU, as the fallback when there's no GPU.

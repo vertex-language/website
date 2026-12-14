@@ -1,0 +1,13 @@
+[
+ {
+  "name": "sums",
+  "title": "Add up each subgroup's values",
+  "for": [
+   "sum",
+   "isFirst"
+  ],
+  "code": "package main\n\nimport \"gpu\"\nimport \"gpu/subgroup\"\n\nkernel func subgroupSums(x: &[float32], sums: &mut [float32]) {\n    let i = gpu.index()\n    let s = subgroup.sum(x[i])\n    if subgroup.isFirst() {\n        sums[i / gpu.subgroupSize()] = s\n    }\n}\n\nfunc main() -> gpu.Result<()> {\n    let x: Vec<float32> = vec[1.0; 256]\n    var sums: Vec<float32> = vec[0.0; 256]\n    subgroupSums.launchBlocking(x.len(), (&x, &mut sums))?\n    println(\"each subgroup adds up to {}\", sums[0])\n    Ok(())\n}",
+  "output": "each subgroup adds up to 32",
+  "run": true
+ }
+]

@@ -29,6 +29,27 @@ vertex run -- --port 8080       # pass arguments after --
 
 `--release` turns on optimizations. Builds go to `target/`.
 
+## GPU programs
+
+A program with `kernel func`s needs nothing extra: `vertex run` builds its kernels for the GPU and puts them in the executable.
+
+```bash
+vertex run                        # on this machine's GPU, or the CPU without one
+VERTEX_GPU=cpu vertex run         # on the CPU fallback
+vertex run --gpu-check            # on the CPU, checking for data races
+vertex test --gpu-check
+```
+
+See [Run code on the GPU](/docs/gpu).
+
 ## Targets
 
-`vsc` builds native programs for macOS, Linux, Windows and Android.
+`vsc` builds native programs for these targets, and `--target` builds for another one.
+
+| System | Targets |
+| :--- | :--- |
+| macOS | `aarch64-apple-darwin`, `x86_64-apple-darwin` |
+| Linux | `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` |
+| Windows | `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc` |
+| Android | `aarch64-linux-android` |
+| GPUs | `air64-apple-macos14` (Metal), `nvptx64-nvidia-cuda` (NVIDIA) |

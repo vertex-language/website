@@ -13,4 +13,4 @@ Raw pointers and calls the compiler can't check go inside `unsafe { … }`. Mark
 
 ## No C toolchain needed
 
-The compiler links programs itself, so calling into the system's C library doesn't need a separate C compiler.
+On macOS and Windows the compiler links programs itself, so calling into the system's C library needs no Xcode or Visual Studio. On Linux, programs link through the system C compiler, `cc`.

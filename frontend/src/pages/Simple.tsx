@@ -17,7 +17,7 @@ function PageHead({ title, lead }: { title: string; lead: string }) {
 
 export function Learn() {
   usePageTitle('Learn')
-  const tour = groupsOf('docs').filter((g) => ['Get started', 'Language', 'Concurrency', 'Packages and modules'].includes(g.title))
+  const tour = groupsOf('docs').filter((g) => ['Get started', 'Language', 'Concurrency', 'GPU', 'Packages and modules'].includes(g.title))
   let n = 0
   return (
     <main id="main" className="container page">

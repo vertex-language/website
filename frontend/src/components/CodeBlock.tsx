@@ -72,6 +72,9 @@ function labelFor(lang: string) {
     case 'bash':
     case 'sh':
       return 'Terminal'
+    case 'powershell':
+    case 'ps1':
+      return 'PowerShell'
     case 'mod':
       return 'vs.mod'
     case 'grammar':

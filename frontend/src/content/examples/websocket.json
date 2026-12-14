@@ -1,0 +1,26 @@
+[
+ {
+  "name": "echo-server",
+  "title": "An echo server, as a route in an http server",
+  "for": [
+   "upgrade",
+   "WebSocket",
+   "WebSocket.recv",
+   "WebSocket.send"
+  ],
+  "code": "package main\n\nimport \"http\"\nimport \"websocket\"\nimport { Request, Response } from \"http\"\nimport { WebSocket } from \"websocket\"\n\nasync func echo(var ws: WebSocket) -> websocket.Result<()> {\n    while let Some(msg) = ws.recv().await? {\n        ws.send(msg).await?\n    }\n    Ok(()) // the client closed cleanly\n}\n\nasync func app(req: Request) -> Response {\n    match req.path() {\n        \"/ws\" => websocket.upgrade(&req, echo)\n        _ => Response.notFound()\n    }\n}\n\nasync func main() -> Result<(), http.Error> {\n    http.serve(\":8080\", app).await\n}",
+  "output": "",
+  "run": false
+ },
+ {
+  "name": "round-trip",
+  "title": "Talk to a handler with no sockets",
+  "for": [
+   "WebSocket.sendText",
+   "Message"
+  ],
+  "code": "package main\n\nimport \"websocket\"\nimport testing from \"websocket/testing\"\nimport { Request, Response } from \"http\"\nimport { Message, WebSocket } from \"websocket\"\n\nasync func echo(var ws: WebSocket) -> websocket.Result<()> {\n    while let Some(msg) = ws.recv().await? {\n        ws.send(msg).await?\n    }\n    Ok(())\n}\n\nasync func app(req: Request) -> Response {\n    websocket.upgrade(&req, echo)\n}\n\nasync func main() -> websocket.Result<()> {\n    // A real handshake through `app`, over an in-memory connection.\n    var ws = testing.connect(app, \"/ws\").await?\n    ws.sendText(\"hello\").await?\n    match ws.recv().await? {\n        Some(Message.Text(text)) => println(\"got {text}\")\n        other => println(\"unexpected {:?}\", other)\n    }\n    Ok(())\n}",
+  "output": "got hello",
+  "run": true
+ }
+]
