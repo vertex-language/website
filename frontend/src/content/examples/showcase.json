@@ -1,0 +1,58 @@
+[
+ {
+  "name": "attention",
+  "title": "Scaled dot-product attention with tensors",
+  "for": [],
+  "code": "package main\n\nimport \"tensor\"\nimport { Tensor } from \"tensor\"\n\n// softmax over the last axis, kept as size 1 so it broadcasts back.\nfunc softmax(x: &Tensor<float32>) -> Tensor<float32> {\n    let e = (x - &x.max(tensor.keep(-1))).exp()\n    &e / &e.sum(tensor.keep(-1))\n}\n\nfunc main() -> tensor.Result<()> {\n    // 4 tokens, 8 features each. Keys are stored transposed: [features, tokens].\n    let q = (tensor.arange<float32>(0.0, 32.0, 1.0) * 0.21f32).sin().reshape(&[4, 8])\n    let kT = (tensor.arange<float32>(0.0, 32.0, 1.0) * 0.17f32).cos().reshape(&[8, 4])\n    let v = tensor.arange<float32>(0.0, 32.0, 1.0).reshape(&[4, 8]) / 32.0f32\n\n    let weights = softmax(&(q.matmul(&kT) * (1.0f32 / 8.0f32.sqrt())))\n    let out = weights.matmul(&v)\n\n    println(\"weights {weights}\")\n    println(\"each row sums to {}\", weights.sum(-1))\n    println(\"out {:?}\", out)\n    Ok(())\n}",
+  "output": "weights tensor([[0.22767797, 0.23881347, 0.25543746, 0.27807108],\n        [0.29982623, 0.26396942, 0.23197085, 0.2042335],\n        [0.2622568, 0.25706702, 0.24720275, 0.23347342],\n        [0.20178339, 0.2301938, 0.26419088, 0.30383193]], dtype=float32, device=Apple M1 (Metal))\neach row sums to tensor([1.0, 1.0, 1.0, 1.0], dtype=float32, device=Apple M1 (Metal))\nout Tensor<float32>[4, 8] on Apple M1 (Metal)",
+  "run": true
+ },
+ {
+  "name": "desktop",
+  "title": "A desktop app, driven by a headless window in a test",
+  "for": [],
+  "code": "package main\n\nimport \"window\"\nimport \"window/testing\"\nimport { Window, WindowOptions, Event, Key, KeyEvent, NamedKey } from \"window\"\n\n// The whole app: a window whose title counts what you type. Escape quits.\nasync func notes(win: Window) {\n    var typed = String.new()\n    while let Some(event) = win.next().await {\n        match &event {\n            Event.CloseRequested => break\n            Event.KeyDown(key) => match &key.key {\n                Key.Named(NamedKey.Escape) => break\n                Key.Character(text) => {\n                    typed.pushStr(text)\n                    win.setTitle(&format(\"Notes: {} characters\", typed.len()))\n                }\n                _ => {}\n            }\n            _ => {}\n        }\n    }\n}\n\nasync func main() {\n    // `window.Window.open` gives a real window; `testing.open` gives one with\n    // a Host that plays the OS, so the same app runs in CI with no display.\n    let (win, host) = testing.open(WindowOptions.new().withTitle(\"Notes\"))\n    for c in [\"h\", \"e\", \"y\"] {\n        host.send(Event.KeyDown(KeyEvent.character(c)))\n    }\n    host.send(Event.KeyDown(KeyEvent.named(NamedKey.Escape)))\n    notes(win).await\n    println(\"title: {}\", host.title())\n    println(\"closed: {}\", host.isClosed())\n}",
+  "output": "title: Notes: 3 characters\nclosed: true",
+  "run": true
+ },
+ {
+  "name": "live",
+  "title": "A live WebSocket route, tested without a network",
+  "for": [],
+  "code": "package main\n\nimport \"websocket\"\nimport testing from \"websocket/testing\"\nimport { Request, Response } from \"http\"\nimport { Message, WebSocket } from \"websocket\"\n\n// Numbers each message and sends it back, until the client says bye.\nasync func room(var ws: WebSocket) -> websocket.Result<()> {\n    ws.sendText(\"welcome\").await?\n    var count = 0\n    while let Some(Message.Text(text)) = ws.recv().await? {\n        if text.asStr() == \"bye\" {\n            break\n        }\n        count += 1\n        ws.sendText(&format(\"#{count} {}\", text.asStr().toUppercase())).await?\n    }\n    Ok(())\n}\n\nasync func app(req: Request) -> Response {\n    match req.path() {\n        \"/live\" => websocket.upgrade(&req, room)\n        _ => Response.notFound()\n    }\n}\n\nasync func main() -> websocket.Result<()> {\n    // A real handshake through `app`, over an in-memory connection.\n    var ws = testing.connect(app, \"/live\").await?\n    for line in [\"hello\", \"is anyone there?\", \"bye\"] {\n        ws.sendText(line).await?\n    }\n    while let Some(Message.Text(reply)) = ws.recv().await? {\n        println(\"{reply}\")\n    }\n    Ok(())\n}",
+  "output": "welcome\n#1 HELLO\n#2 IS ANYONE THERE?",
+  "run": true
+ },
+ {
+  "name": "parallel",
+  "title": "Count primes on every core",
+  "for": [],
+  "code": "package main\n\nimport \"thread\"\nimport { Instant } from \"time\"\n\nfunc isPrime(n: uint64) -> bool {\n    if n < 2 {\n        return false\n    }\n    var d: uint64 = 2\n    while d * d <= n {\n        if n % d == 0 {\n            return false\n        }\n        d += 1\n    }\n    true\n}\n\nfunc main() {\n    let limit: uint64 = 5_000_000\n    let cores = thread.availableParallelism() as uint64\n    let start = Instant.now()\n\n    // Each thread owns its start and step, and hands back a count: nothing to race on.\n    let handles: Vec<_> = (0..cores).map(func(c) {\n        thread.spawn(func() { (c..limit).stepBy(cores as uint).filter(func(n) { isPrime(*n) }).count() as uint64 })\n    }).collect()\n    let total: uint64 = handles.intoIter().map(func(h) { h.join().unwrap() }).sum()\n\n    println(\"{total} primes below {limit}\")\n    println(\"{cores} threads, {:?}\", start.elapsed())\n}",
+  "output": "348513 primes below 5000000\n8 threads, 1.037012s",
+  "run": true
+ },
+ {
+  "name": "raytrace",
+  "title": "Ray-trace a 3D scene on the GPU",
+  "for": [],
+  "code": "package main\n\nimport \"gpu\"\n\nfunc dot(a: (float32, float32, float32), b: (float32, float32, float32)) -> float32 {\n    a.0 * b.0 + a.1 * b.1 + a.2 * b.2\n}\n\n// How far along the ray from `o` in direction `d` it meets the unit ball at (0, 0, 3), if it does.\nfunc hitBall(o: (float32, float32, float32), d: (float32, float32, float32)) -> float32 {\n    let oc = (o.0, o.1, o.2 - 3.0)\n    let b = dot(oc, d)\n    let disc = b * b - dot(oc, oc) + 1.0\n    if disc < 0.0 { -1.0 } else { -b - disc.sqrt() }\n}\n\n// One thread per character: follow a ray from the camera and work out how bright that point is.\nkernel func trace(width: uint, height: uint, light: &mut [float32]) {\n    let i = gpu.index()\n    if i >= light.len() {\n        return\n    }\n    let x = ((i % width) as float32 / width as float32 - 0.5) * (width as float32) / (height as float32) * 0.42\n    let y = 0.38 - (i / width) as float32 / height as float32\n    let len = (x * x + y * y + 1.0).sqrt()\n    let d = (x / len, y / len, 1.0 / len)\n    let sun = (-0.577f32, 0.577f32, -0.577f32)\n\n    let t = hitBall((0.0, 0.0, 0.0), d)\n    if t > 0.0 {\n        let n = (t * d.0, t * d.1, t * d.2 - 3.0)\n        light[i] = 0.12 + 0.88 * dot(n, sun).max(0.0)\n    } else if d.1 < 0.0 {\n        // The floor at y = -1, in shadow where the ball blocks the sun.\n        let p = (-d.0 / d.1, -1.0f32, -d.2 / d.1)\n        light[i] = if hitBall(p, sun) > 0.0 { 0.12 } else { 0.3 }\n    } else {\n        light[i] = 0.0\n    }\n}\n\nfunc main() -> gpu.Result<()> {\n    let (width, height): (uint, uint) = (60, 20)\n    var light: Vec<float32> = vec[0.0; width * height]\n    trace.launchBlocking(light.len(), (width, height, &mut light))?\n\n    let shades = \" .:-=+*#%@\".asBytes()\n    for row in light.chunks(width) {\n        let line: String = row.iter().map(func(l) { shades[(*l * 9.0) as uint] as char }).collect()\n        println(\"{line}\")\n    }\n    println(\"on {}\", gpu.Device.default()?.name())\n    Ok(())\n}",
+  "output": "                                                            \n                        %%%%####***++                       \n                    %%%%%%%%#####***+++=-                   \n                  %%%%%%%%%#####****+++==--                 \n                %%%%%%%%%######****++++==--::               \n               %%%%%%%%######*****++++===--::.              \n              %%%%%%#######*****+++++===---::..             \n              ##########******+++++====---::...             \n::::::::::::::#######*******+++++====---:::....:::::::::::::\n::::::::::::::**********++++++=====----:::.....:::::::::::::\n:::::::::::::::+***++++++++=====-----:::......::::::::::::::\n::::::::::::::::++++++=======-----::::.......:::::::::::::::\n:::::::::::::::::-======------:::::.....................::::\n:::::::::::::::::::::---:::::::..........................:::\n:::::::::::::::::::::::...............................::::::\n::::::::::::::::::::::::::::.................:::::::::::::::\n::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\non Apple M1",
+  "run": true
+ },
+ {
+  "name": "release",
+  "title": "Sign a release with a post-quantum signature",
+  "for": [],
+  "code": "package main\n\nimport \"crypto\"\nimport mldsa from \"crypto/mldsa\"\nimport { Blake3 } from \"crypto\"\nimport { MlDsa65 } from \"crypto/mldsa\"\n\nfunc main() -> crypto.Result<()> {\n    let release = \"vertex-darwin-aarch64.tar.gz: 4546530 bytes\".asBytes()\n    let digest = Blake3.hash(release)\n\n    let key = mldsa.PrivateKey<MlDsa65>.generate()\n    let signature = key.sign(digest.asBytes(), \"vertex release\".asBytes())?\n    println(\"digest     {}\", digest.toHex())\n    println(\"signature  {} bytes, ML-DSA-65\", signature.asBytes().len())\n\n    let publicKey = key.publicKey()\n    publicKey.verify(digest.asBytes(), \"vertex release\".asBytes(), &signature)?\n    println(\"verified   ok\")\n\n    let tampered = Blake3.hash(\"vertex-darwin-aarch64.tar.gz: 4546531 bytes\".asBytes())\n    match publicKey.verify(tampered.asBytes(), \"vertex release\".asBytes(), &signature) {\n        Ok(()) => println(\"tampered   accepted?!\")\n        Err(e) => println(\"tampered   rejected: {}\", e.message())\n    }\n    Ok(())\n}",
+  "output": "digest     ebf19c4e5f5f1c9691eab08b12f22a88b9dc34189becc4a2feeab4c0b4d24f4d\nsignature  3309 bytes, ML-DSA-65\nverified   ok\ntampered   rejected: crypto: verification failed",
+  "run": true
+ },
+ {
+  "name": "shortener",
+  "title": "A link shortener API",
+  "for": [],
+  "code": "package main\n\nimport \"http\"\nimport { Method, Request, Response, StatusCode } from \"http\"\nimport { Url } from \"url\"\nimport { HashMap } from \"collections\"\nimport { Mutex, OnceLock } from \"sync\"\n\nstatic LINKS: OnceLock<Mutex<HashMap<String, Url>>> = OnceLock.new()\n\nasync func app(req: Request) -> Response {\n    var links = LINKS.getOrInit(func() { Mutex.new(HashMap.new()) }).lock()\n\n    if *req.method() == Method.Post && req.path() == \"/links\" {\n        let body = req.text().unwrapOr(\"\".toString())\n        return match Url.parse(body.trim()) {\n            Ok(url) if url.scheme() == \"https\" => {\n                let code = format(\"{:x}\", 4096 + links.len())\n                links.insert(code.clone(), url)\n                Response.fromText(format(\"http://localhost:8080/{code}\\n\")).withStatus(StatusCode.CREATED)\n            }\n            _ => Response.badRequest(\"send an https URL\\n\")\n        }\n    }\n    match links.get(&String.from(req.path().trimStartMatches(\"/\"))) {\n        Some(url) => Response.redirect(url.asStr())\n        None => Response.notFound()\n    }\n}\n\nasync func main() -> Result<(), http.Error> {\n    println(\"listening on http://localhost:8080\")\n    http.serve(\"127.0.0.1:8080\", app).await\n}",
+  "output": "",
+  "run": false
+ }
+]

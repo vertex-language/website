@@ -76,3 +76,30 @@ export const IconCode = (p: P) => (
 export const IconEditor = (p: P) => (
   <svg {...base} {...p}><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M3.5 9h17M8 13l2 2-2 2M12 17h4" /></svg>
 )
+export const GitHubIcon = (p: P) => (
+  <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
+    <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49l-.01-1.71c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" />
+  </svg>
+)
+export const ChipIcon = IconNative
+export const IconGlobe = (p: P) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z" /></svg>
+)
+export const IconShield = (p: P) => (
+  <svg {...base} {...p}><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+)
+export const IconSpark = (p: P) => (
+  <svg {...base} {...p}><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2 18 18M18 6l-2.8 2.8M8.8 15.2 6 18" /></svg>
+)
+export const IconWindow = (p: P) => (
+  <svg {...base} {...p}><rect x="3.5" y="5" width="17" height="14" rx="2" /><path d="M3.5 9h17M6.5 7h.01M8.5 7h.01" /></svg>
+)
+export const IconPulse = (p: P) => (
+  <svg {...base} {...p}><path d="M3.5 12h4l2-5 4 10 2-5h5" /></svg>
+)
+export const IconDownload = (p: P) => (
+  <svg {...base} {...p}><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14" /></svg>
+)
+export const IconTensor = (p: P) => (
+  <svg {...base} {...p}><path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9z" /><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9" /></svg>
+)

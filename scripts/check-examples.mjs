@@ -11,6 +11,9 @@
 //   // title: What the example shows
 //   // for: readText, File.open      (API items it sits under; empty = the Examples section)
 //   // run: build                    (optional: compile only, for servers and network code)
+//
+// examples/showcase/ holds the home page's programs. They aren't tied to one
+// package, so they may import several official modules.
 
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
@@ -64,8 +67,9 @@ function parse(file) {
   const meta = { title: '', for: [], run: true }
   let i = 0
   for (; i < lines.length; i++) {
-    const m = /^\/\/ (title|for|run): (.*)$/.exec(lines[i])
+    const m = /^\/\/ (title|for|run):(?: (.*))?$/.exec(lines[i])
     if (!m) break
+    m[2] = m[2] ?? ''
     if (m[1] === 'title') meta.title = m[2].trim()
     if (m[1] === 'for') meta.for = m[2].split(',').map((s) => s.trim()).filter(Boolean)
     if (m[1] === 'run') meta.run = m[2].trim() !== 'build'
@@ -77,15 +81,22 @@ async function check(pkgKey, file) {
   const ex = parse(file)
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'vx-example-'))
   try {
-    const top = pkgKey.split('-')[0]
-    if (modules.has(top)) {
+    // Link every official module the program imports. Modules that others
+    // depend on come last: adding websocket brings http in, and adding http
+    // again from another source would conflict.
+    const order = ['websocket', 'window', 'tensor', 'http', 'tls', 'crypto', 'url']
+    const imported = (m) => new RegExp(`^import .*"${m}(/[a-z0-9/]+)?"`, 'm').test(ex.code)
+    const used = order.filter((m) => modules.has(m) && imported(m))
+    if (used.length) {
       fs.writeFileSync(path.join(work, 'vs.mod'), `module example\nversion 0.1.0\nvertex 0.1\n`)
-      const add = await run(vertex, ['add', top, '--path', modules.get(top)], work, 120_000)
-      if (add.code !== 0) return { ex, error: `vertex add failed:\n${add.stderr}` }
+      for (const m of used) {
+        const add = await run(vertex, ['add', m, '--path', modules.get(m)], work, 120_000)
+        if (add.code !== 0 && !/conflicting sources/.test(add.stderr)) return { ex, error: `vertex add ${m} failed:\n${add.stderr}` }
+      }
     }
     fs.writeFileSync(path.join(work, 'main.vs'), ex.code + '\n')
-    const argv = modules.has(top) ? (ex.run ? ['run'] : ['build']) : ex.run ? ['run', 'main.vs'] : ['build']
-    if (!modules.has(top) && !ex.run) {
+    const argv = used.length ? (ex.run ? ['run'] : ['build']) : ex.run ? ['run', 'main.vs'] : ['build']
+    if (!used.length && !ex.run) {
       // `vertex build` needs a module; a bare file is checked by running it with a module around it.
       fs.writeFileSync(path.join(work, 'vs.mod'), `module example\nversion 0.1.0\nvertex 0.1\n`)
     }
@@ -128,6 +139,7 @@ await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, worker))
 const apiDir = path.join(root, 'frontend/src/content/api')
 for (const [pkgKey, list] of results) {
   const apiFile = path.join(apiDir, `${pkgKey}.json`)
+  if (pkgKey === 'showcase') continue // the home page's programs, not a package
   if (!fs.existsSync(apiFile)) {
     console.log(`warn ${pkgKey}: no API page with this name`)
     continue

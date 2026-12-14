@@ -10,46 +10,72 @@ A language site isn't a chat product, so their prompt-box home page doesn't
 carry over. The home page leads with code instead. Their layout grid, type
 scale, pill buttons, quiet grey panels and docs shell do carry over.
 
-## What we measured (December 2026, 1440 × 900)
+## What we measured (December 2026, openai.com/api at 1440 × 900 and 375 × 812)
 
-| | openai.com | developers.openai.com docs |
-| :--- | :--- | :--- |
-| Typeface | OpenAI Sans (proprietary), 300–700 | same |
-| Body | 17px / 28px, −0.01em, `#000` | 16px / 24px, −0.01em, black at 90% |
-| Section title | 22px / 500, −0.01em | 26px / 600, −0.02em |
-| Display | 48px / 500, −0.03em | 30px / 600 page title |
-| Small label | 14px / 500 | 14px / 400 sidebar, 14px / 600 group headings |
-| Code | — | system mono (`SF Mono`, ui-monospace, Menlo…), 14px / 20px |
-| Buttons | pill (`9999px`), 36–40px tall, 14px / 500; black primary, `rgba(0,0,0,.04)` secondary | same |
-| Panels | full-bleed imagery, `#f9f9f9` grey panels | `#f9f9f9` panel, 16px radius; cards 1px `rgba(0,0,0,.1)` border, 10px radius |
-| Grey ramp | `#f9f9f9 #f3f3f3 #e8e8e8 #cdcdcd #afafaf #8f8f8f #5d5d5d #414141 #303030 #212121 #181818` | same; secondary text `#5d5d5d` |
-| Header | 64px, logo left, nav after it, pills at the right | 64px header, 47px grey section tab bar, 240px left sidebar, right "on this page" rail |
-| Width | content to 1440px, 24px gutters | 1120px reading column inside the shell |
+Measured with scripts run in the page (`getComputedStyle` on each element), not by eye.
+
+| | openai.com |
+| :--- | :--- |
+| Grid | 12 columns, content to 1440px, 32px gutters (24px on phones), 24px gap |
+| Header | fixed, 64px (54px on phones). Nav 13px / 500 at `rgba(0,0,0,.6)`, the current page black. Pills 36px tall, 14px / 500, padding 0 20px: secondary `rgba(0,0,0,.04)`, primary black |
+| Mega menu | white full-width panel under the header. A 13px label, big links at 30px / 500, then groups of 13px / 600 links. The page behind dims to `rgba(0,0,0,.12)` with a 16px blur |
+| Type | h1 64 / 64, −0.03em. h2 48 / 55.7. h3 30 / 39.6. h4 22 / 27.7. Body 17 / 28. Small 14 / 23. Phones: h1 32px |
+| Rhythm | sections about 120px apart (80px on phones) |
+| Cards | 6.08px radius. Bordered cards: 1px `rgba(0,0,0,.12)`, 24px padding. Image cards with white text over photography. Grey panels `rgba(0,0,0,.04)`, 80px padding |
+| Tabs | a pill group: 1px `rgba(0,0,0,.12)` border, 4px padding, 8px gap, 40px tabs |
+| Code | keyword `#1e60e4`, function `#7a4ff5`, string `#027f41`, data `#1d7899`, constant `#d6008d`, operator `#c93b00`, comment `#00000070` |
+| Footer | five columns of 13px / 500 links, headings at `rgba(0,0,0,.6)` |
+| Phone menu | full screen: 30px links (grey, the current page black), a rule, then the primary links |
 
 ## Our system
 
 - **Type.** Geist (SIL Open Font License), served as a variable font, set
-  with the same tight tracking: −0.01em on body copy, down to −0.035em on
-  display sizes. Their typeface is proprietary; of the open faces measured
-  against it (Inter, Geist, Instrument Sans, Figtree, Hanken Grotesk, Onest)
-  at 64px and 17px, Geist came closest in width. Code uses the same system
-  mono stack as their docs, with GitHub's light syntax colours.
-- **Colour.** Black on white, one grey ramp, no brand colour. Colour shows
-  up only in code (syntax tokens) and in the artwork: soft, grainy colour
-  fields rendered by `scripts/gen-art.mjs` (behind the home page's code
-  showcase, the feature panels, the module thumbnails and the Obsidian
-  banner). The artwork is generated, so the site carries no third-party
-  imagery.
-- **Shape.** Pills for every button and chip. 16–24px radii on panels,
-  10px on cards. Hairline borders, no shadows except under a floating
-  code window.
+  with the same tight tracking. Their typeface is proprietary; of the open
+  faces measured against it (Inter, Geist, Instrument Sans, Figtree, Hanken
+  Grotesk, Onest) at 64px and 17px, Geist came closest in width. Sizes are
+  the measured scale above, as `--type-h1…h4` with `.text-h1…h4` classes.
+- **Colour.** Black on white and black at fixed alphas (`--primary-2…80`),
+  no brand colour. Colour shows up in code, in the measured syntax colours,
+  and in photography.
+- **Photography.** Gradient and sky photographs from Pexels, under the
+  Pexels license (free to use, no attribution required), in
+  `frontend/public/img/`. Light gradients sit behind code: `mist` 7130543,
+  `iris` 7130476, `glacier` 7135014, `halo` 7130505, `lagoon` 7130872,
+  `lilac` 7134989, `dawn` 7130566, `violet` 7135012, `arc` 9656151,
+  `deep` 7605260, `aurora` 7135037. Night skies carry white text:
+  `milkyway` 574115, `stars` 9240554, `nebula` 13344256, `night` 1341279.
+  The number is the photo's id (`pexels.com/photo/<id>`). The old generated
+  artwork in `public/art/` is no longer used.
+- **Shape.** Pills for every button and tab. 6.08px radius on cards and
+  panels; 12px on the floating app windows. Hairline borders, no shadows
+  except under a floating window.
+- **Header.** Wordmark, then Docs, Learn, Packages and Obsidian with mega
+  menus, Community and search. At the right, GitHub as a grey pill and
+  Download as the one black button, which leads to `/download`.
 - **Mark.** The existing Vertex mark (`mark.svg`), with a text wordmark
   beside it.
+
+## The home page
+
+openai.com/api opens with customer logos. A language has no customers to
+show, so the opening is proof instead: the hero, then a window of real
+programs (a GPU kernel, tensors, an HTTP API, WebSockets, threads,
+post-quantum signing, a desktop app), each with the output it printed when
+the site's checks ran it. Then the toolchain (`vertex`, `vsc`, `gpu`,
+Obsidian), the compiler's own error messages for three real mistakes, what
+people build, and the production checklist.
+
+- The programs are `examples/showcase/*.vs`, checked like the package
+  examples. They use what the language has now, not what the README showed
+  a year ago: refresh them when a feature lands.
+- The error messages are `diagnostics/*.vs`, programs that fail on purpose.
+  The output on the page is what `vertex build` (or `--gpu-check`) printed,
+  word for word. See `diagnostics/README.md`.
 
 ## Writing
 
 - Sentence case everywhere: page titles, headings, buttons, nav.
-- Buttons are verbs: *Get started*, *Read the docs*, *Install Vertex*, *View on GitHub*.
+- Buttons are verbs: *Download Vertex*, *Read the quickstart*, *Get started*, *View on GitHub*.
 - Nav labels are single words: *Docs*, *Learn*, *Packages*, *Community*.
 - Page titles name the task or thing: *Quickstart*, *Install Vertex*,
   *Key concepts*, *Handle errors*, *Index of productions*.
@@ -65,7 +91,8 @@ scale, pill buttons, quiet grey panels and docs shell do carry over.
 
 ## Site map
 
-- `/`: home. Hero, code showcase, key concepts, two features, official modules, the `vertex` command, call to action
+- `/`: home. Hero, the program window, the toolchain, guides, one language for the whole stack, the compiler's errors, what people build, production, get started
+- `/download`: the installer for the visitor's OS, direct downloads with sizes, checksums, building from source. The release it offers is in `frontend/src/content/release.ts`
 - `/docs`: docs overview, then guides under `/docs/<page>`. The tab bar reads
   Overview · Language · Concurrency · Packages · Libraries · Tools · Grammar
 - `/docs/grammar…`: the grammar of Vertex, from `vertex/src/doc/reference/grammar.md`

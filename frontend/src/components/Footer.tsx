@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mark } from './Mark'
+import { GitHubIcon } from './Icons'
 import './Footer.css'
 
 const GH = 'https://github.com/vertex-language'
@@ -19,8 +20,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Docs',
     links: [
+      { label: 'Download', to: '/download' },
       { label: 'Quickstart', to: '/docs/quickstart' },
-      { label: 'Install Vertex', to: '/docs/install' },
       { label: 'Packages and modules', to: '/docs/packages' },
       { label: 'The vertex command', to: '/docs/cli' },
     ],
@@ -80,10 +81,15 @@ export function Footer() {
           ))}
         </div>
         <div className="footer-bottom">
-          <span className="footer-mark">
-            <Mark size={18} /> Vertex © 2026
+          <a className="footer-social" href={GH} target="_blank" rel="noreferrer" aria-label="Vertex on GitHub">
+            <GitHubIcon />
+          </a>
+          <span className="footer-legal">
+            <Mark size={14} /> Vertex © 2026 · MIT and Apache 2.0
           </span>
-          <span>Dual-licensed under MIT and Apache 2.0</span>
+          <Link className="btn btn-secondary btn-sm" to="/download">
+            Download Vertex
+          </Link>
         </div>
       </div>
     </footer>

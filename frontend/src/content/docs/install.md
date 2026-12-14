@@ -34,7 +34,7 @@ It installs into `%USERPROFILE%\.vertex` and adds its `bin` folder to your user 
 | :--- | :--- |
 | macOS | Apple silicon (arm64), Intel (x86-64) |
 | Linux (glibc) | x86-64, arm64 |
-| Windows | x86-64 |
+| Windows | x86-64, arm64 |
 
 ## Read the script first
 

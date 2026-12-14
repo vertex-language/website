@@ -1,7 +1,13 @@
+/*
+ * Design tokens. The scale, greys, alphas and syntax colours follow
+ * openai.com's developer pages, measured with getComputedStyle at 1440px and
+ * 375px (December 2026). See DESIGN.md.
+ */
 :root {
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 
+  /* Greys */
   --gray-0: #fff;
   --gray-50: #f9f9f9;
   --gray-75: #f3f3f3;
@@ -16,29 +22,66 @@
   --gray-900: #181818;
   --black: #000;
 
-  --text: #0d0d0d;
-  --text-body: #282828;
-  --text-heading: #181818;
-  --text-secondary: #5d5d5d;
-  --text-tertiary: #8f8f8f;
-  --border: rgba(0, 0, 0, 0.1);
-  --hover: rgba(0, 0, 0, 0.04);
-  --active: rgba(0, 0, 0, 0.07);
+  /* Black at an opacity: the system's main way to tint */
+  --primary-2: rgba(0, 0, 0, 0.02);
+  --primary-4: rgba(0, 0, 0, 0.04);
+  --primary-7: rgba(0, 0, 0, 0.07);
+  --primary-12: rgba(0, 0, 0, 0.12);
+  --primary-44: rgba(0, 0, 0, 0.44);
+  --primary-60: rgba(0, 0, 0, 0.6);
+  --primary-80: rgba(0, 0, 0, 0.8);
 
-  /* Code: the GitHub light palette the developer docs use */
-  --tok-keyword: #d73a49;
-  --tok-string: #032f62;
-  --tok-number: #005cc5;
-  --tok-comment: #6a737d;
-  --tok-type: #6f42c1;
-  --tok-func: #005cc5;
-  --tok-attr: #e36209;
-  --tok-plain: #24292e;
+  --text: #000;
+  --text-body: #000;
+  --text-heading: #000;
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-tertiary: rgba(0, 0, 0, 0.44);
+  --border: var(--primary-12);
+  --hover: var(--primary-4);
+  --active: var(--primary-7);
+
+  /* Code */
+  --tok-plain: #000;
+  --tok-keyword: #1e60e4;
+  --tok-func: #7a4ff5;
+  --tok-string: #027f41;
+  --tok-number: #1d7899;
+  --tok-type: #d6008d;
+  --tok-attr: #c93b00;
+  --tok-comment: rgba(0, 0, 0, 0.44);
+  --tok-variable: #8a6e07;
+
+  /* Type: display sizes scale from 375px to 1440px */
+  --type-h1-size: clamp(2rem, calc(2rem + 2 * ((100vw - 23.4375rem) / 66.5625)), 4rem);
+  --type-h1-line: clamp(2.28rem, calc(2.28rem + 1.72 * ((100vw - 23.4375rem) / 66.5625)), 4rem);
+  --type-h2-size: clamp(2rem, calc(2rem + 1 * ((100vw - 23.4375rem) / 66.5625)), 3rem);
+  --type-h2-line: clamp(2.28rem, calc(2.28rem + 1.2 * ((100vw - 23.4375rem) / 66.5625)), 3.48rem);
+  --type-h3-size: clamp(1.5rem, calc(1.5rem + 0.375 * ((100vw - 23.4375rem) / 66.5625)), 1.875rem);
+  --type-h3-line: clamp(1.98rem, calc(1.98rem + 0.495 * ((100vw - 23.4375rem) / 66.5625)), 2.475rem);
+  --type-h4-size: clamp(1.25rem, calc(1.25rem + 0.125 * ((100vw - 23.4375rem) / 66.5625)), 1.375rem);
+  --type-h4-line: clamp(1.5rem, calc(1.5rem + 0.2325 * ((100vw - 23.4375rem) / 66.5625)), 1.7325rem);
+
+  /* Space */
+  --space-xl: clamp(2.5rem, calc(2.5rem + (100vw - 23.4375rem) * 20 / 1065), 3.75rem);
+  --space-2xl: clamp(3.75rem, calc(3.75rem + (100vw - 23.4375rem) * 20 / 1065), 5rem);
+  --space-3xl: clamp(3.75rem, calc(3.75rem + (100vw - 23.4375rem) * 36 / 1065), 6rem);
+  --space-4xl: clamp(5rem, calc(5rem + (100vw - 23.4375rem) * 40 / 1065), 7.5rem);
+
+  --radius: 6.08px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.6, 0, 0.4, 1);
 
   --header-h: 64px;
   --tabs-h: 48px;
   --page-max: 1440px;
-  --gutter: 24px;
+  --gutter: 32px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 54px;
+    --gutter: 24px;
+  }
 }
 
 *,
@@ -63,6 +106,10 @@ body {
   font-size: 17px;
   line-height: 28px;
   letter-spacing: -0.01em;
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 h1,
@@ -130,26 +177,62 @@ svg {
   white-space: nowrap;
 }
 
-/* Buttons: pills, as everywhere in the system */
+/* Type helpers */
+.text-h1 {
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.text-h2 {
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.text-h3 {
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.text-h4 {
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-line);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.text-p2 {
+  font-size: 14px;
+  line-height: 23px;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons: 40px pills, 14px medium */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: 9999px;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 40px;
   font-size: 14px;
   font-weight: 500;
   line-height: 14px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease), opacity 0.15s var(--ease);
 }
 
 .btn-sm {
-  height: 36px;
-  padding: 0 16px;
+  min-height: 36px;
 }
 
 .btn-primary {
@@ -162,26 +245,156 @@ svg {
 }
 
 .btn-secondary {
-  background: var(--hover);
+  background: var(--primary-4);
   color: #000;
 }
 
 .btn-secondary:hover {
-  background: var(--active);
+  background: var(--primary-12);
 }
 
 .btn-outline {
-  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px var(--primary-12);
   color: #000;
 }
 
 .btn-outline:hover {
-  background: var(--hover);
+  background: var(--primary-4);
+}
+
+.btn-on-dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  backdrop-filter: blur(12px);
+}
+
+.btn-on-dark:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .btn svg {
   width: 14px;
   height: 14px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* A text link with an underline and an arrow, as under each card */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  width: fit-content;
+  padding: 8px 0 4px;
+  font-size: 17px;
+  line-height: 17px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--primary-44);
+  transition: text-decoration-color 0.15s var(--ease);
+}
+
+.text-link:hover {
+  text-decoration-color: #000;
+}
+
+.text-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Shared pieces: action rows, pill tabs, check-list cards */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-ghost {
+  color: #000;
+}
+
+.btn-ghost:hover {
+  background: var(--primary-4);
+}
+
+/* Pill tabs: a bordered group of 40px pills, as on openai.com */
+.pill-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--primary-12);
+  scrollbar-width: none;
+}
+
+.pill-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-tab {
+  flex: none;
+  min-height: 40px;
+  padding: 12px 16px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0;
+  color: var(--primary-60);
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.pill-tab:hover {
+  color: #000;
+}
+
+.pill-tab-active {
+  background: var(--primary-4);
+  color: #000;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1147px;
+  margin: 0 auto;
+}
+
+.check-card {
+  padding: 24px;
+  border: 1px solid var(--primary-12);
+  border-radius: var(--radius);
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.check-list li {
+  display: flex;
+  gap: 10px;
+}
+
+.check-list svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3.5px;
 }
 
 /* Tokens for highlighted code */
@@ -192,5 +405,14 @@ svg {
 .tok-type { color: var(--tok-type); }
 .tok-func { color: var(--tok-func); }
 .tok-attr { color: var(--tok-attr); }
-.tok-prompt { color: var(--gray-300); user-select: none; }
+.tok-prompt { color: var(--primary-44); user-select: none; }
 .tok-command { color: var(--tok-func); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

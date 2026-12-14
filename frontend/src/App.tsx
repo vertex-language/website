@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
+import { Download } from './pages/Download'
 import { DocPageRoute } from './pages/Docs'
 import { DocsOverview } from './pages/DocsOverview'
 import { PackagePage, PackagesIndex } from './pages/PackagePage'
@@ -14,6 +15,7 @@ export function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/download" element={<Download />} />
         <Route path="/docs" element={<DocsOverview />} />
         <Route path="/docs/:slug" element={<DocPageRoute book="docs" />} />
         <Route path="/learn" element={<Learn />} />

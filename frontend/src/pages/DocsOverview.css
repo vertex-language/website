@@ -11,8 +11,8 @@
   align-items: center;
   margin-top: 24px;
   padding: 32px;
-  border-radius: 16px;
-  background: var(--gray-50);
+  border-radius: var(--radius);
+  background: var(--primary-4);
 }
 
 .quickstart-title {
@@ -111,6 +111,6 @@
   .quickstart,
   .cards-2,
   .cards-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

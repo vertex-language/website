@@ -1,0 +1,332 @@
+.download-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 88px;
+  text-align: center;
+}
+
+.download-eyebrow {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--primary-60);
+}
+
+.download-lead {
+  max-width: 600px;
+  margin: 24px 0 40px;
+  text-wrap: balance;
+}
+
+.download-tabs {
+  margin-bottom: 32px;
+}
+
+/* The install card: a wallpaper panel beside the command */
+.install-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  width: 100%;
+  max-width: 1147px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--primary-4);
+  text-align: left;
+}
+
+.install-card-visual {
+  min-height: 420px;
+  background: #0b0d1a url('/img/milkyway.jpg') center / cover no-repeat;
+}
+
+.install-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px;
+}
+
+.install-card-text {
+  margin: 12px 0 24px;
+  max-width: 520px;
+}
+
+.install-line {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 8px 12px 16px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--primary-7);
+}
+
+.install-line code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 24px;
+  letter-spacing: 0;
+  white-space: pre;
+  scrollbar-width: none;
+}
+
+.install-line .copy-button {
+  flex: none;
+}
+
+.install-check {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--primary-60);
+}
+
+.install-check code,
+.download-fine code,
+.next-card code {
+  font-size: 0.9em;
+  color: #000;
+}
+
+.install-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.install-req {
+  margin-top: auto;
+  padding-top: 32px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--primary-60);
+}
+
+.download-section {
+  margin-top: var(--space-3xl);
+}
+
+.notice {
+  max-width: 1147px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--primary-4);
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.notice strong {
+  font-weight: 600;
+}
+
+.notice a,
+.verify a,
+.download-fine a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.download-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1147px;
+  margin: 0 auto 24px;
+}
+
+.download-subhead {
+  max-width: 1147px;
+  margin: 0 auto 24px;
+}
+
+/* Downloads table */
+.asset-table {
+  max-width: 1147px;
+  margin: 0 auto;
+  border-top: 1px solid var(--primary-12);
+}
+
+.asset-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 2.4fr 0.8fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--primary-12);
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.asset-row-head {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--primary-60);
+}
+
+.asset-row-current {
+  background: var(--primary-2);
+}
+
+.asset-system {
+  font-weight: 500;
+}
+
+.asset-row code {
+  font-size: 13px;
+  color: var(--primary-80);
+}
+
+.asset-size {
+  color: var(--primary-60);
+}
+
+.asset-action {
+  justify-self: end;
+}
+
+.download-fine {
+  max-width: 1147px;
+  margin: 16px auto 0;
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--primary-60);
+}
+
+.verify {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1147px;
+  margin: 0 auto;
+}
+
+/* Other ways to install */
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1147px;
+  margin: 0 auto;
+}
+
+.other-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--primary-12);
+  border-radius: var(--radius);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.other-card .text-p2 {
+  flex: 1;
+}
+
+.install-line-block {
+  background: var(--primary-4);
+  box-shadow: none;
+}
+
+.other-card .text-link {
+  margin-top: auto;
+}
+
+.next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1147px;
+  margin: 0 auto;
+}
+
+.next-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.next-note {
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--primary-60);
+}
+
+.next-actions {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.download-previous {
+  margin-top: 32px;
+}
+
+@media (max-width: 899px) {
+  .install-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .install-card-visual {
+    min-height: 160px;
+  }
+
+  .install-card-body {
+    padding: 28px 24px;
+  }
+
+  .other-grid,
+  .next-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asset-row {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .hide-small {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .download-hero {
+    padding-top: 40px;
+  }
+
+  .download-lead {
+    margin: 16px 0 28px;
+  }
+
+  .download-tabs {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .install-direct {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .install-direct .btn {
+    width: 100%;
+  }
+
+  .asset-row {
+    padding: 8px 4px;
+  }
+}
