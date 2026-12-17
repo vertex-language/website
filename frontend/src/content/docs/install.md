@@ -49,12 +49,12 @@ less install.sh && sh install.sh
 
 | Setting | Default | What it does |
 | :--- | :--- | :--- |
-| `VERTEX_VERSION` | `latest` | The release tag to install, such as `v0.1.1` |
+| `VERTEX_VERSION` | `latest` | The release tag to install, such as `v0.2.0` |
 | `VERTEX_HOME` | `~/.vertex` | Where to install |
 | `VERTEX_NO_MODIFY_PATH` | unset | Set to `1` to leave your shell profile, or your user `PATH` on Windows, alone |
 
 ```bash
-curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.1.1 sh
+curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.2.0 sh
 ```
 
 ## What gets installed
@@ -66,7 +66,7 @@ Everything Vertex installs or caches lives in one folder:
 | `~/.vertex/bin` | `vertex` and `vsc` |
 | `~/.vertex/lib/vsc/library` | The sources of `core`, `alloc` and `std` |
 | `~/.vertex/lib/vsc/cache` | Compiled metadata for the standard library, built at install |
-| `~/.vertex/git` | Git modules that `vertex add --git` fetches, shared by every project |
+| `~/.vertex/git` | Git modules that `vertex add` fetches, shared by every project |
 
 ## Update or uninstall
 

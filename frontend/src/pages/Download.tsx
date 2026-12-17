@@ -88,8 +88,9 @@ export function Download() {
 
       <section className="container download-section">
         <aside className="notice">
-          <strong>GPU kernels, tensors and SIMD are on main.</strong> They landed after {release.version}, so they arrive
-          in the next release. To use them today, <a href="#source">build from source</a>.
+          <strong>New in {release.version}:</strong> GPU kernels on Metal, NVIDIA CUDA and AMD HIP, hygienic declarative
+          and procedural macros, read-only file <code>Mmap</code> and advisory locks, and the v2 Apple Pkl{' '}
+          <code>vs.mod</code> package manager.
         </aside>
       </section>
 
@@ -183,16 +184,16 @@ export function Download() {
             <div className="install-line install-line-block">
               <code>
                 <span className="tok-prompt">$ </span>curl -fsSL https://vertex-language.github.io/install.sh |
-                VERTEX_VERSION=v0.1.1 sh
+                VERTEX_VERSION=v0.2.0 sh
               </code>
-              <CopyButton text="curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.1.1 sh" />
+              <CopyButton text="curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.2.0 sh" />
             </div>
           </div>
           <div className="other-card">
             <h3 className="text-h4">Editor support</h3>
             <p className="text-p2">
-              vscode-vertex highlights .vs files and vertex blocks in Markdown. Package it from its checkout and install
-              the .vsix.
+              vscode-vertex highlights .vs files, Apple Pkl vs.mod and vs.sum manifests, and vertex blocks in Markdown.
+              Package it from its checkout and install the .vsix.
             </p>
             <a className="text-link" href="https://github.com/vertex-language/vscode-vertex" target="_blank" rel="noreferrer">
               Get the extension <ArrowUpRight />

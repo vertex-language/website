@@ -1,20 +1,24 @@
 # The vertex command
 
-Create, build, run and test modules.
+Create, build, run, test and manage modules.
 
-`vertex` is the one command you use day to day. It calls the compiler, `vsc`, for you.
+`vertex` is the one command you use day to day. It resolves `vs.mod` and `vs.sum` and invokes the compiler, `vsc`, for you.
 
 | Command | What it does |
 | :--- | :--- |
-| `vertex new NAME [--lib]` | Create a new module in folder `NAME` |
-| `vertex init [--lib]` | Make the current folder a module |
+| `vertex new NAME [--lib \| --macro]` | Create a new application, library or procedural macro module |
+| `vertex init [--lib \| --macro]` | Initialize the current folder as a module |
 | `vertex build [--release]` | Compile the module, its programs and its dependencies |
 | `vertex run [DIR \| FILE.vs]` | Build and run a program, or a single `.vs` file |
-| `vertex test [FILTER…]` | Build and run tests |
-| `vertex add NAME --git URL` | Add a dependency to `vs.mod` |
-| `vertex remove NAME` | Remove a dependency |
-| `vertex update [NAME]` | Update git dependencies in `vs.sum` |
+| `vertex test [FILTER…]` | Build and run tests (including `devDeps`) |
+| `vertex add SPEC [-F FEAT] [--dev]` | Add a dependency (`http`, `@owner/repo`, `../path`, or `--git URL`) |
+| `vertex remove NAME` | Remove a dependency from `vs.mod` |
+| `vertex update [NAME]` | Update git dependencies and rewrite `vs.sum` |
+| `vertex sync` | Download and verify everything in `vs.sum` without building |
+| `vertex tree` | Display the resolved dependency tree |
 | `vertex clean` | Remove `target/` |
+
+Global flags: `-F` / `--features`, `--all-features`, `--no-default-features`, `--locked`, `--offline`.
 
 ## Run a program
 
@@ -36,6 +40,7 @@ A program with `kernel func`s needs nothing extra: `vertex run` builds its kerne
 ```bash
 vertex run                        # on this machine's GPU, or the CPU without one
 VERTEX_GPU=cpu vertex run         # on the CPU fallback
+VERTEX_GPU=hip vertex run         # force AMD ROCm HIP on Linux
 vertex run --gpu-check            # on the CPU, checking for data races
 vertex test --gpu-check
 ```
@@ -52,4 +57,4 @@ See [Run code on the GPU](/docs/gpu).
 | Linux | `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` |
 | Windows | `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc` |
 | Android | `aarch64-linux-android` |
-| GPUs | `air64-apple-macos14` (Metal), `nvptx64-nvidia-cuda` (NVIDIA) |
+| GPUs | `air64-apple-macos14` (Metal), `nvptx64-nvidia-cuda` (NVIDIA), `amdgcn-amd-amdhsa` (AMD HIP) |

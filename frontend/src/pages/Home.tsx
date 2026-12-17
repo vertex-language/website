@@ -23,7 +23,7 @@ const toolchain = [
     name: 'vertex',
     kind: 'The command',
     image: '/img/milkyway.jpg',
-    specs: ['new, build, run, test, add', 'Dependencies straight from git', 'Pinned in vs.sum'],
+    specs: ['new, build, run, test, add, sync, tree', 'Apple Pkl vs.mod with features & patches', 'Pinned in vs.sum'],
     note: 'One tool for every project',
     to: '/docs/cli',
   },
@@ -31,7 +31,7 @@ const toolchain = [
     name: 'vsc',
     kind: 'The compiler',
     image: '/img/nebula.jpg',
-    specs: ['Checks every type, move and borrow', 'Generics specialized at compile time', 'Links native programs itself'],
+    specs: ['Checks every type, move and borrow', 'Hygienic & procedural macros', 'Links native programs itself'],
     note: 'macOS, Linux, Windows, Android',
     to: '/docs/concepts',
   },
@@ -39,7 +39,7 @@ const toolchain = [
     name: 'gpu',
     kind: 'Kernels',
     image: '/img/stars.jpg',
-    specs: ['Metal on Apple GPUs', 'CUDA on NVIDIA GPUs', 'CPU fallback everywhere else'],
+    specs: ['Metal on Apple GPUs', 'CUDA and AMD HIP on Linux', 'CPU fallback everywhere else'],
     note: '--gpu\u2011check finds races',
     to: '/docs/gpu',
   },
@@ -47,7 +47,7 @@ const toolchain = [
     name: 'Obsidian',
     kind: 'The backend',
     image: '/img/night.jpg',
-    specs: ['x86-64, AArch64, PTX and AIR', 'Objects, linking and a JIT', 'Written in Rust, usable from Rust'],
+    specs: ['x86-64, AArch64, PTX, AIR and AMDGPU', 'Objects, linking and a JIT', 'Written in Rust, usable from Rust'],
     note: 'Its own code generator and linker',
     to: '/obsidian',
   },
@@ -90,7 +90,7 @@ const platform = [
   },
   {
     title: 'Kernels and tensors',
-    text: 'Write kernels beside the code that launches them, or work in tensors. Both run on Metal, CUDA or the CPU.',
+    text: 'Write kernels beside the code that launches them, or work in tensors. Both run on Metal, CUDA, AMD HIP or the CPU.',
     image: '/img/lilac.jpg',
     file: 'kernel.vs',
     code: `kernel func scale(k: float32, xs: &mut [float32]) {
@@ -114,8 +114,8 @@ Mach-O 64-bit executable arm64`,
 ]
 
 const useCases = [
-  { icon: IconTensor, title: 'AI and tensors', text: 'Matrix math, activations and reductions on the GPU, with NumPy-style broadcasting.', to: '/docs/tensor', image: '/img/iris.jpg' },
-  { icon: IconNative, title: 'GPU compute', text: 'Kernels with group memory, subgroups and generics, checked by the same compiler.', to: '/docs/gpu-kernels', image: '/img/violet.jpg' },
+  { icon: IconTensor, title: 'AI and tensors', text: 'GPU tensors, zero-copy .safetensors checkpoints, and Hugging Face Hub downloads.', to: '/docs/tensor', image: '/img/iris.jpg' },
+  { icon: IconNative, title: 'GPU compute', text: 'Kernels with group memory, subgroups and generics on Metal, CUDA and AMD HIP.', to: '/docs/gpu-kernels', image: '/img/violet.jpg' },
   { icon: IconGlobe, title: 'Cloud services', text: 'APIs and proxies on a thread-per-core HTTP server that speaks TLS 1.3.', to: '/docs/http', image: '/img/mist.jpg' },
   { icon: IconPulse, title: 'Real-time apps', text: 'WebSocket routes with keepalive pings, message limits and a socket-free test harness.', to: '/docs/websocket', image: '/img/lagoon.jpg' },
   { icon: IconShield, title: 'Security', text: 'Hashes, AEADs, signatures and ML-KEM and ML-DSA, with secrets zeroed on drop.', to: '/docs/crypto', image: '/img/dawn.jpg' },
@@ -145,10 +145,10 @@ const production = [
   {
     title: 'Tooling',
     items: [
-      'One command to build, run, test and add packages',
-      'Modules from git, pinned in vs.sum',
-      'Calls C directly through extern blocks',
-      'VS Code extension for .vs files',
+      'One command to build, run, test, sync and add packages',
+      'Apple Pkl vs.mod with features, targets and vs.sum locks',
+      'Declarative macro items and procedural @derive macros',
+      'VS Code extension for .vs, vs.mod and vs.sum',
     ],
   },
 ]

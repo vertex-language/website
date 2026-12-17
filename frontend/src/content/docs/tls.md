@@ -5,7 +5,7 @@ TLS 1.3 clients and servers, written in Vertex.
 Most programs never import `tls`: [`http`](/docs/http) fetches `https://` URLs by default. Import it to set roots, ALPN or client certificates, or to secure a protocol other than HTTP.
 
 ```bash
-vertex add tls --git https://github.com/vertex-language/tls
+vertex add tls
 ```
 
 ## Connect to a server

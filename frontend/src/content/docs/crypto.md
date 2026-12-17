@@ -5,7 +5,7 @@ Hash, encrypt, sign and exchange keys, in pure Vertex.
 `crypto` is the official cryptography module, with no C underneath. Algorithms are types, such as `Sha256`, `Aes256Gcm` and `ecdsa.PrivateKey<P256>`, so there are no algorithm names to misspell. Keys are wiped when dropped and hidden from `{:?}`, comparisons of secrets run in constant time, and keys and nonces come from the operating system's random number generator.
 
 ```bash
-vertex add crypto --git https://github.com/vertex-language/crypto
+vertex add crypto
 ```
 
 ```snippet:crypto

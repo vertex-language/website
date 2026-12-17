@@ -45,7 +45,7 @@ export const DocsShell = ({ tab, children }: { tab: string; children: ReactNode 
 export function DocPageRoute({ book }: { book: Book }) {
   const { slug = '' } = useParams()
   const page = pageOf(book, slug)
-  usePageTitle(page ? (book === 'obsidian' ? `${page.title} · Obsidian` : page.title) : undefined)
+  usePageTitle(page ? (book === 'obsidian' ? `${page.title} · Obsidian` : page.title) : undefined, page?.lead)
   if (!page) return <Navigate to={books[book].base} replace />
   const { prev, next } = neighbours(book, slug)
   const group = groupOf(book, slug)!

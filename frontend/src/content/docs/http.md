@@ -5,7 +5,7 @@ Serve and fetch HTTP, with HTTPS built in.
 `http` is the official HTTP/1.1 module, built on `std`'s async runtime. It fetches `https://` URLs out of the box and serves HTTPS with a `tls.ServerConfig`.
 
 ```bash
-vertex add http --git https://github.com/vertex-language/http
+vertex add http
 ```
 
 ## Serve HTTP

@@ -29,3 +29,9 @@ Functions whose names end in `Blocking` block the current thread until they fini
 ## Lines
 
 `text.lines()` iterates over the lines of a string, and `enumerate()` numbers them.
+
+## File locks, permissions and memory mapping
+
+- `File.lock`, `tryLock`, `lockShared` and `unlock` (plus `…Blocking` forms) provide cross-platform advisory file locking (`flock` on Unix, `LockFileEx` on Windows).
+- `OpenOptions.mode(0o600)` sets Unix permission bits when creating files.
+- `fs.Mmap.openBlocking(path)` memory-maps a file read-only as a `&[uint8]` slice with zero copies (`mmap` on Unix, Win32 file mapping on Windows).

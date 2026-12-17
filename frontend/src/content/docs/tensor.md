@@ -5,7 +5,7 @@ N-dimensional arrays on the GPU, or on the CPU.
 `tensor` is the official package for N-dimensional arrays. Tensors live on a `gpu.Device`: Metal on a Mac, an NVIDIA GPU on Linux, or the CPU fallback. Each operation is a generic Vertex kernel, built for the element types a program uses.
 
 ```bash
-vertex add tensor --git https://github.com/vertex-language/tensor
+vertex add tensor
 ```
 
 ## Make and combine tensors

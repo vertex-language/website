@@ -6,7 +6,7 @@ export type Token = { kind: string; text: string }
 const KEYWORDS = new Set([
   'as', 'async', 'await', 'break', 'class', 'const', 'continue', 'dyn', 'else', 'enum',
   'extern', 'false', 'for', 'func', 'if', 'impl', 'implement', 'import', 'in', 'internal',
-  'let', 'loop', 'match', 'mut', 'package', 'public', 'ref', 'return', 'safe', 'self',
+  'let', 'loop', 'macro', 'match', 'mut', 'package', 'public', 'ref', 'return', 'safe', 'self',
   'Self', 'static', 'struct', 'trait', 'true', 'type', 'unsafe', 'var', 'where', 'while',
   'from', 'union',
 ])
@@ -30,8 +30,8 @@ const NUMBER_SUFFIX = '(?:[iu](?:8|16|32|64|128|size)|b?f16|f32|f64|u?int(?:8|16
 const VERTEX = new RegExp(
   [
     '(?<comment>//.*)',
-    '(?<string>b?"(?:[^"\\\\]|\\\\.)*")',
-    '(?<attr>@[A-Za-z_]\\w*)',
+    '(?<string>(?:b?r|cr)#+"[\\s\\S]*?"#+|(?:b?r|cr)"[^"]*"|(?:b|c)?"(?:[^"\\\\]|\\\\.)*")',
+    '(?<attr>@[A-Za-z_]\\w*|\\$[A-Za-z_]\\w*)',
     `(?<number>\\b(?:0x[\\da-fA-F_]+|0o[0-7_]+|0b[01_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?_*\\d[\\d_]*)?)${NUMBER_SUFFIX}\\b)`,
     '(?<word>[A-Za-z_]\\w*)',
     '(?<space>\\s+)',
@@ -95,15 +95,24 @@ function highlightShell(src: string): Token[] {
   return out
 }
 
+const MOD_KEYWORDS = new Set([
+  'name', 'version', 'vertex', 'kind', 'license', 'description', 'repository',
+  'deps', 'devDeps', 'defaultFeatures', 'features', 'target', 'patch', 'link', 'workspace',
+  'packages', 'git', 'path', 'tag', 'branch', 'rev', 'dir', 'optional', 'source', 'checksum',
+  'true', 'false',
+])
+
+const MOD_RE = /(\/\/.*)|("(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)*\b)|([A-Za-z_][\w-]*)|(\s+)|(.)/g
+
 function highlightMod(src: string): Token[] {
   const out: Token[] = []
-  for (const [n, line] of src.split('\n').entries()) {
-    if (n > 0) out.push({ kind: 'plain', text: '\n' })
-    const m = /^(module|version|vertex|require)(\s.*)?$/.exec(line)
-    if (m) {
-      out.push({ kind: 'keyword', text: m[1] })
-      out.push({ kind: 'plain', text: m[2] ?? '' })
-    } else out.push({ kind: line.startsWith('//') ? 'comment' : 'plain', text: line })
+  for (const m of src.matchAll(MOD_RE)) {
+    const text = m[0]
+    if (m[1]) out.push({ kind: 'comment', text })
+    else if (m[2]) out.push({ kind: 'string', text })
+    else if (m[3]) out.push({ kind: 'number', text })
+    else if (m[4]) out.push({ kind: MOD_KEYWORDS.has(text) ? 'keyword' : 'plain', text })
+    else out.push({ kind: 'plain', text })
   }
   return out
 }
@@ -188,6 +197,9 @@ export function highlight(src: string, lang: string): Token[] {
     case 'ps1':
       return highlightShell(src)
     case 'mod':
+    case 'pkl':
+    case 'vsmod':
+    case 'vssum':
       return highlightMod(src)
     case 'grammar':
       return highlightGrammar(src)

@@ -1,0 +1,192 @@
+# Vertex
+
+> Vertex (v0.2.0) is a general-purpose programming language for AI, cloud, systems and apps. It compiles to fast native code on macOS, Linux and Windows, runs GPU kernels on Metal, CUDA and AMD HIP, checks ownership and borrowing at compile time, and uses Apple Pkl vs.mod / vs.sum for package management.
+
+## Install
+- macOS / Linux: `curl -fsSL https://vertex-language.github.io/install.sh | sh`
+- Windows (PowerShell): `irm https://vertex-language.github.io/install.ps1 | iex`
+
+## Main Pages
+- [Home](https://vertexlang.org/)
+- [Download](https://vertexlang.org/download)
+- [Documentation](https://vertexlang.org/docs)
+- [Language Tour](https://vertexlang.org/learn)
+- [Package Reference](https://vertexlang.org/packages)
+- [Obsidian Backend](https://vertexlang.org/obsidian)
+
+## Documentation
+- [Async](https://vertexlang.org/docs/async): Wait on many things at once without a thread for each.
+- [Calling C](https://vertexlang.org/docs/c): Call C functions directly, with the unsafe parts marked.
+- [Classes](https://vertexlang.org/docs/classes): Share one object between many names.
+- [The vertex command](https://vertexlang.org/docs/cli): Create, build, run, test and manage modules.
+- [Collections](https://vertexlang.org/docs/collections): Store and transform groups of values.
+- [Key concepts](https://vertexlang.org/docs/concepts): The ideas the rest of Vertex builds on.
+- [Cryptography](https://vertexlang.org/docs/crypto): Hash, encrypt, sign and exchange keys, in pure Vertex.
+- [Dependencies](https://vertexlang.org/docs/dependencies): Add modules to your project with vertex add, configure optional features and platform targets in vs.mod, and pin exact commits and checksums in vs.sum.
+- [Enums and matching](https://vertexlang.org/docs/enums): Model data that can take one of several shapes.
+- [Handle errors](https://vertexlang.org/docs/errors): Return failures as values and decide where to handle them.
+- [Files and I/O](https://vertexlang.org/docs/files): Read and write files, and handle what goes wrong.
+- [Functions and closures](https://vertexlang.org/docs/functions): Declare functions and pass them around as values.
+- [Write kernels](https://vertexlang.org/docs/gpu-kernels): Groups, shared memory, subgroups and generic kernels.
+- [Run code on the GPU](https://vertexlang.org/docs/gpu): Write GPU kernels in Vertex, beside the code that launches them.
+- [Inline assembly](https://vertexlang.org/docs/grammar-asm): The asm and globalAsm built-ins for writing machine instructions inline.
+- [Attributes](https://vertexlang.org/docs/grammar-attributes): The @ attributes that annotate items, fields, parameters and expressions.
+- [Expressions](https://vertexlang.org/docs/grammar-expressions): Every kind of expression, from literals and operators to loops, match and await, with operator precedence.
+- [Index of productions](https://vertexlang.org/docs/grammar-index): Every production in the grammar, and the page that defines it.
+- [Items](https://vertexlang.org/docs/grammar-items): Source files, packages and imports, conditional compilation, and everything that can be declared at the top level: functions, types, traits, implementations and constants.
+- [Lexical structure](https://vertexlang.org/docs/grammar-lexical): How a .vs file becomes tokens: the input format, keywords, identifiers, comments, whitespace, literals and punctuation.
+- [Paths and visibility](https://vertexlang.org/docs/grammar-names): How names are written with ., and how public and internal control who can see them.
+- [Patterns](https://vertexlang.org/docs/grammar-patterns): The patterns used by let, match, if let, for and function parameters.
+- [Statements](https://vertexlang.org/docs/grammar-statements): Statements, how they are separated, and how let binds values.
+- [Types](https://vertexlang.org/docs/grammar-types): How types are written: paths, tuples, arrays, slices, references, pointers, function types, trait objects and bounds.
+- [Grammar](https://vertexlang.org/docs/grammar): The complete grammar of Vertex source files. Every construct the compiler accepts is written here as a production, with notes on how it reads.
+- [Hugging Face Hub](https://vertexlang.org/docs/hf): Find, download, verify and cache models, datasets and spaces from the Hugging Face Hub using standard $HF_HUB_CACHE and HF_* environment variables.
+- [HTTP](https://vertexlang.org/docs/http): Serve and fetch HTTP, with HTTPS built in.
+- [Install Vertex](https://vertexlang.org/docs/install): Install the latest release with one command on macOS, Linux or Windows, or build it from source.
+- [Macros](https://vertexlang.org/docs/macros): Generate code at compile time with hygienic declarative macro items and procedural macro modules.
+- [Ownership and borrowing](https://vertexlang.org/docs/ownership): How Vertex manages memory without a garbage collector.
+- [Packages and modules](https://vertexlang.org/docs/packages): Organize code into packages, and packages into modules.
+- [Platform bindings](https://vertexlang.org/docs/platforms): Call Windows and Apple system APIs directly.
+- [Quickstart](https://vertexlang.org/docs/quickstart): Install Vertex, write your first program, and run it in a few minutes.
+- [Regular expressions](https://vertexlang.org/docs/regex): Linear-time, Unicode-aware regular expressions with zero external dependencies.
+- [Safetensors](https://vertexlang.org/docs/safetensors): Read, validate and write .safetensors files and sharded checkpoints with zero-copy memory mapping and no GPU runtime dependencies.
+- [Serialization and JSON](https://vertexlang.org/docs/serial): Serialize and deserialize Vertex types with @derive(Serialize, Deserialize), work with typed or dynamic JSON, and preserve key order with IndexMap.
+- [Standard library](https://vertexlang.org/docs/std): What every program gets without asking.
+- [Structs and methods](https://vertexlang.org/docs/structs): Define your own types and give them behavior.
+- [Tensors](https://vertexlang.org/docs/tensor): N-dimensional arrays on the GPU, or on the CPU.
+- [Testing](https://vertexlang.org/docs/testing): Write tests next to your code and run them with one command.
+- [Threads](https://vertexlang.org/docs/threads): Run work in parallel, free of data races.
+- [TLS](https://vertexlang.org/docs/tls): TLS 1.3 clients and servers, written in Vertex.
+- [Traits and generics](https://vertexlang.org/docs/traits): Describe shared behavior and write code that works over any type that has it.
+- [URLs](https://vertexlang.org/docs/url): Parse, read and build URLs the way browsers do.
+- [Values and types](https://vertexlang.org/docs/values): Bind values, choose their types, and convert between them.
+- [WebSockets](https://vertexlang.org/docs/websocket): Serve and connect to WebSockets, on top of http.
+- [Windows and input](https://vertexlang.org/docs/window): Open windows and handle input, over each system's own APIs.
+
+## Obsidian Backend
+- [Architecture](https://vertexlang.org/obsidian/architecture): How Obsidian is put together: one crate per stage, from IR to linked program, with no dependencies outside the repository.
+- [Contributing](https://vertexlang.org/obsidian/contributing): Report bugs, suggest features, and run the tests.
+- [GPU kernels](https://vertexlang.org/obsidian/gpu): Write compute kernels in the same IR and compile them for Apple GPUs, as a .metallib, or NVIDIA GPUs, as PTX.
+- [Instruction reference](https://vertexlang.org/obsidian/instructions): All 130 opcodes of the IR, grouped by what they do. Every opcode is lowered on both x86-64 and AArch64.
+- [The IR](https://vertexlang.org/obsidian/ir): Obsidian's input is an SSA IR with ten value types, block parameters instead of phi nodes, and a text format, .obs, that round-trips exactly.
+- [Run code in memory](https://vertexlang.org/obsidian/jit): Compile IR and call it from the same process, without writing a file. The JIT maps code into executable memory, links it, and gives back function pointers.
+- [Use the library](https://vertexlang.org/obsidian/library): Build IR from Rust, check it, optimize it and emit an object file, assembly, an archive or GPU code, from your own compiler or tool.
+- [Objects and linking](https://vertexlang.org/obsidian/linking): Obsidian writes object files, static libraries, executables and shared libraries itself: every format, for every target, with no system linker.
+- [Quickstart](https://vertexlang.org/obsidian/quickstart): Build Obsidian, write a program in its IR, and turn it into a native executable in a few minutes.
+- [Targets](https://vertexlang.org/obsidian/targets): Obsidian builds native programs and libraries for three operating systems and four CPU architectures, and compute kernels for Apple and NVIDIA GPUs.
+
+## Packages
+- [fmt](https://vertexlang.org/packages/fmt) (Core): Format values as text, and the traits that make a type printable.
+- [string](https://vertexlang.org/packages/string) (Core): string, the owned, growable UTF-8 text type.
+- [str](https://vertexlang.org/packages/str) (Core): Functions for working with borrowed text, &string.
+- [char](https://vertexlang.org/packages/char) (Core): The char type: a single Unicode scalar value.
+- [option](https://vertexlang.org/packages/option) (Core): Option, a value that may be missing.
+- [result](https://vertexlang.org/packages/result) (Core): Result, the outcome of something that can fail.
+- [error](https://vertexlang.org/packages/error) (Core): The Error trait, shared by every error type.
+- [cmp](https://vertexlang.org/packages/cmp) (Core): Compare and order values.
+- [clone](https://vertexlang.org/packages/clone) (Core): Make explicit copies of values.
+- [default](https://vertexlang.org/packages/default) (Core): Give types a default value.
+- [convert](https://vertexlang.org/packages/convert) (Core): Convert between types.
+- [hash](https://vertexlang.org/packages/hash) (Core): Hash values, for maps and sets.
+- [ops](https://vertexlang.org/packages/ops) (Core): The traits behind operators, indexing and calls.
+- [iter](https://vertexlang.org/packages/iter) (Core): Iterators and the adapters that transform them.
+- [mem](https://vertexlang.org/packages/mem) (Core): Sizes, swaps and other low-level memory helpers.
+- [num](https://vertexlang.org/packages/num) (Core): Numbers: parsing, limits and checked arithmetic.
+- [any](https://vertexlang.org/packages/any) (Core): Inspect types at run time.
+- [marker](https://vertexlang.org/packages/marker) (Core): Marker traits such as Copy, Send and Sync.
+- [macros](https://vertexlang.org/packages/macros) (Core): Token streams, spans and procedural macro support.
+- [collections](https://vertexlang.org/packages/collections) (Data): Hash maps, sets, deques, priority queues and sorted maps.
+- [vec](https://vertexlang.org/packages/vec) (Data): Vec, a growable list.
+- [slice](https://vertexlang.org/packages/slice) (Data): Work with views into contiguous sequences.
+- [array](https://vertexlang.org/packages/array) (Data): Fixed-size arrays.
+- [boxed](https://vertexlang.org/packages/boxed) (Data): Box, a value on the heap with one owner.
+- [rc](https://vertexlang.org/packages/rc) (Data): Rc and Weak: shared ownership within one thread.
+- [cell](https://vertexlang.org/packages/cell) (Data): Change values behind a shared reference.
+- [bytes](https://vertexlang.org/packages/bytes) (Data): Byte buffers that are cheap to clone and slice.
+- [encoding/hex](https://vertexlang.org/packages/encoding/hex) (Data): Encode bytes as hexadecimal text and decode them back.
+- [encoding/base64](https://vertexlang.org/packages/encoding/base64) (Data): Encode bytes as Base64 text, standard or URL-safe, and decode them back.
+- [fs](https://vertexlang.org/packages/fs) (System): Read and write files and directories.
+- [io](https://vertexlang.org/packages/io) (System): Readers, writers and the errors they return.
+- [path](https://vertexlang.org/packages/path) (System): Build and take apart file system paths.
+- [env](https://vertexlang.org/packages/env) (System): Arguments, environment variables and the working directory.
+- [process](https://vertexlang.org/packages/process) (System): Run other programs and control this one.
+- [signal](https://vertexlang.org/packages/signal) (System): Handle operating system signals.
+- [random](https://vertexlang.org/packages/random) (System): Random numbers from the operating system.
+- [ffi](https://vertexlang.org/packages/ffi) (System): Types for talking to C.
+- [thread](https://vertexlang.org/packages/thread) (Concurrency): Spawn threads and wait for them.
+- [sync](https://vertexlang.org/packages/sync) (Concurrency): Share state between threads: Arc, Mutex, RwLock and more.
+- [sync/atomic](https://vertexlang.org/packages/sync/atomic) (Concurrency): Atomic integers and flags.
+- [channel](https://vertexlang.org/packages/channel) (Concurrency): Send values between threads and tasks.
+- [task](https://vertexlang.org/packages/task) (Concurrency): The async runtime: spawn, join, sleep and scopes.
+- [future](https://vertexlang.org/packages/future) (Concurrency): The Future trait behind async and await.
+- [time](https://vertexlang.org/packages/time) (Concurrency): Durations, instants and timers.
+- [net](https://vertexlang.org/packages/net) (Networking): TCP, UDP, addresses and DNS lookups.
+- [gpu](https://vertexlang.org/packages/gpu) (GPU): Kernels, devices, buffers and queues: run code on the GPU.
+- [gpu/subgroup](https://vertexlang.org/packages/gpu/subgroup) (GPU): Exchange values between the lanes of a subgroup.
+- [gpu/cuda](https://vertexlang.org/packages/gpu/cuda) (GPU): NVIDIA tensor-core matrix multiply and asynchronous copies.
+- [gpu/metal](https://vertexlang.org/packages/gpu/metal) (GPU): Apple GPU SIMD-group matrices.
+- [simd](https://vertexlang.org/packages/simd) (GPU): SIMD vectors: several numbers operated on together, on CPUs and GPUs.
+- [http](https://vertexlang.org/packages/http) (Official modules): Official HTTP/1.1 client and server package for Vertex.
+- [tls](https://vertexlang.org/packages/tls) (Official modules): TLS 1.3 for Vertex, in Vertex: clients, servers, and a sans-I/O core.
+- [tls/testing](https://vertexlang.org/packages/tls/testing) (Official modules): Certificates for tests: a throwaway CA that issues certificates for any name, so tests run real TLS without files or the OS's roots.
+- [websocket](https://vertexlang.org/packages/websocket) (Official modules): Official WebSocket package for Vertex: RFC 6455 client and server on top of http and tls.
+- [websocket/testing](https://vertexlang.org/packages/websocket/testing) (Official modules): WebSockets in tests, with no sockets: two connected WebSockets, or a client connected to any http handler through a real handshake.
+- [url](https://vertexlang.org/packages/url) (Official modules): URLs, parsed the way browsers parse them.
+- [crypto](https://vertexlang.org/packages/crypto) (Official modules): Official cryptography package for Vertex.
+- [crypto/ecdh](https://vertexlang.org/packages/crypto/ecdh) (Official modules): Elliptic Curve Diffie–Hellman over NIST curves P-256, P-384 and P-521.
+- [crypto/ecdsa](https://vertexlang.org/packages/crypto/ecdsa) (Official modules): ECDSA over NIST curves P-256, P-384 and P-521 (FIPS 186-4, RFC 6979).
+- [crypto/ed25519](https://vertexlang.org/packages/crypto/ed25519) (Official modules): Ed25519 signatures (RFC 8032) with ZIP 215 verification rules.
+- [crypto/hazmat](https://vertexlang.org/packages/crypto/hazmat) (Official modules): Hazardous low-level primitives.
+- [crypto/hpke](https://vertexlang.org/packages/crypto/hpke) (Official modules): Hybrid Public Key Encryption — HPKE Base Mode (RFC 9180).
+- [crypto/hybrid](https://vertexlang.org/packages/crypto/hybrid) (Official modules): Hybrid post-quantum key encapsulation.
+- [crypto/insecure](https://vertexlang.org/packages/crypto/insecure) (Official modules): Broken hashes, for old protocols only: Sha1 and Md5.
+- [crypto/mldsa](https://vertexlang.org/packages/crypto/mldsa) (Official modules): ML-DSA (FIPS 204): post-quantum digital signatures (ML-DSA-44, ML-DSA-65, ML-DSA-87).
+- [crypto/mlkem](https://vertexlang.org/packages/crypto/mlkem) (Official modules): ML-KEM (FIPS 203): ML-KEM-768 and ML-KEM-1024.
+- [crypto/password](https://vertexlang.org/packages/crypto/password) (Official modules): Password hashing: Argon2id (OWASP defaults, PHC format), plus verification of Argon2id, scrypt, and bcrypt hashes, and low-level PBKDF2, scrypt and Argon2id builders.
+- [crypto/rsa](https://vertexlang.org/packages/crypto/rsa) (Official modules): RSA signatures and encryption: RSASSA-PSS, RSASSA-PKCS1-v1_5, and RSAES-OAEP (RFC 8017).
+- [crypto/x25519](https://vertexlang.org/packages/crypto/x25519) (Official modules): X25519 key agreement (RFC 7748).
+- [crypto/x509](https://vertexlang.org/packages/crypto/x509) (Official modules): Issuing certificates, for tests, private CAs and ACME.
+- [serial](https://vertexlang.org/packages/serial) (Official modules): Format-agnostic serialization and deserialization with @derive(Serialize, Deserialize).
+- [serial/bytes](https://vertexlang.org/packages/serial/bytes) (Official modules): Byte arrays written as bytes.
+- [serial/de](https://vertexlang.org/packages/serial/de) (Official modules): What a Deserializer is made of.
+- [serial/de/value](https://vertexlang.org/packages/serial/de/value) (Official modules): Deserializers over values already in memory.
+- [serial/derive](https://vertexlang.org/packages/serial/derive) (Official modules): API reference for the Vertex serial/derive package.
+- [serial/private](https://vertexlang.org/packages/serial/private) (Official modules): Not part of the public API.
+- [serial/ser](https://vertexlang.org/packages/serial/ser) (Official modules): What a Serializer is made of.
+- [serial/test](https://vertexlang.org/packages/serial/test) (Official modules): Checks Serialize and Deserialize implementations without a format.
+- [json](https://vertexlang.org/packages/json) (Official modules): JSON serialization, deserialization and dynamic Value manipulation.
+- [json/de](https://vertexlang.org/packages/json/de) (Official modules): Reading JSON: the Deserializer, and the StreamDeserializer for many values in a row.
+- [json/error](https://vertexlang.org/packages/json/error) (Official modules): What goes wrong reading or writing JSON, and where.
+- [json/map](https://vertexlang.org/packages/json/map) (Official modules): Map, the type of JSON objects.
+- [json/ser](https://vertexlang.org/packages/json/ser) (Official modules): Writing JSON: the Serializer, and the Formatters that lay it out.
+- [json/value](https://vertexlang.org/packages/json/value) (Official modules): Value, which holds any JSON, for when there's no type for it.
+- [regex](https://vertexlang.org/packages/regex) (Official modules): Linear-time, Unicode-aware regular expressions with zero external dependencies.
+- [regex/bytes](https://vertexlang.org/packages/regex/bytes) (Official modules): Raw-byte regular expressions operating on &[uint8].
+- [indexmap](https://vertexlang.org/packages/indexmap) (Official modules): Insertion-order-preserving IndexMap and IndexSet collections.
+- [tensor](https://vertexlang.org/packages/tensor) (Official modules): N-dimensional arrays on any GPU device, or on the CPU.
+- [safetensors](https://vertexlang.org/packages/safetensors) (Official modules): Safe, zero-copy .safetensors reader, writer and sharded checkpoint loader.
+- [hf](https://vertexlang.org/packages/hf) (Official modules): Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.
+- [window](https://vertexlang.org/packages/window) (Official modules): Windows, input, the clipboard and native dialogs, over each system's own APIs.
+- [window/clipboard](https://vertexlang.org/packages/window/clipboard) (Official modules): The system clipboard.
+- [window/dialog](https://vertexlang.org/packages/window/dialog) (Official modules): Native file and message dialogs.
+- [window/macos](https://vertexlang.org/packages/window/macos) (Official modules): macOS-only settings.
+- [window/raw](https://vertexlang.org/packages/window/raw) (Official modules): Native handles for gpu and other renderers.
+- [window/testing](https://vertexlang.org/packages/window/testing) (Official modules): A headless backend for tests.
+- [quote](https://vertexlang.org/packages/quote) (Official modules): Token templating (quote, quoteSpanned, formatIdent) for procedural macros.
+- [syntax](https://vertexlang.org/packages/syntax) (Official modules): Vertex syntax tree and parser for procedural macros.
+- [darwin](https://vertexlang.org/packages/darwin) (Platform bindings): Apple platform bindings for Vertex: the Objective-C runtime and Apple's frameworks, one package per framework.
+- [darwin/appkit](https://vertexlang.org/packages/darwin/appkit) (Platform bindings): Apple's AppKit framework: the application, windows, views, events, screens, the cursor, the pasteboard, panels, alerts and menus.
+- [darwin/coregraphics](https://vertexlang.org/packages/darwin/coregraphics) (Platform bindings): Apple's CoreGraphics framework: geometry types and display services.
+- [darwin/foundation](https://vertexlang.org/packages/darwin/foundation) (Platform bindings): Apple's Foundation framework: strings, dates, URLs, arrays and run loops.
+- [darwin/metal](https://vertexlang.org/packages/darwin/metal) (Platform bindings): Apple's Metal framework: devices, command queues and buffers, buffers, and the value types they take.
+- [darwin/objc](https://vertexlang.org/packages/darwin/objc) (Platform bindings): The Objective-C runtime: classes, selectors, retained objects, autorelease pools, blocks, and typed objc_msgSend calls.
+- [darwin/quartzcore](https://vertexlang.org/packages/darwin/quartzcore) (Platform bindings): Apple's QuartzCore framework: Core Animation's Metal layer, its drawables, and display links.
+- [windows](https://vertexlang.org/packages/windows) (Platform bindings): Win32 bindings for Vertex, one package per API area.
+- [windows/com](https://vertexlang.org/packages/windows/com) (Platform bindings): COM: apartments, interfaces, and ComPtr<T>.
+- [windows/dwm](https://vertexlang.org/packages/windows/dwm) (Platform bindings): The desktop window manager (windows/dwm, dwmapi): window attributes such as the dark title bar, rounded corners and backdrops, and frame timing.
+- [windows/foundation](https://vertexlang.org/packages/windows/foundation) (Platform bindings): The base every other windows package builds on: handle and scalar types, geometry, GUIDs, errors, and UTF-16 strings.
+- [windows/gdi](https://vertexlang.org/packages/windows/gdi) (Platform bindings): Painting: the paint cycle, device contexts, and brushes.
+- [windows/registry](https://vertexlang.org/packages/windows/registry) (Platform bindings): The registry (windows/registry, advapi32): reading values, such as the user's light or dark app theme.
+- [windows/shell](https://vertexlang.org/packages/windows/shell) (Platform bindings): The shell: shell items (files and folders as the shell names them) and the common file dialogs.
+- [windows/system](https://vertexlang.org/packages/windows/system) (Platform bindings): Kernel services: modules and dynamic loading, threads, events and waits, and global memory (which the clipboard takes).
+- [windows/user](https://vertexlang.org/packages/windows/user) (Platform bindings): The window manager (windows/user, user32): window classes and windows, messages and the message loop, keyboard and mouse input, cursors, monitors and DPI, the clipboard, message boxes, timers and metrics.

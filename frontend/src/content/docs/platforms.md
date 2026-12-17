@@ -9,7 +9,7 @@ Two packages bind each system's own APIs for Vertex. Both link system libraries 
 `windows` binds Win32, one package per API area: `windows/foundation`, `windows/user`, `windows/gdi`, `windows/system`, `windows/com`, `windows/shell`, `windows/dwm` and `windows/registry`.
 
 ```bash
-vertex add windows --git https://github.com/vertex-language/windows
+vertex add windows
 ```
 
 - Functions, structs, fields and constants keep their Win32 names, such as `CreateWindowExW` and `WM_DPICHANGED`, so Microsoft's documentation applies as written.
@@ -22,7 +22,7 @@ vertex add windows --git https://github.com/vertex-language/windows
 `darwin` binds the Objective-C runtime and Apple's frameworks, one package per framework: `darwin/objc`, `darwin/foundation`, `darwin/appkit`, `darwin/coregraphics`, `darwin/quartzcore` and `darwin/metal`.
 
 ```bash
-vertex add darwin --git https://github.com/vertex-language/darwin
+vertex add darwin
 ```
 
 - Every message send is a typed function with the exact calling convention, not a variadic call.

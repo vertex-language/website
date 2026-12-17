@@ -29,7 +29,7 @@ const vertex = process.env.VERTEX ?? path.join(os.homedir(), '.vertex/bin/vertex
 
 // The official modules, from sibling checkouts unless --module says otherwise.
 const modules = new Map(
-  ['http', 'tls', 'crypto', 'url', 'websocket', 'tensor', 'window']
+  ['http', 'tls', 'crypto', 'url', 'websocket', 'tensor', 'window', 'serial', 'json', 'regex', 'indexmap', 'safetensors', 'hf']
     .map((m) => [m, path.join(root, '..', m)])
     .filter(([, dir]) => fs.existsSync(path.join(dir, 'vs.mod'))),
 )
@@ -84,13 +84,13 @@ async function check(pkgKey, file) {
     // Link every official module the program imports. Modules that others
     // depend on come last: adding websocket brings http in, and adding http
     // again from another source would conflict.
-    const order = ['websocket', 'window', 'tensor', 'http', 'tls', 'crypto', 'url']
+    const order = ['hf', 'websocket', 'window', 'tensor', 'safetensors', 'json', 'serial', 'regex', 'indexmap', 'http', 'tls', 'crypto', 'url']
     const imported = (m) => new RegExp(`^import .*"${m}(/[a-z0-9/]+)?"`, 'm').test(ex.code)
     const used = order.filter((m) => modules.has(m) && imported(m))
     if (used.length) {
-      fs.writeFileSync(path.join(work, 'vs.mod'), `module example\nversion 0.1.0\nvertex 0.1\n`)
+      fs.writeFileSync(path.join(work, 'vs.mod'), `name = "example"\nversion = "0.1.0"\nvertex = "0.2"\n`)
       for (const m of used) {
-        const add = await run(vertex, ['add', m, '--path', modules.get(m)], work, 120_000)
+        const add = await run(vertex, ['add', modules.get(m)], work, 120_000)
         if (add.code !== 0 && !/conflicting sources/.test(add.stderr)) return { ex, error: `vertex add ${m} failed:\n${add.stderr}` }
       }
     }
@@ -98,7 +98,7 @@ async function check(pkgKey, file) {
     const argv = used.length ? (ex.run ? ['run'] : ['build']) : ex.run ? ['run', 'main.vs'] : ['build']
     if (!used.length && !ex.run) {
       // `vertex build` needs a module; a bare file is checked by running it with a module around it.
-      fs.writeFileSync(path.join(work, 'vs.mod'), `module example\nversion 0.1.0\nvertex 0.1\n`)
+      fs.writeFileSync(path.join(work, 'vs.mod'), `name = "example"\nversion = "0.1.0"\nvertex = "0.2"\n`)
     }
     const res = await run(vertex, argv, work, 120_000)
     if (res.code !== 0) return { ex, error: (res.stderr || res.stdout || `killed by ${res.signal}`).slice(0, 4000) }

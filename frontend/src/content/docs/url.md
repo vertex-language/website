@@ -5,7 +5,7 @@ Parse, read and build URLs the way browsers do.
 `url` is the official URL package. It follows the WHATWG URL Standard, as browsers do, so a URL your service checks means the same thing to the browser or server that follows it. `http` and `websocket` take a `Url`.
 
 ```bash
-vertex add url --git https://github.com/vertex-language/url
+vertex add url
 ```
 
 ## Parse a URL

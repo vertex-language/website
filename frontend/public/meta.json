@@ -1,0 +1,3536 @@
+{
+  "site": "https://vertexlang.org",
+  "siteName": "Vertex",
+  "version": "v0.2.0",
+  "ogImage": "https://vertexlang.org/og-image.png",
+  "routes": {
+    "/": {
+      "title": "Vertex — A language for AI, cloud, systems and apps",
+      "description": "Vertex compiles to fast, native code across macOS, Linux and Windows, runs GPU kernels on Metal, CUDA and AMD HIP, and checks every move and borrow at compile time.",
+      "type": "website",
+      "priority": "1.0",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        }
+      ]
+    },
+    "/download": {
+      "title": "Download Vertex v0.2.0 | Vertex",
+      "description": "Install Vertex v0.2.0 on macOS, Linux or Windows with one command. Includes the vertex CLI, vsc compiler, and standard library.",
+      "type": "website",
+      "priority": "0.9",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Download",
+          "path": "/download"
+        }
+      ]
+    },
+    "/docs": {
+      "title": "Docs | Vertex",
+      "description": "Vertex documentation: quickstart, language tour, concurrency, GPU kernels, macros, packages, standard library, and complete grammar.",
+      "type": "website",
+      "priority": "0.9",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        }
+      ]
+    },
+    "/learn": {
+      "title": "Learn Vertex | Vertex",
+      "description": "A guided tour of the Vertex programming language in short chapters, each with a complete program that builds and runs.",
+      "type": "website",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Learn",
+          "path": "/learn"
+        }
+      ]
+    },
+    "/packages": {
+      "title": "Package Reference | Vertex",
+      "description": "API reference for every package in the Vertex standard library and all 17 official pure-Vertex modules.",
+      "type": "website",
+      "priority": "0.9",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        }
+      ]
+    },
+    "/obsidian": {
+      "title": "Obsidian Backend | Vertex",
+      "description": "Obsidian is Vertex’s native compiler backend: x86-64, AArch64, PTX, Metal AIR and AMDGPU code generation, object emission, linking, and JIT.",
+      "type": "website",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        }
+      ]
+    },
+    "/community": {
+      "title": "Community | Vertex",
+      "description": "Get involved with Vertex: report issues, contribute to the compiler and official packages, and set up VS Code editor support.",
+      "type": "website",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Community",
+          "path": "/community"
+        }
+      ]
+    },
+    "/docs/async": {
+      "title": "Async | Vertex Docs",
+      "description": "Wait on many things at once without a thread for each.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Async",
+          "path": "/docs/async"
+        }
+      ]
+    },
+    "/docs/c": {
+      "title": "Calling C | Vertex Docs",
+      "description": "Call C functions directly, with the unsafe parts marked.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Calling C",
+          "path": "/docs/c"
+        }
+      ]
+    },
+    "/docs/classes": {
+      "title": "Classes | Vertex Docs",
+      "description": "Share one object between many names.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Classes",
+          "path": "/docs/classes"
+        }
+      ]
+    },
+    "/docs/cli": {
+      "title": "The vertex command | Vertex Docs",
+      "description": "Create, build, run, test and manage modules.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "The vertex command",
+          "path": "/docs/cli"
+        }
+      ]
+    },
+    "/docs/collections": {
+      "title": "Collections | Vertex Docs",
+      "description": "Store and transform groups of values.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Collections",
+          "path": "/docs/collections"
+        }
+      ]
+    },
+    "/docs/concepts": {
+      "title": "Key concepts | Vertex Docs",
+      "description": "The ideas the rest of Vertex builds on.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Key concepts",
+          "path": "/docs/concepts"
+        }
+      ]
+    },
+    "/docs/crypto": {
+      "title": "Cryptography | Vertex Docs",
+      "description": "Hash, encrypt, sign and exchange keys, in pure Vertex.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Cryptography",
+          "path": "/docs/crypto"
+        }
+      ]
+    },
+    "/docs/dependencies": {
+      "title": "Dependencies | Vertex Docs",
+      "description": "Add modules to your project with vertex add, configure optional features and platform targets in vs.mod, and pin exact commits and checksums in vs.sum.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Dependencies",
+          "path": "/docs/dependencies"
+        }
+      ]
+    },
+    "/docs/enums": {
+      "title": "Enums and matching | Vertex Docs",
+      "description": "Model data that can take one of several shapes.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Enums and matching",
+          "path": "/docs/enums"
+        }
+      ]
+    },
+    "/docs/errors": {
+      "title": "Handle errors | Vertex Docs",
+      "description": "Return failures as values and decide where to handle them.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Handle errors",
+          "path": "/docs/errors"
+        }
+      ]
+    },
+    "/docs/files": {
+      "title": "Files and I/O | Vertex Docs",
+      "description": "Read and write files, and handle what goes wrong.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Files and I/O",
+          "path": "/docs/files"
+        }
+      ]
+    },
+    "/docs/functions": {
+      "title": "Functions and closures | Vertex Docs",
+      "description": "Declare functions and pass them around as values.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Functions and closures",
+          "path": "/docs/functions"
+        }
+      ]
+    },
+    "/docs/gpu-kernels": {
+      "title": "Write kernels | Vertex Docs",
+      "description": "Groups, shared memory, subgroups and generic kernels.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Write kernels",
+          "path": "/docs/gpu-kernels"
+        }
+      ]
+    },
+    "/docs/gpu": {
+      "title": "Run code on the GPU | Vertex Docs",
+      "description": "Write GPU kernels in Vertex, beside the code that launches them.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Run code on the GPU",
+          "path": "/docs/gpu"
+        }
+      ]
+    },
+    "/docs/grammar-asm": {
+      "title": "Inline assembly | Vertex Docs",
+      "description": "The asm and globalAsm built-ins for writing machine instructions inline.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Inline assembly",
+          "path": "/docs/grammar-asm"
+        }
+      ]
+    },
+    "/docs/grammar-attributes": {
+      "title": "Attributes | Vertex Docs",
+      "description": "The @ attributes that annotate items, fields, parameters and expressions.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Attributes",
+          "path": "/docs/grammar-attributes"
+        }
+      ]
+    },
+    "/docs/grammar-expressions": {
+      "title": "Expressions | Vertex Docs",
+      "description": "Every kind of expression, from literals and operators to loops, match and await, with operator precedence.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Expressions",
+          "path": "/docs/grammar-expressions"
+        }
+      ]
+    },
+    "/docs/grammar-index": {
+      "title": "Index of productions | Vertex Docs",
+      "description": "Every production in the grammar, and the page that defines it.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Index of productions",
+          "path": "/docs/grammar-index"
+        }
+      ]
+    },
+    "/docs/grammar-items": {
+      "title": "Items | Vertex Docs",
+      "description": "Source files, packages and imports, conditional compilation, and everything that can be declared at the top level: functions, types, traits, implementations and constants.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Items",
+          "path": "/docs/grammar-items"
+        }
+      ]
+    },
+    "/docs/grammar-lexical": {
+      "title": "Lexical structure | Vertex Docs",
+      "description": "How a .vs file becomes tokens: the input format, keywords, identifiers, comments, whitespace, literals and punctuation.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Lexical structure",
+          "path": "/docs/grammar-lexical"
+        }
+      ]
+    },
+    "/docs/grammar-names": {
+      "title": "Paths and visibility | Vertex Docs",
+      "description": "How names are written with ., and how public and internal control who can see them.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Paths and visibility",
+          "path": "/docs/grammar-names"
+        }
+      ]
+    },
+    "/docs/grammar-patterns": {
+      "title": "Patterns | Vertex Docs",
+      "description": "The patterns used by let, match, if let, for and function parameters.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Patterns",
+          "path": "/docs/grammar-patterns"
+        }
+      ]
+    },
+    "/docs/grammar-statements": {
+      "title": "Statements | Vertex Docs",
+      "description": "Statements, how they are separated, and how let binds values.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Statements",
+          "path": "/docs/grammar-statements"
+        }
+      ]
+    },
+    "/docs/grammar-types": {
+      "title": "Types | Vertex Docs",
+      "description": "How types are written: paths, tuples, arrays, slices, references, pointers, function types, trait objects and bounds.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Types",
+          "path": "/docs/grammar-types"
+        }
+      ]
+    },
+    "/docs/grammar": {
+      "title": "Grammar | Vertex Docs",
+      "description": "The complete grammar of Vertex source files. Every construct the compiler accepts is written here as a production, with notes on how it reads.",
+      "type": "article",
+      "priority": "0.6",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Grammar",
+          "path": "/docs/grammar"
+        }
+      ]
+    },
+    "/docs/hf": {
+      "title": "Hugging Face Hub | Vertex Docs",
+      "description": "Find, download, verify and cache models, datasets and spaces from the Hugging Face Hub using standard $HF_HUB_CACHE and HF_* environment variables.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Hugging Face Hub",
+          "path": "/docs/hf"
+        }
+      ]
+    },
+    "/docs/http": {
+      "title": "HTTP | Vertex Docs",
+      "description": "Serve and fetch HTTP, with HTTPS built in.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "HTTP",
+          "path": "/docs/http"
+        }
+      ]
+    },
+    "/docs/install": {
+      "title": "Install Vertex | Vertex Docs",
+      "description": "Install the latest release with one command on macOS, Linux or Windows, or build it from source.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Install Vertex",
+          "path": "/docs/install"
+        }
+      ]
+    },
+    "/docs/macros": {
+      "title": "Macros | Vertex Docs",
+      "description": "Generate code at compile time with hygienic declarative macro items and procedural macro modules.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Macros",
+          "path": "/docs/macros"
+        }
+      ]
+    },
+    "/docs/ownership": {
+      "title": "Ownership and borrowing | Vertex Docs",
+      "description": "How Vertex manages memory without a garbage collector.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Ownership and borrowing",
+          "path": "/docs/ownership"
+        }
+      ]
+    },
+    "/docs/packages": {
+      "title": "Packages and modules | Vertex Docs",
+      "description": "Organize code into packages, and packages into modules.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Packages and modules",
+          "path": "/docs/packages"
+        }
+      ]
+    },
+    "/docs/platforms": {
+      "title": "Platform bindings | Vertex Docs",
+      "description": "Call Windows and Apple system APIs directly.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Platform bindings",
+          "path": "/docs/platforms"
+        }
+      ]
+    },
+    "/docs/quickstart": {
+      "title": "Quickstart | Vertex Docs",
+      "description": "Install Vertex, write your first program, and run it in a few minutes.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Quickstart",
+          "path": "/docs/quickstart"
+        }
+      ]
+    },
+    "/docs/regex": {
+      "title": "Regular expressions | Vertex Docs",
+      "description": "Linear-time, Unicode-aware regular expressions with zero external dependencies.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Regular expressions",
+          "path": "/docs/regex"
+        }
+      ]
+    },
+    "/docs/safetensors": {
+      "title": "Safetensors | Vertex Docs",
+      "description": "Read, validate and write .safetensors files and sharded checkpoints with zero-copy memory mapping and no GPU runtime dependencies.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Safetensors",
+          "path": "/docs/safetensors"
+        }
+      ]
+    },
+    "/docs/serial": {
+      "title": "Serialization and JSON | Vertex Docs",
+      "description": "Serialize and deserialize Vertex types with @derive(Serialize, Deserialize), work with typed or dynamic JSON, and preserve key order with IndexMap.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Serialization and JSON",
+          "path": "/docs/serial"
+        }
+      ]
+    },
+    "/docs/std": {
+      "title": "Standard library | Vertex Docs",
+      "description": "What every program gets without asking.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Standard library",
+          "path": "/docs/std"
+        }
+      ]
+    },
+    "/docs/structs": {
+      "title": "Structs and methods | Vertex Docs",
+      "description": "Define your own types and give them behavior.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Structs and methods",
+          "path": "/docs/structs"
+        }
+      ]
+    },
+    "/docs/tensor": {
+      "title": "Tensors | Vertex Docs",
+      "description": "N-dimensional arrays on the GPU, or on the CPU.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Tensors",
+          "path": "/docs/tensor"
+        }
+      ]
+    },
+    "/docs/testing": {
+      "title": "Testing | Vertex Docs",
+      "description": "Write tests next to your code and run them with one command.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Testing",
+          "path": "/docs/testing"
+        }
+      ]
+    },
+    "/docs/threads": {
+      "title": "Threads | Vertex Docs",
+      "description": "Run work in parallel, free of data races.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Threads",
+          "path": "/docs/threads"
+        }
+      ]
+    },
+    "/docs/tls": {
+      "title": "TLS | Vertex Docs",
+      "description": "TLS 1.3 clients and servers, written in Vertex.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "TLS",
+          "path": "/docs/tls"
+        }
+      ]
+    },
+    "/docs/traits": {
+      "title": "Traits and generics | Vertex Docs",
+      "description": "Describe shared behavior and write code that works over any type that has it.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Traits and generics",
+          "path": "/docs/traits"
+        }
+      ]
+    },
+    "/docs/url": {
+      "title": "URLs | Vertex Docs",
+      "description": "Parse, read and build URLs the way browsers do.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "URLs",
+          "path": "/docs/url"
+        }
+      ]
+    },
+    "/docs/values": {
+      "title": "Values and types | Vertex Docs",
+      "description": "Bind values, choose their types, and convert between them.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Values and types",
+          "path": "/docs/values"
+        }
+      ]
+    },
+    "/docs/websocket": {
+      "title": "WebSockets | Vertex Docs",
+      "description": "Serve and connect to WebSockets, on top of http.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "WebSockets",
+          "path": "/docs/websocket"
+        }
+      ]
+    },
+    "/docs/window": {
+      "title": "Windows and input | Vertex Docs",
+      "description": "Open windows and handle input, over each system's own APIs.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Windows and input",
+          "path": "/docs/window"
+        }
+      ]
+    },
+    "/obsidian/architecture": {
+      "title": "Architecture | Obsidian",
+      "description": "How Obsidian is put together: one crate per stage, from IR to linked program, with no dependencies outside the repository.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Architecture",
+          "path": "/obsidian/architecture"
+        }
+      ]
+    },
+    "/obsidian/contributing": {
+      "title": "Contributing | Obsidian",
+      "description": "Report bugs, suggest features, and run the tests.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Contributing",
+          "path": "/obsidian/contributing"
+        }
+      ]
+    },
+    "/obsidian/gpu": {
+      "title": "GPU kernels | Obsidian",
+      "description": "Write compute kernels in the same IR and compile them for Apple GPUs, as a .metallib, or NVIDIA GPUs, as PTX.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "GPU kernels",
+          "path": "/obsidian/gpu"
+        }
+      ]
+    },
+    "/obsidian/instructions": {
+      "title": "Instruction reference | Obsidian",
+      "description": "All 130 opcodes of the IR, grouped by what they do. Every opcode is lowered on both x86-64 and AArch64.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Instruction reference",
+          "path": "/obsidian/instructions"
+        }
+      ]
+    },
+    "/obsidian/ir": {
+      "title": "The IR | Obsidian",
+      "description": "Obsidian's input is an SSA IR with ten value types, block parameters instead of phi nodes, and a text format, .obs, that round-trips exactly.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "The IR",
+          "path": "/obsidian/ir"
+        }
+      ]
+    },
+    "/obsidian/jit": {
+      "title": "Run code in memory | Obsidian",
+      "description": "Compile IR and call it from the same process, without writing a file. The JIT maps code into executable memory, links it, and gives back function pointers.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Run code in memory",
+          "path": "/obsidian/jit"
+        }
+      ]
+    },
+    "/obsidian/library": {
+      "title": "Use the library | Obsidian",
+      "description": "Build IR from Rust, check it, optimize it and emit an object file, assembly, an archive or GPU code, from your own compiler or tool.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Use the library",
+          "path": "/obsidian/library"
+        }
+      ]
+    },
+    "/obsidian/linking": {
+      "title": "Objects and linking | Obsidian",
+      "description": "Obsidian writes object files, static libraries, executables and shared libraries itself: every format, for every target, with no system linker.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Objects and linking",
+          "path": "/obsidian/linking"
+        }
+      ]
+    },
+    "/obsidian/quickstart": {
+      "title": "Quickstart | Obsidian",
+      "description": "Build Obsidian, write a program in its IR, and turn it into a native executable in a few minutes.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Quickstart",
+          "path": "/obsidian/quickstart"
+        }
+      ]
+    },
+    "/obsidian/targets": {
+      "title": "Targets | Obsidian",
+      "description": "Obsidian builds native programs and libraries for three operating systems and four CPU architectures, and compute kernels for Apple and NVIDIA GPUs.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Obsidian",
+          "path": "/obsidian"
+        },
+        {
+          "name": "Targets",
+          "path": "/obsidian/targets"
+        }
+      ]
+    },
+    "/packages/fmt": {
+      "title": "fmt — Package Reference | Vertex",
+      "description": "Format values as text, and the traits that make a type printable.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "fmt",
+          "path": "/packages/fmt"
+        }
+      ]
+    },
+    "/packages/string": {
+      "title": "string — Package Reference | Vertex",
+      "description": "string, the owned, growable UTF-8 text type.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "string",
+          "path": "/packages/string"
+        }
+      ]
+    },
+    "/packages/str": {
+      "title": "str — Package Reference | Vertex",
+      "description": "Functions for working with borrowed text, &string.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "str",
+          "path": "/packages/str"
+        }
+      ]
+    },
+    "/packages/char": {
+      "title": "char — Package Reference | Vertex",
+      "description": "The char type: a single Unicode scalar value.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "char",
+          "path": "/packages/char"
+        }
+      ]
+    },
+    "/packages/option": {
+      "title": "option — Package Reference | Vertex",
+      "description": "Option, a value that may be missing.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "option",
+          "path": "/packages/option"
+        }
+      ]
+    },
+    "/packages/result": {
+      "title": "result — Package Reference | Vertex",
+      "description": "Result, the outcome of something that can fail.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "result",
+          "path": "/packages/result"
+        }
+      ]
+    },
+    "/packages/error": {
+      "title": "error — Package Reference | Vertex",
+      "description": "The Error trait, shared by every error type.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "error",
+          "path": "/packages/error"
+        }
+      ]
+    },
+    "/packages/cmp": {
+      "title": "cmp — Package Reference | Vertex",
+      "description": "Compare and order values.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "cmp",
+          "path": "/packages/cmp"
+        }
+      ]
+    },
+    "/packages/clone": {
+      "title": "clone — Package Reference | Vertex",
+      "description": "Make explicit copies of values.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "clone",
+          "path": "/packages/clone"
+        }
+      ]
+    },
+    "/packages/default": {
+      "title": "default — Package Reference | Vertex",
+      "description": "Give types a default value.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "default",
+          "path": "/packages/default"
+        }
+      ]
+    },
+    "/packages/convert": {
+      "title": "convert — Package Reference | Vertex",
+      "description": "Convert between types.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "convert",
+          "path": "/packages/convert"
+        }
+      ]
+    },
+    "/packages/hash": {
+      "title": "hash — Package Reference | Vertex",
+      "description": "Hash values, for maps and sets.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "hash",
+          "path": "/packages/hash"
+        }
+      ]
+    },
+    "/packages/ops": {
+      "title": "ops — Package Reference | Vertex",
+      "description": "The traits behind operators, indexing and calls.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "ops",
+          "path": "/packages/ops"
+        }
+      ]
+    },
+    "/packages/iter": {
+      "title": "iter — Package Reference | Vertex",
+      "description": "Iterators and the adapters that transform them.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "iter",
+          "path": "/packages/iter"
+        }
+      ]
+    },
+    "/packages/mem": {
+      "title": "mem — Package Reference | Vertex",
+      "description": "Sizes, swaps and other low-level memory helpers.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "mem",
+          "path": "/packages/mem"
+        }
+      ]
+    },
+    "/packages/num": {
+      "title": "num — Package Reference | Vertex",
+      "description": "Numbers: parsing, limits and checked arithmetic.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "num",
+          "path": "/packages/num"
+        }
+      ]
+    },
+    "/packages/any": {
+      "title": "any — Package Reference | Vertex",
+      "description": "Inspect types at run time.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "any",
+          "path": "/packages/any"
+        }
+      ]
+    },
+    "/packages/marker": {
+      "title": "marker — Package Reference | Vertex",
+      "description": "Marker traits such as Copy, Send and Sync.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "marker",
+          "path": "/packages/marker"
+        }
+      ]
+    },
+    "/packages/macros": {
+      "title": "macros — Package Reference | Vertex",
+      "description": "Token streams, spans and procedural macro support.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "macros",
+          "path": "/packages/macros"
+        }
+      ]
+    },
+    "/packages/collections": {
+      "title": "collections — Package Reference | Vertex",
+      "description": "Hash maps, sets, deques, priority queues and sorted maps.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "collections",
+          "path": "/packages/collections"
+        }
+      ]
+    },
+    "/packages/vec": {
+      "title": "vec — Package Reference | Vertex",
+      "description": "Vec, a growable list.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "vec",
+          "path": "/packages/vec"
+        }
+      ]
+    },
+    "/packages/slice": {
+      "title": "slice — Package Reference | Vertex",
+      "description": "Work with views into contiguous sequences.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "slice",
+          "path": "/packages/slice"
+        }
+      ]
+    },
+    "/packages/array": {
+      "title": "array — Package Reference | Vertex",
+      "description": "Fixed-size arrays.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "array",
+          "path": "/packages/array"
+        }
+      ]
+    },
+    "/packages/boxed": {
+      "title": "boxed — Package Reference | Vertex",
+      "description": "Box, a value on the heap with one owner.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "boxed",
+          "path": "/packages/boxed"
+        }
+      ]
+    },
+    "/packages/rc": {
+      "title": "rc — Package Reference | Vertex",
+      "description": "Rc and Weak: shared ownership within one thread.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "rc",
+          "path": "/packages/rc"
+        }
+      ]
+    },
+    "/packages/cell": {
+      "title": "cell — Package Reference | Vertex",
+      "description": "Change values behind a shared reference.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "cell",
+          "path": "/packages/cell"
+        }
+      ]
+    },
+    "/packages/bytes": {
+      "title": "bytes — Package Reference | Vertex",
+      "description": "Byte buffers that are cheap to clone and slice.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "bytes",
+          "path": "/packages/bytes"
+        }
+      ]
+    },
+    "/packages/encoding/hex": {
+      "title": "encoding/hex — Package Reference | Vertex",
+      "description": "Encode bytes as hexadecimal text and decode them back.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "encoding/hex",
+          "path": "/packages/encoding/hex"
+        }
+      ]
+    },
+    "/packages/encoding/base64": {
+      "title": "encoding/base64 — Package Reference | Vertex",
+      "description": "Encode bytes as Base64 text, standard or URL-safe, and decode them back.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "encoding/base64",
+          "path": "/packages/encoding/base64"
+        }
+      ]
+    },
+    "/packages/fs": {
+      "title": "fs — Package Reference | Vertex",
+      "description": "Read and write files and directories.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "fs",
+          "path": "/packages/fs"
+        }
+      ]
+    },
+    "/packages/io": {
+      "title": "io — Package Reference | Vertex",
+      "description": "Readers, writers and the errors they return.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "io",
+          "path": "/packages/io"
+        }
+      ]
+    },
+    "/packages/path": {
+      "title": "path — Package Reference | Vertex",
+      "description": "Build and take apart file system paths.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "path",
+          "path": "/packages/path"
+        }
+      ]
+    },
+    "/packages/env": {
+      "title": "env — Package Reference | Vertex",
+      "description": "Arguments, environment variables and the working directory.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "env",
+          "path": "/packages/env"
+        }
+      ]
+    },
+    "/packages/process": {
+      "title": "process — Package Reference | Vertex",
+      "description": "Run other programs and control this one.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "process",
+          "path": "/packages/process"
+        }
+      ]
+    },
+    "/packages/signal": {
+      "title": "signal — Package Reference | Vertex",
+      "description": "Handle operating system signals.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "signal",
+          "path": "/packages/signal"
+        }
+      ]
+    },
+    "/packages/random": {
+      "title": "random — Package Reference | Vertex",
+      "description": "Random numbers from the operating system.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "random",
+          "path": "/packages/random"
+        }
+      ]
+    },
+    "/packages/ffi": {
+      "title": "ffi — Package Reference | Vertex",
+      "description": "Types for talking to C.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "ffi",
+          "path": "/packages/ffi"
+        }
+      ]
+    },
+    "/packages/thread": {
+      "title": "thread — Package Reference | Vertex",
+      "description": "Spawn threads and wait for them.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "thread",
+          "path": "/packages/thread"
+        }
+      ]
+    },
+    "/packages/sync": {
+      "title": "sync — Package Reference | Vertex",
+      "description": "Share state between threads: Arc, Mutex, RwLock and more.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "sync",
+          "path": "/packages/sync"
+        }
+      ]
+    },
+    "/packages/sync/atomic": {
+      "title": "sync/atomic — Package Reference | Vertex",
+      "description": "Atomic integers and flags.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "sync/atomic",
+          "path": "/packages/sync/atomic"
+        }
+      ]
+    },
+    "/packages/channel": {
+      "title": "channel — Package Reference | Vertex",
+      "description": "Send values between threads and tasks.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "channel",
+          "path": "/packages/channel"
+        }
+      ]
+    },
+    "/packages/task": {
+      "title": "task — Package Reference | Vertex",
+      "description": "The async runtime: spawn, join, sleep and scopes.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "task",
+          "path": "/packages/task"
+        }
+      ]
+    },
+    "/packages/future": {
+      "title": "future — Package Reference | Vertex",
+      "description": "The Future trait behind async and await.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "future",
+          "path": "/packages/future"
+        }
+      ]
+    },
+    "/packages/time": {
+      "title": "time — Package Reference | Vertex",
+      "description": "Durations, instants and timers.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "time",
+          "path": "/packages/time"
+        }
+      ]
+    },
+    "/packages/net": {
+      "title": "net — Package Reference | Vertex",
+      "description": "TCP, UDP, addresses and DNS lookups.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "net",
+          "path": "/packages/net"
+        }
+      ]
+    },
+    "/packages/gpu": {
+      "title": "gpu — Package Reference | Vertex",
+      "description": "Kernels, devices, buffers and queues: run code on the GPU.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "gpu",
+          "path": "/packages/gpu"
+        }
+      ]
+    },
+    "/packages/gpu/subgroup": {
+      "title": "gpu/subgroup — Package Reference | Vertex",
+      "description": "Exchange values between the lanes of a subgroup.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "gpu/subgroup",
+          "path": "/packages/gpu/subgroup"
+        }
+      ]
+    },
+    "/packages/gpu/cuda": {
+      "title": "gpu/cuda — Package Reference | Vertex",
+      "description": "NVIDIA tensor-core matrix multiply and asynchronous copies.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "gpu/cuda",
+          "path": "/packages/gpu/cuda"
+        }
+      ]
+    },
+    "/packages/gpu/metal": {
+      "title": "gpu/metal — Package Reference | Vertex",
+      "description": "Apple GPU SIMD-group matrices.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "gpu/metal",
+          "path": "/packages/gpu/metal"
+        }
+      ]
+    },
+    "/packages/simd": {
+      "title": "simd — Package Reference | Vertex",
+      "description": "SIMD vectors: several numbers operated on together, on CPUs and GPUs.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "simd",
+          "path": "/packages/simd"
+        }
+      ]
+    },
+    "/packages/http": {
+      "title": "http — Package Reference | Vertex",
+      "description": "Official HTTP/1.1 client and server package for Vertex.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "http",
+          "path": "/packages/http"
+        }
+      ]
+    },
+    "/packages/tls": {
+      "title": "tls — Package Reference | Vertex",
+      "description": "TLS 1.3 for Vertex, in Vertex: clients, servers, and a sans-I/O core.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "tls",
+          "path": "/packages/tls"
+        }
+      ]
+    },
+    "/packages/tls/testing": {
+      "title": "tls/testing — Package Reference | Vertex",
+      "description": "Certificates for tests: a throwaway CA that issues certificates for any name, so tests run real TLS without files or the OS's roots.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "tls/testing",
+          "path": "/packages/tls/testing"
+        }
+      ]
+    },
+    "/packages/websocket": {
+      "title": "websocket — Package Reference | Vertex",
+      "description": "Official WebSocket package for Vertex: RFC 6455 client and server on top of http and tls.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "websocket",
+          "path": "/packages/websocket"
+        }
+      ]
+    },
+    "/packages/websocket/testing": {
+      "title": "websocket/testing — Package Reference | Vertex",
+      "description": "WebSockets in tests, with no sockets: two connected WebSockets, or a client connected to any http handler through a real handshake.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "websocket/testing",
+          "path": "/packages/websocket/testing"
+        }
+      ]
+    },
+    "/packages/url": {
+      "title": "url — Package Reference | Vertex",
+      "description": "URLs, parsed the way browsers parse them.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "url",
+          "path": "/packages/url"
+        }
+      ]
+    },
+    "/packages/crypto": {
+      "title": "crypto — Package Reference | Vertex",
+      "description": "Official cryptography package for Vertex.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto",
+          "path": "/packages/crypto"
+        }
+      ]
+    },
+    "/packages/crypto/ecdh": {
+      "title": "crypto/ecdh — Package Reference | Vertex",
+      "description": "Elliptic Curve Diffie–Hellman over NIST curves P-256, P-384 and P-521.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/ecdh",
+          "path": "/packages/crypto/ecdh"
+        }
+      ]
+    },
+    "/packages/crypto/ecdsa": {
+      "title": "crypto/ecdsa — Package Reference | Vertex",
+      "description": "ECDSA over NIST curves P-256, P-384 and P-521 (FIPS 186-4, RFC 6979).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/ecdsa",
+          "path": "/packages/crypto/ecdsa"
+        }
+      ]
+    },
+    "/packages/crypto/ed25519": {
+      "title": "crypto/ed25519 — Package Reference | Vertex",
+      "description": "Ed25519 signatures (RFC 8032) with ZIP 215 verification rules.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/ed25519",
+          "path": "/packages/crypto/ed25519"
+        }
+      ]
+    },
+    "/packages/crypto/hazmat": {
+      "title": "crypto/hazmat — Package Reference | Vertex",
+      "description": "Hazardous low-level primitives.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/hazmat",
+          "path": "/packages/crypto/hazmat"
+        }
+      ]
+    },
+    "/packages/crypto/hpke": {
+      "title": "crypto/hpke — Package Reference | Vertex",
+      "description": "Hybrid Public Key Encryption — HPKE Base Mode (RFC 9180).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/hpke",
+          "path": "/packages/crypto/hpke"
+        }
+      ]
+    },
+    "/packages/crypto/hybrid": {
+      "title": "crypto/hybrid — Package Reference | Vertex",
+      "description": "Hybrid post-quantum key encapsulation.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/hybrid",
+          "path": "/packages/crypto/hybrid"
+        }
+      ]
+    },
+    "/packages/crypto/insecure": {
+      "title": "crypto/insecure — Package Reference | Vertex",
+      "description": "Broken hashes, for old protocols only: Sha1 and Md5.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/insecure",
+          "path": "/packages/crypto/insecure"
+        }
+      ]
+    },
+    "/packages/crypto/mldsa": {
+      "title": "crypto/mldsa — Package Reference | Vertex",
+      "description": "ML-DSA (FIPS 204): post-quantum digital signatures (ML-DSA-44, ML-DSA-65, ML-DSA-87).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/mldsa",
+          "path": "/packages/crypto/mldsa"
+        }
+      ]
+    },
+    "/packages/crypto/mlkem": {
+      "title": "crypto/mlkem — Package Reference | Vertex",
+      "description": "ML-KEM (FIPS 203): ML-KEM-768 and ML-KEM-1024.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/mlkem",
+          "path": "/packages/crypto/mlkem"
+        }
+      ]
+    },
+    "/packages/crypto/password": {
+      "title": "crypto/password — Package Reference | Vertex",
+      "description": "Password hashing: Argon2id (OWASP defaults, PHC format), plus verification of Argon2id, scrypt, and bcrypt hashes, and low-level PBKDF2, scrypt and Argon2id builders.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/password",
+          "path": "/packages/crypto/password"
+        }
+      ]
+    },
+    "/packages/crypto/rsa": {
+      "title": "crypto/rsa — Package Reference | Vertex",
+      "description": "RSA signatures and encryption: RSASSA-PSS, RSASSA-PKCS1-v1_5, and RSAES-OAEP (RFC 8017).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/rsa",
+          "path": "/packages/crypto/rsa"
+        }
+      ]
+    },
+    "/packages/crypto/x25519": {
+      "title": "crypto/x25519 — Package Reference | Vertex",
+      "description": "X25519 key agreement (RFC 7748).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/x25519",
+          "path": "/packages/crypto/x25519"
+        }
+      ]
+    },
+    "/packages/crypto/x509": {
+      "title": "crypto/x509 — Package Reference | Vertex",
+      "description": "Issuing certificates, for tests, private CAs and ACME.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "crypto/x509",
+          "path": "/packages/crypto/x509"
+        }
+      ]
+    },
+    "/packages/serial": {
+      "title": "serial — Package Reference | Vertex",
+      "description": "Format-agnostic serialization and deserialization with @derive(Serialize, Deserialize).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial",
+          "path": "/packages/serial"
+        }
+      ]
+    },
+    "/packages/serial/bytes": {
+      "title": "serial/bytes — Package Reference | Vertex",
+      "description": "Byte arrays written as bytes.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/bytes",
+          "path": "/packages/serial/bytes"
+        }
+      ]
+    },
+    "/packages/serial/de": {
+      "title": "serial/de — Package Reference | Vertex",
+      "description": "What a Deserializer is made of.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/de",
+          "path": "/packages/serial/de"
+        }
+      ]
+    },
+    "/packages/serial/de/value": {
+      "title": "serial/de/value — Package Reference | Vertex",
+      "description": "Deserializers over values already in memory.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/de/value",
+          "path": "/packages/serial/de/value"
+        }
+      ]
+    },
+    "/packages/serial/derive": {
+      "title": "serial/derive — Package Reference | Vertex",
+      "description": "API reference for the Vertex serial/derive package.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/derive",
+          "path": "/packages/serial/derive"
+        }
+      ]
+    },
+    "/packages/serial/private": {
+      "title": "serial/private — Package Reference | Vertex",
+      "description": "Not part of the public API.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/private",
+          "path": "/packages/serial/private"
+        }
+      ]
+    },
+    "/packages/serial/ser": {
+      "title": "serial/ser — Package Reference | Vertex",
+      "description": "What a Serializer is made of.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/ser",
+          "path": "/packages/serial/ser"
+        }
+      ]
+    },
+    "/packages/serial/test": {
+      "title": "serial/test — Package Reference | Vertex",
+      "description": "Checks Serialize and Deserialize implementations without a format.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "serial/test",
+          "path": "/packages/serial/test"
+        }
+      ]
+    },
+    "/packages/json": {
+      "title": "json — Package Reference | Vertex",
+      "description": "JSON serialization, deserialization and dynamic Value manipulation.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "json",
+          "path": "/packages/json"
+        }
+      ]
+    },
+    "/packages/json/de": {
+      "title": "json/de — Package Reference | Vertex",
+      "description": "Reading JSON: the Deserializer, and the StreamDeserializer for many values in a row.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "json/de",
+          "path": "/packages/json/de"
+        }
+      ]
+    },
+    "/packages/json/error": {
+      "title": "json/error — Package Reference | Vertex",
+      "description": "What goes wrong reading or writing JSON, and where.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "json/error",
+          "path": "/packages/json/error"
+        }
+      ]
+    },
+    "/packages/json/map": {
+      "title": "json/map — Package Reference | Vertex",
+      "description": "Map, the type of JSON objects.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "json/map",
+          "path": "/packages/json/map"
+        }
+      ]
+    },
+    "/packages/json/ser": {
+      "title": "json/ser — Package Reference | Vertex",
+      "description": "Writing JSON: the Serializer, and the Formatters that lay it out.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "json/ser",
+          "path": "/packages/json/ser"
+        }
+      ]
+    },
+    "/packages/json/value": {
+      "title": "json/value — Package Reference | Vertex",
+      "description": "Value, which holds any JSON, for when there's no type for it.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "json/value",
+          "path": "/packages/json/value"
+        }
+      ]
+    },
+    "/packages/regex": {
+      "title": "regex — Package Reference | Vertex",
+      "description": "Linear-time, Unicode-aware regular expressions with zero external dependencies.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "regex",
+          "path": "/packages/regex"
+        }
+      ]
+    },
+    "/packages/regex/bytes": {
+      "title": "regex/bytes — Package Reference | Vertex",
+      "description": "Raw-byte regular expressions operating on &[uint8].",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "regex/bytes",
+          "path": "/packages/regex/bytes"
+        }
+      ]
+    },
+    "/packages/indexmap": {
+      "title": "indexmap — Package Reference | Vertex",
+      "description": "Insertion-order-preserving IndexMap and IndexSet collections.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "indexmap",
+          "path": "/packages/indexmap"
+        }
+      ]
+    },
+    "/packages/tensor": {
+      "title": "tensor — Package Reference | Vertex",
+      "description": "N-dimensional arrays on any GPU device, or on the CPU.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "tensor",
+          "path": "/packages/tensor"
+        }
+      ]
+    },
+    "/packages/safetensors": {
+      "title": "safetensors — Package Reference | Vertex",
+      "description": "Safe, zero-copy .safetensors reader, writer and sharded checkpoint loader.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "safetensors",
+          "path": "/packages/safetensors"
+        }
+      ]
+    },
+    "/packages/hf": {
+      "title": "hf — Package Reference | Vertex",
+      "description": "Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "hf",
+          "path": "/packages/hf"
+        }
+      ]
+    },
+    "/packages/window": {
+      "title": "window — Package Reference | Vertex",
+      "description": "Windows, input, the clipboard and native dialogs, over each system's own APIs.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "window",
+          "path": "/packages/window"
+        }
+      ]
+    },
+    "/packages/window/clipboard": {
+      "title": "window/clipboard — Package Reference | Vertex",
+      "description": "The system clipboard.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "window/clipboard",
+          "path": "/packages/window/clipboard"
+        }
+      ]
+    },
+    "/packages/window/dialog": {
+      "title": "window/dialog — Package Reference | Vertex",
+      "description": "Native file and message dialogs.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "window/dialog",
+          "path": "/packages/window/dialog"
+        }
+      ]
+    },
+    "/packages/window/macos": {
+      "title": "window/macos — Package Reference | Vertex",
+      "description": "macOS-only settings.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "window/macos",
+          "path": "/packages/window/macos"
+        }
+      ]
+    },
+    "/packages/window/raw": {
+      "title": "window/raw — Package Reference | Vertex",
+      "description": "Native handles for gpu and other renderers.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "window/raw",
+          "path": "/packages/window/raw"
+        }
+      ]
+    },
+    "/packages/window/testing": {
+      "title": "window/testing — Package Reference | Vertex",
+      "description": "A headless backend for tests.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "window/testing",
+          "path": "/packages/window/testing"
+        }
+      ]
+    },
+    "/packages/quote": {
+      "title": "quote — Package Reference | Vertex",
+      "description": "Token templating (quote, quoteSpanned, formatIdent) for procedural macros.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "quote",
+          "path": "/packages/quote"
+        }
+      ]
+    },
+    "/packages/syntax": {
+      "title": "syntax — Package Reference | Vertex",
+      "description": "Vertex syntax tree and parser for procedural macros.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "syntax",
+          "path": "/packages/syntax"
+        }
+      ]
+    },
+    "/packages/darwin": {
+      "title": "darwin — Package Reference | Vertex",
+      "description": "Apple platform bindings for Vertex: the Objective-C runtime and Apple's frameworks, one package per framework.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin",
+          "path": "/packages/darwin"
+        }
+      ]
+    },
+    "/packages/darwin/appkit": {
+      "title": "darwin/appkit — Package Reference | Vertex",
+      "description": "Apple's AppKit framework: the application, windows, views, events, screens, the cursor, the pasteboard, panels, alerts and menus.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin/appkit",
+          "path": "/packages/darwin/appkit"
+        }
+      ]
+    },
+    "/packages/darwin/coregraphics": {
+      "title": "darwin/coregraphics — Package Reference | Vertex",
+      "description": "Apple's CoreGraphics framework: geometry types and display services.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin/coregraphics",
+          "path": "/packages/darwin/coregraphics"
+        }
+      ]
+    },
+    "/packages/darwin/foundation": {
+      "title": "darwin/foundation — Package Reference | Vertex",
+      "description": "Apple's Foundation framework: strings, dates, URLs, arrays and run loops.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin/foundation",
+          "path": "/packages/darwin/foundation"
+        }
+      ]
+    },
+    "/packages/darwin/metal": {
+      "title": "darwin/metal — Package Reference | Vertex",
+      "description": "Apple's Metal framework: devices, command queues and buffers, buffers, and the value types they take.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin/metal",
+          "path": "/packages/darwin/metal"
+        }
+      ]
+    },
+    "/packages/darwin/objc": {
+      "title": "darwin/objc — Package Reference | Vertex",
+      "description": "The Objective-C runtime: classes, selectors, retained objects, autorelease pools, blocks, and typed objc_msgSend calls.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin/objc",
+          "path": "/packages/darwin/objc"
+        }
+      ]
+    },
+    "/packages/darwin/quartzcore": {
+      "title": "darwin/quartzcore — Package Reference | Vertex",
+      "description": "Apple's QuartzCore framework: Core Animation's Metal layer, its drawables, and display links.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "darwin/quartzcore",
+          "path": "/packages/darwin/quartzcore"
+        }
+      ]
+    },
+    "/packages/windows": {
+      "title": "windows — Package Reference | Vertex",
+      "description": "Win32 bindings for Vertex, one package per API area.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows",
+          "path": "/packages/windows"
+        }
+      ]
+    },
+    "/packages/windows/com": {
+      "title": "windows/com — Package Reference | Vertex",
+      "description": "COM: apartments, interfaces, and ComPtr<T>.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/com",
+          "path": "/packages/windows/com"
+        }
+      ]
+    },
+    "/packages/windows/dwm": {
+      "title": "windows/dwm — Package Reference | Vertex",
+      "description": "The desktop window manager (windows/dwm, dwmapi): window attributes such as the dark title bar, rounded corners and backdrops, and frame timing.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/dwm",
+          "path": "/packages/windows/dwm"
+        }
+      ]
+    },
+    "/packages/windows/foundation": {
+      "title": "windows/foundation — Package Reference | Vertex",
+      "description": "The base every other windows package builds on: handle and scalar types, geometry, GUIDs, errors, and UTF-16 strings.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/foundation",
+          "path": "/packages/windows/foundation"
+        }
+      ]
+    },
+    "/packages/windows/gdi": {
+      "title": "windows/gdi — Package Reference | Vertex",
+      "description": "Painting: the paint cycle, device contexts, and brushes.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/gdi",
+          "path": "/packages/windows/gdi"
+        }
+      ]
+    },
+    "/packages/windows/registry": {
+      "title": "windows/registry — Package Reference | Vertex",
+      "description": "The registry (windows/registry, advapi32): reading values, such as the user's light or dark app theme.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/registry",
+          "path": "/packages/windows/registry"
+        }
+      ]
+    },
+    "/packages/windows/shell": {
+      "title": "windows/shell — Package Reference | Vertex",
+      "description": "The shell: shell items (files and folders as the shell names them) and the common file dialogs.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/shell",
+          "path": "/packages/windows/shell"
+        }
+      ]
+    },
+    "/packages/windows/system": {
+      "title": "windows/system — Package Reference | Vertex",
+      "description": "Kernel services: modules and dynamic loading, threads, events and waits, and global memory (which the clipboard takes).",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/system",
+          "path": "/packages/windows/system"
+        }
+      ]
+    },
+    "/packages/windows/user": {
+      "title": "windows/user — Package Reference | Vertex",
+      "description": "The window manager (windows/user, user32): window classes and windows, messages and the message loop, keyboard and mouse input, cursors, monitors and DPI, the clipboard, message boxes, timers and metrics.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "windows/user",
+          "path": "/packages/windows/user"
+        }
+      ]
+    }
+  }
+}

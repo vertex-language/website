@@ -30,7 +30,7 @@ if (!vertexDir) throw new Error('pass --vertex PATH')
 
 // Which packages the site documents, and how they're grouped.
 const groups = [
-  ['Core', ['fmt', 'string', 'str', 'char', 'option', 'result', 'error', 'cmp', 'clone', 'default', 'convert', 'hash', 'ops', 'iter', 'mem', 'num', 'any', 'marker']],
+  ['Core', ['fmt', 'string', 'str', 'char', 'option', 'result', 'error', 'cmp', 'clone', 'default', 'convert', 'hash', 'ops', 'iter', 'mem', 'num', 'any', 'marker', 'macros']],
   ['Data', ['collections', 'vec', 'slice', 'array', 'boxed', 'rc', 'cell', 'bytes', 'encoding/hex', 'encoding/base64']],
   ['System', ['fs', 'io', 'path', 'env', 'process', 'signal', 'random', 'ffi']],
   ['Concurrency', ['thread', 'sync', 'sync/atomic', 'channel', 'task', 'future', 'time']],
@@ -57,6 +57,7 @@ const summaries = {
   num: 'Numbers: parsing, limits and checked arithmetic.',
   any: 'Inspect types at run time.',
   marker: 'Marker traits such as Copy, Send and Sync.',
+  macros: 'Token streams, spans and procedural macro support.',
   collections: 'Hash maps, sets, deques, priority queues and sorted maps.',
   vec: 'Vec, a growable list.',
   slice: 'Work with views into contiguous sequences.',
@@ -514,6 +515,14 @@ function firstSentence(doc) {
 const moduleSummaries = {
   tensor: 'N-dimensional arrays on any GPU device, or on the CPU.',
   window: "Windows, input, the clipboard and native dialogs, over each system's own APIs.",
+  serial: 'Format-agnostic serialization and deserialization with @derive(Serialize, Deserialize).',
+  json: 'JSON serialization, deserialization and dynamic Value manipulation.',
+  regex: 'Linear-time, Unicode-aware regular expressions with zero external dependencies.',
+  indexmap: 'Insertion-order-preserving IndexMap and IndexSet collections.',
+  safetensors: 'Safe, zero-copy .safetensors reader, writer and sharded checkpoint loader.',
+  hf: 'Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.',
+  quote: 'Token templating (quote, quoteSpanned, formatIdent) for procedural macros.',
+  syntax: 'Vertex syntax tree and parser for procedural macros.',
 }
 
 // Modules that only bind an operating system's APIs get their own group.

@@ -5,7 +5,7 @@ Open windows and handle input, over each system's own APIs.
 `window` is the official windowing package: windows, input, the clipboard and native dialogs. A window is a value you own, and its events are an async stream you read on the main thread, in an ordinary `async func main`. There's no callback-driven event loop: `main` returning is the only exit, and dropping a `Window` closes it.
 
 ```bash
-vertex add window --git https://github.com/vertex-language/window
+vertex add window
 ```
 
 ## Open a window

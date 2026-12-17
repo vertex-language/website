@@ -4,10 +4,10 @@
 export const RELEASES = 'https://github.com/vertex-language/vertex/releases'
 
 export const release = {
-  version: 'v0.1.1',
-  date: 'December 13, 2026',
-  notes: `${RELEASES}/tag/v0.1.1`,
-  checksums: `${RELEASES}/download/v0.1.1/SHA256SUMS.txt`,
+  version: 'v0.2.0',
+  date: 'December 17, 2026',
+  notes: `${RELEASES}/tag/v0.2.0`,
+  checksums: `${RELEASES}/download/v0.2.0/SHA256SUMS.txt`,
 }
 
 export type OS = 'macos' | 'linux' | 'windows'
@@ -22,12 +22,12 @@ export type Asset = {
 }
 
 export const assets: Asset[] = [
-  { os: 'macos', system: 'macOS', arch: 'aarch64', archLabel: 'Apple silicon', file: 'vertex-darwin-aarch64.tar.gz', bytes: 4546530 },
-  { os: 'macos', system: 'macOS', arch: 'x86_64', archLabel: 'Intel', file: 'vertex-darwin-x86_64.tar.gz', bytes: 4880307 },
-  { os: 'linux', system: 'Linux', arch: 'x86_64', archLabel: 'x86-64', file: 'vertex-linux-x86_64.tar.gz', bytes: 4512759 },
-  { os: 'linux', system: 'Linux', arch: 'aarch64', archLabel: 'Arm64', file: 'vertex-linux-aarch64.tar.gz', bytes: 4118434 },
-  { os: 'windows', system: 'Windows', arch: 'x86_64', archLabel: 'x86-64', file: 'vertex-windows-x86_64.zip', bytes: 4693306 },
-  { os: 'windows', system: 'Windows', arch: 'aarch64', archLabel: 'Arm64', file: 'vertex-windows-aarch64.zip', bytes: 4399889 },
+  { os: 'macos', system: 'macOS', arch: 'aarch64', archLabel: 'Apple silicon', file: 'vertex-darwin-aarch64.tar.gz', bytes: 5907804 },
+  { os: 'macos', system: 'macOS', arch: 'x86_64', archLabel: 'Intel', file: 'vertex-darwin-x86_64.tar.gz', bytes: 6350361 },
+  { os: 'linux', system: 'Linux', arch: 'x86_64', archLabel: 'x86-64', file: 'vertex-linux-x86_64.tar.gz', bytes: 5902309 },
+  { os: 'linux', system: 'Linux', arch: 'aarch64', archLabel: 'Arm64', file: 'vertex-linux-aarch64.tar.gz', bytes: 5457791 },
+  { os: 'windows', system: 'Windows', arch: 'x86_64', archLabel: 'x86-64', file: 'vertex-windows-x86_64.zip', bytes: 6113653 },
+  { os: 'windows', system: 'Windows', arch: 'aarch64', archLabel: 'Arm64', file: 'vertex-windows-aarch64.zip', bytes: 5765826 },
 ]
 
 export const assetUrl = (a: Asset) => `${RELEASES}/download/${release.version}/${a.file}`

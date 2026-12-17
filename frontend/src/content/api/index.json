@@ -6,7 +6,7 @@
     {
      "name": "fmt",
      "summary": "Format values as text, and the traits that make a type printable.",
-     "items": 95
+     "items": 98
     },
     {
      "name": "string",
@@ -92,6 +92,11 @@
      "name": "marker",
      "summary": "Marker traits such as Copy, Send and Sync.",
      "items": 5
+    },
+    {
+     "name": "macros",
+     "summary": "Token streams, spans and procedural macro support.",
+     "items": 139
     }
    ]
   },
@@ -101,12 +106,12 @@
     {
      "name": "collections",
      "summary": "Hash maps, sets, deques, priority queues and sorted maps.",
-     "items": 110
+     "items": 141
     },
     {
      "name": "vec",
      "summary": "Vec, a growable list.",
-     "items": 35
+     "items": 36
     },
     {
      "name": "slice",
@@ -156,7 +161,7 @@
     {
      "name": "fs",
      "summary": "Read and write files and directories.",
-     "items": 78
+     "items": 96
     },
     {
      "name": "io",
@@ -231,7 +236,7 @@
     {
      "name": "time",
      "summary": "Durations, instants and timers.",
-     "items": 76
+     "items": 78
     }
    ]
   },
@@ -281,7 +286,7 @@
     {
      "name": "http",
      "summary": "Official HTTP/1.1 client and server package for Vertex.",
-     "items": 35
+     "items": 41
     },
     {
      "name": "tls",
@@ -292,6 +297,21 @@
      "name": "tls/testing",
      "summary": "Certificates for tests: a throwaway CA that issues certificates for any name, so tests run real TLS without files or the OS's roots.",
      "items": 1
+    },
+    {
+     "name": "websocket",
+     "summary": "Official WebSocket package for Vertex: RFC 6455 client and server on top of `http` and `tls`.",
+     "items": 29
+    },
+    {
+     "name": "websocket/testing",
+     "summary": "WebSockets in tests, with no sockets: two connected `WebSocket`s, or a client connected to any `http` handler through a real handshake.",
+     "items": 4
+    },
+    {
+     "name": "url",
+     "summary": "URLs, parsed the way browsers parse them.",
+     "items": 14
     },
     {
      "name": "crypto",
@@ -364,24 +384,104 @@
      "items": 8
     },
     {
-     "name": "url",
-     "summary": "URLs, parsed the way browsers parse them.",
-     "items": 14
+     "name": "serial",
+     "summary": "Format-agnostic serialization and deserialization with @derive(Serialize, Deserialize).",
+     "items": 5
     },
     {
-     "name": "websocket",
-     "summary": "Official WebSocket package for Vertex: RFC 6455 client and server on top of `http` and `tls`.",
-     "items": 29
-    },
-    {
-     "name": "websocket/testing",
-     "summary": "WebSockets in tests, with no sockets: two connected `WebSocket`s, or a client connected to any `http` handler through a real handshake.",
+     "name": "serial/bytes",
+     "summary": "Byte arrays written as bytes.",
      "items": 4
+    },
+    {
+     "name": "serial/de",
+     "summary": "What a `Deserializer` is made of.",
+     "items": 11
+    },
+    {
+     "name": "serial/de/value",
+     "summary": "Deserializers over values already in memory.",
+     "items": 31
+    },
+    {
+     "name": "serial/derive",
+     "summary": "",
+     "items": 22
+    },
+    {
+     "name": "serial/private",
+     "summary": "Not part of the public API.",
+     "items": 16
+    },
+    {
+     "name": "serial/ser",
+     "summary": "What a `Serializer` is made of.",
+     "items": 9
+    },
+    {
+     "name": "serial/test",
+     "summary": "Checks `Serialize` and `Deserialize` implementations without a format.",
+     "items": 12
+    },
+    {
+     "name": "json",
+     "summary": "JSON serialization, deserialization and dynamic Value manipulation.",
+     "items": 21
+    },
+    {
+     "name": "json/de",
+     "summary": "Reading JSON: the `Deserializer`, and the `StreamDeserializer` for many values in a row.",
+     "items": 10
+    },
+    {
+     "name": "json/error",
+     "summary": "What goes wrong reading or writing JSON, and where.",
+     "items": 3
+    },
+    {
+     "name": "json/map",
+     "summary": "`Map`, the type of JSON objects.",
+     "items": 11
+    },
+    {
+     "name": "json/ser",
+     "summary": "Writing JSON: the `Serializer`, and the `Formatter`s that lay it out.",
+     "items": 6
+    },
+    {
+     "name": "json/value",
+     "summary": "`Value`, which holds any JSON, for when there's no type for it.",
+     "items": 10
+    },
+    {
+     "name": "regex",
+     "summary": "Linear-time, Unicode-aware regular expressions with zero external dependencies.",
+     "items": 20
+    },
+    {
+     "name": "regex/bytes",
+     "summary": "Raw-byte regular expressions operating on `&[uint8]`.",
+     "items": 11
+    },
+    {
+     "name": "indexmap",
+     "summary": "Insertion-order-preserving IndexMap and IndexSet collections.",
+     "items": 11
     },
     {
      "name": "tensor",
      "summary": "N-dimensional arrays on any GPU device, or on the CPU.",
      "items": 47
+    },
+    {
+     "name": "safetensors",
+     "summary": "Safe, zero-copy .safetensors reader, writer and sharded checkpoint loader.",
+     "items": 21
+    },
+    {
+     "name": "hf",
+     "summary": "Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.",
+     "items": 28
     },
     {
      "name": "window",
@@ -412,12 +512,57 @@
      "name": "window/testing",
      "summary": "A headless backend for tests.",
      "items": 2
+    },
+    {
+     "name": "quote",
+     "summary": "Token templating (quote, quoteSpanned, formatIdent) for procedural macros.",
+     "items": 3
+    },
+    {
+     "name": "syntax",
+     "summary": "Vertex syntax tree and parser for procedural macros.",
+     "items": 118
     }
    ]
   },
   {
    "title": "Platform bindings",
    "packages": [
+    {
+     "name": "darwin",
+     "summary": "Apple platform bindings for Vertex: the Objective-C runtime and Apple's frameworks, one package per framework.",
+     "items": 0
+    },
+    {
+     "name": "darwin/appkit",
+     "summary": "Apple's AppKit framework: the application, windows, views, events, screens, the cursor, the pasteboard, panels, alerts and menus.",
+     "items": 12
+    },
+    {
+     "name": "darwin/coregraphics",
+     "summary": "Apple's CoreGraphics framework: geometry types and display services.",
+     "items": 5
+    },
+    {
+     "name": "darwin/foundation",
+     "summary": "Apple's Foundation framework: strings, dates, URLs, arrays and run loops.",
+     "items": 5
+    },
+    {
+     "name": "darwin/metal",
+     "summary": "Apple's Metal framework: devices, command queues and buffers, buffers, and the value types they take.",
+     "items": 8
+    },
+    {
+     "name": "darwin/objc",
+     "summary": "The Objective-C runtime: classes, selectors, retained objects, autorelease pools, blocks, and typed `objc_msgSend` calls.",
+     "items": 45
+    },
+    {
+     "name": "darwin/quartzcore",
+     "summary": "Apple's QuartzCore framework: Core Animation's Metal layer, its drawables, and display links.",
+     "items": 3
+    },
     {
      "name": "windows",
      "summary": "Win32 bindings for Vertex, one package per API area.",
@@ -462,41 +607,6 @@
      "name": "windows/user",
      "summary": "The window manager (`windows/user`, user32): window classes and windows, messages and the message loop, keyboard and mouse input, cursors, monitors and DPI, the clipboard, message boxes, timers and metrics.",
      "items": 115
-    },
-    {
-     "name": "darwin",
-     "summary": "Apple platform bindings for Vertex: the Objective-C runtime and Apple's frameworks, one package per framework.",
-     "items": 0
-    },
-    {
-     "name": "darwin/appkit",
-     "summary": "Apple's AppKit framework: the application, windows, views, events, screens, the cursor, the pasteboard, panels, alerts and menus.",
-     "items": 12
-    },
-    {
-     "name": "darwin/coregraphics",
-     "summary": "Apple's CoreGraphics framework: geometry types and display services.",
-     "items": 5
-    },
-    {
-     "name": "darwin/foundation",
-     "summary": "Apple's Foundation framework: strings, dates, URLs, arrays and run loops.",
-     "items": 5
-    },
-    {
-     "name": "darwin/metal",
-     "summary": "Apple's Metal framework: devices, command queues and buffers, buffers, and the value types they take.",
-     "items": 8
-    },
-    {
-     "name": "darwin/objc",
-     "summary": "The Objective-C runtime: classes, selectors, retained objects, autorelease pools, blocks, and typed `objc_msgSend` calls.",
-     "items": 45
-    },
-    {
-     "name": "darwin/quartzcore",
-     "summary": "Apple's QuartzCore framework: Core Animation's Metal layer, its drawables, and display links.",
-     "items": 3
     }
    ]
   }

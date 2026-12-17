@@ -39,6 +39,7 @@ Imports are string paths.
 | `import "fs"` | The package, as `fs` |
 | `import { HashMap } from "collections"` | Single names |
 | `import geo, { Rect } from "./geometry"` | Both |
+| `public import { Serialize } from "serial_derive"` | Re-exports names publicly |
 
 A path says who owns what it names: a bare name (`"fs"`, `"http"`) belongs to the Vertex project, `"@acme/web"` is a community module under its owner's scope, and `"./geometry"` is a folder in your own module.
 
@@ -59,7 +60,7 @@ func platform() -> &static string { "mac" }
 func platform() -> &static string { "other" }
 ```
 
-It can test `target_os`, `target_family`, `target_arch`, `unix` and `windows`, combined with `all`, `any` and `not`. A `vs.mod` can [require modules for some platforms only](/docs/dependencies#vs-mod) the same way.
+It can test `target_os`, `target_family`, `target_arch`, `unix`, `windows` and `feature`, combined with `all`, `any` and `not`. A `vs.mod` scopes platform-specific dependencies inside a [`target { ... }` block](/docs/dependencies#vs-mod).
 
 ## Visibility
 

@@ -5,7 +5,7 @@ Serve and connect to WebSockets, on top of `http`.
 `websocket` is the official WebSocket package. A WebSocket endpoint is a route in an `http` server: `websocket.upgrade(&req, session)` returns a `Response`, so routing, authentication and TLS stay where they are.
 
 ```bash
-vertex add websocket --git https://github.com/vertex-language/websocket
+vertex add websocket
 ```
 
 ## Serve a WebSocket

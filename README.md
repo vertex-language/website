@@ -51,6 +51,7 @@ Some of the site is generated from the other repositories. Run these from this f
 | `node scripts/gen-api.mjs --vertex ../vertex --module http=../http --module tls=../tls --module crypto=../crypto` | `frontend/src/content/api/` | The public API of the standard library and the official modules |
 | `node scripts/check-examples.mjs` | `frontend/src/content/examples/` | `examples/<package>/*.vs`, built and run with the installed `vertex`. `examples/showcase/` feeds the home page and needs a `vertex` built from main: set `VERTEX` and `VSC` to its binaries |
 | `node scripts/gen-grammar.mjs` | `frontend/src/content/docs/grammar-*.md` | `vertex/src/doc/reference/grammar.md` |
+| `node scripts/gen-seo.mjs` | `frontend/public/{meta.json,sitemap.xml,robots.txt,llms.txt}` | Per-route SEO metadata, sitemap, robots rules and AI index (`backend/main.go` injects `<head>` tags per route) |
 
 ### Package examples
 

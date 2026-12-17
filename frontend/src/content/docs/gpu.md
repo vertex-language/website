@@ -64,10 +64,11 @@ async func main() -> gpu.Result<()> {
 | System | GPU |
 | :--- | :--- |
 | macOS | Metal, on Apple silicon and Intel Macs. Kernels are built into a `.metallib`. |
-| Linux | NVIDIA GPUs from Turing on, through the driver. Kernels are built as PTX, which the driver compiles for the GPU it finds, so there's no CUDA toolkit to install. |
+| Linux (NVIDIA) | NVIDIA GPUs from Turing on, through the driver. Kernels are built as PTX, which the driver compiles for the GPU it finds, so there's no CUDA toolkit to install. |
+| Linux (AMD) | AMD GPUs (RDNA3, RDNA4 and CDNA3) through ROCm's HIP runtime. |
 | Anywhere | The CPU fallback. Every program also builds its kernels for the host CPU and runs their groups in parallel on a thread pool. |
 
-When there's no GPU, the CPU fallback runs the kernels instead, with the same results. Set `VERTEX_GPU=cpu`, `metal` or `cuda` to choose. The GPU libraries are loaded when the first kernel launches, never linked, so the program starts on machines without them.
+When there's no GPU, the CPU fallback runs the kernels instead, with the same results. Set `VERTEX_GPU=cpu`, `metal`, `cuda` or `hip` to choose. The GPU libraries are loaded when the first kernel launches, never linked, so the program starts on machines without them.
 
 ## Handle errors
 

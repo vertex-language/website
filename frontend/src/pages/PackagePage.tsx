@@ -20,7 +20,6 @@ import { ArrowRight } from '../components/Icons'
 import { usePageTitle } from '../lib/usePageTitle'
 import './PackagePage.css'
 
-const GH = 'https://github.com/vertex-language'
 
 export function PackagesShell({ group, children }: { group: string; children: ReactNode }) {
   const tabs = [
@@ -238,7 +237,7 @@ export function PackagePage() {
   const entry = allPackages.find((p) => p.name === name)
   const [pkg, setPkg] = useState<ApiPackage | null>(null)
   const [examples, setExamples] = useState<Example[]>([])
-  usePageTitle(entry ? `${name} package` : 'Packages')
+  usePageTitle(entry ? `${name} package` : 'Packages', entry?.summary)
 
   useEffect(() => {
     let live = true
@@ -323,7 +322,7 @@ export function PackagePage() {
               <section id="overview" className="api-overview">
                 {moduleName && (
                   <CodeBlock
-                    code={`vertex add ${moduleName} --git ${GH}/${moduleName}`}
+                    code={`vertex add ${moduleName}`}
                     lang="bash"
                     title="Add the module"
                   />
