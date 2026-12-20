@@ -19,7 +19,7 @@ package main
 
 import "hf"
 
-async func main() -> Result<(), hf.Error> {
+async func main() raises hf.Error {
     let hub = hf.Client.new()
     let repo = hub.model("openai-community/gpt2")?
 
@@ -31,7 +31,6 @@ async func main() -> Result<(), hf.Error> {
         .withExclude(&["onnx/*"])
     ).await?
     println("{} files at {}", snap.files().len(), snap.dir())
-    Ok(())
 }
 ```
 

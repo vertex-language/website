@@ -4,7 +4,7 @@ package main
 
 import { Url, ParseError } from "url"
 
-func main() -> Result<(), ParseError> {
+func main() raises ParseError {
     let api = Url.parse("https://api.example.com/v1/")?
     println("{}", api.clone().joinPath("users")?.joinPath("ada/lovelace")?)
     println("{}", api.clone().joinPath("search")?.withQueryParam("q", "café & co"))
@@ -12,5 +12,4 @@ func main() -> Result<(), ParseError> {
     let page = Url.parse("https://example.com/docs/intro")?
     println("{}", page.resolve("../img/a.png")?)
     println("{}", page.resolve("//cdn.example.com/x")?)
-    Ok(())
 }

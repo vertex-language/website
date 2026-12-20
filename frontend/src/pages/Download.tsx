@@ -88,9 +88,8 @@ export function Download() {
 
       <section className="container download-section">
         <aside className="notice">
-          <strong>New in {release.version}:</strong> GPU kernels on Metal, NVIDIA CUDA and AMD HIP, hygienic declarative
-          and procedural macros, read-only file <code>Mmap</code> and advisory locks, and the v2 Apple Pkl{' '}
-          <code>vs.mod</code> package manager.
+          <strong>New in {release.version}:</strong> a function says what it <code>raises</code>, <code>raise</code> fails with an
+          error, and <code>try … except</code> handles it. <Link to="/docs/errors">Read how errors work</Link>.
         </aside>
       </section>
 
@@ -184,9 +183,9 @@ export function Download() {
             <div className="install-line install-line-block">
               <code>
                 <span className="tok-prompt">$ </span>curl -fsSL https://vertex-language.github.io/install.sh |
-                VERTEX_VERSION=v0.2.0 sh
+                VERTEX_VERSION={release.version} sh
               </code>
-              <CopyButton text="curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.2.0 sh" />
+              <CopyButton text={`curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=${release.version} sh`} />
             </div>
           </div>
           <div className="other-card">

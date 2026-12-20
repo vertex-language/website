@@ -7,7 +7,7 @@ import "window"
 import "window/clipboard"
 import { FileDialog, MessageDialog, MessageLevel, MessageButtons } from "window/dialog"
 
-async func main() -> window.Result<()> {
+async func main() raises window.Error {
     let path = FileDialog.new()
         .withTitle("Open Project")
         .withFilter("Vertex", &["vs"])
@@ -23,5 +23,4 @@ async func main() -> window.Result<()> {
     if let Some(p) = path {
         clipboard.writeText(format("{:?}", p).asStr()).await?
     }
-    Ok(())
 }

@@ -8,11 +8,11 @@ import "websocket"
 import { Request, Response } from "http"
 import { WebSocket } from "websocket"
 
-async func echo(var ws: WebSocket) -> websocket.Result<()> {
+async func echo(var ws: WebSocket) raises websocket.Error {
+    // Ends when the client closes.
     while let Some(msg) = ws.recv().await? {
         ws.send(msg).await?
     }
-    Ok(()) // the client closed cleanly
 }
 
 async func app(req: Request) -> Response {
@@ -22,6 +22,6 @@ async func app(req: Request) -> Response {
     }
 }
 
-async func main() -> Result<(), http.Error> {
-    http.serve(":8080", app).await
+async func main() raises http.Error {
+    http.serve(":8080", app).await?
 }

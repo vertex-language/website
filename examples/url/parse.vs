@@ -4,7 +4,7 @@ package main
 
 import { Url, ParseError } from "url"
 
-func main() -> Result<(), ParseError> {
+func main() raises ParseError {
     let url = Url.parse("HTTPS://user:pw@Example.COM:443/a/./b/../c%20d?q=caf%C3%A9+au+lait#top")?
     println("{}", url)
     println("scheme:   {}", url.scheme())
@@ -13,5 +13,4 @@ func main() -> Result<(), ParseError> {
     println("path:     {}", url.path())
     println("q:        {:?}", url.queryParam("q"))
     println("fragment: {:?}", url.fragment())
-    Ok(())
 }

@@ -13,22 +13,22 @@ enum ConfigError {
 }
 
 implement fmt.Display for ConfigError {
-    func fmt(&self, f: &mut fmt.Formatter) -> fmt.Result {
+    func fmt(&self, f: &mut fmt.Formatter) raises fmt.Error {
         match self {
-            ConfigError.Missing(key) => write(f, "missing key {key}")
-            ConfigError.Invalid { key, value } => write(f, "{key} can't be {value:?}")
+            ConfigError.Missing(key) => write(f, "missing key {key}")?
+            ConfigError.Invalid { key, value } => write(f, "{key} can't be {value:?}")?
         }
     }
 }
 
 implement error.Error for ConfigError {}
 
-func load() -> Result<(), AnyError> {
-    Err(AnyError.new(ConfigError.Invalid { key: "port".toString(), value: "abc".toString() }))
+func load() raises AnyError {
+    raise AnyError.new(ConfigError.Invalid { key: "port".toString(), value: "abc".toString() })
 }
 
 func main() {
-    if let Err(e) = load() {
+    try { load()? } except e {
         println("error: {e}")
         println("is a ConfigError: {}", e.is<ConfigError>())
     }

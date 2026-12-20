@@ -7,7 +7,7 @@
    "Client.sendBlocking",
    "Request.get"
   ],
-  "code": "package main\n\nimport \"env\"\nimport \"http\"\nimport { Client, Request } from \"http\"\nimport { Duration } from \"time\"\n\nfunc main() -> Result<(), http.Error> {\n    let args = env.args()\n    let url = if args.len() > 1 { args[1].clone() } else { \"http://127.0.0.1:8080/\".toString() }\n\n    let client = Client.new().withTimeout(Duration.fromSecs(5)).withMaxRedirects(5)\n    let req = Request.get(url.asStr())?.withHeader(\"accept\", \"*/*\")\n    let res = client.sendBlocking(req)?\n\n    println(\"{}\", res.status())\n    for field in res.headers().entries() {\n        println(\"{}: {}\", field.name, field.value)\n    }\n    println(\"\")\n    print(\"{}\", res.text()?)\n    Ok(())\n}",
+  "code": "package main\n\nimport \"env\"\nimport \"http\"\nimport { Client, Request } from \"http\"\nimport { Duration } from \"time\"\n\nfunc main() raises http.Error {\n    let args = env.args()\n    let url = if args.len() > 1 { args[1].clone() } else { \"http://127.0.0.1:8080/\".toString() }\n\n    let client = Client.new().withTimeout(Duration.fromSecs(5)).withMaxRedirects(5)\n    let req = Request.get(url.asStr())?.withHeader(\"accept\", \"*/*\")\n    let res = client.sendBlocking(req)?\n\n    println(\"{}\", res.status())\n    for field in res.headers().entries() {\n        println(\"{}: {}\", field.name, field.value)\n    }\n    println(\"\")\n    print(\"{}\", res.text()?)\n}",
   "output": "",
   "run": false
  },
@@ -19,7 +19,7 @@
    "encodeChunked",
    "ChunkDecoder"
   ],
-  "code": "package main\n\nimport \"http\"\nimport { parseRequestHead, encodeChunked, ChunkDecoder } from \"http\"\nimport { ByteBuffer } from \"bytes\"\n\nfunc main() -> Result<(), http.Error> {\n    let raw = \"GET /items?limit=10 HTTP/1.1\\r\\nHost: example.com\\r\\nAccept: */*\\r\\n\\r\\n\".asBytes()\n    if let Some((head, consumed)) = parseRequestHead(raw)? {\n        println(\"{} {} ({consumed} of {} bytes)\", head.method, head.target, raw.len())\n    }\n\n    let parts = [\"hello \".asBytes(), \"chunked \".asBytes(), \"world\".asBytes()]\n    var wire = encodeChunked(&parts)\n    println(\"chunked: {:?}\", string.fromUtf8Lossy(wire.asSlice()).intoOwned())\n\n    var decoder = ChunkDecoder.new(1024 * 1024)\n    var decoded = ByteBuffer.new()\n    let done = decoder.decode(&mut wire, &mut decoded)?\n    println(\"decoded: {:?} (complete: {done})\", string.fromUtf8Lossy(decoded.asSlice()).intoOwned())\n    Ok(())\n}",
+  "code": "package main\n\nimport \"http\"\nimport { parseRequestHead, encodeChunked, ChunkDecoder } from \"http\"\nimport { ByteBuffer } from \"bytes\"\n\nfunc main() raises http.Error {\n    let raw = \"GET /items?limit=10 HTTP/1.1\\r\\nHost: example.com\\r\\nAccept: */*\\r\\n\\r\\n\".asBytes()\n    if let Some((head, consumed)) = parseRequestHead(raw)? {\n        println(\"{} {} ({consumed} of {} bytes)\", head.method, head.target, raw.len())\n    }\n\n    let parts = [\"hello \".asBytes(), \"chunked \".asBytes(), \"world\".asBytes()]\n    var wire = encodeChunked(&parts)\n    println(\"chunked: {:?}\", string.fromUtf8Lossy(wire.asSlice()).intoOwned())\n\n    var decoder = ChunkDecoder.new(1024 * 1024)\n    var decoded = ByteBuffer.new()\n    let done = decoder.decode(&mut wire, &mut decoded)?\n    println(\"decoded: {:?} (complete: {done})\", string.fromUtf8Lossy(decoded.asSlice()).intoOwned())\n}",
   "output": "GET /items?limit=10 (64 of 64 bytes)\nchunked: \"6\\r\\nhello \\r\\n8\\r\\nchunked \\r\\n5\\r\\nworld\\r\\n0\\r\\n\\r\\n\"\ndecoded: \"hello chunked world\" (complete: true)",
   "run": true
  },
@@ -30,7 +30,7 @@
    "get",
    "getBlocking"
   ],
-  "code": "package main\n\nimport \"http\"\n\nasync func main() -> Result<(), http.Error> {\n    let res = http.get(\"https://example.com\").await?\n    println(\"{}\", res.status())\n    println(\"{}\", res.text()?)\n    Ok(())\n}",
+  "code": "package main\n\nimport \"http\"\n\nasync func main() raises http.Error {\n    let res = http.get(\"https://example.com\").await?\n    println(\"{}\", res.status())\n    println(\"{}\", res.text()?)\n}",
   "output": "",
   "run": false
  },
@@ -54,7 +54,7 @@
    "Request",
    "Response"
   ],
-  "code": "package main\n\nimport \"env\"\nimport \"http\"\nimport { Method, Request, Response, StatusCode } from \"http\"\nimport { Bytes } from \"bytes\"\n\nasync func router(req: Request) -> Response {\n    let path = req.path()\n    if path == \"/\" {\n        return Response.fromText(\"hello from vertex\\n\".toString())\n    }\n    if path == \"/health\" && *req.method() == Method.Get {\n        return Response.ok()\n            .withHeader(\"content-type\", \"application/json\")\n            .withBody(Bytes.fromStatic(\"{\\\"status\\\":\\\"ok\\\"}\\n\".asBytes()))\n    }\n    if path == \"/greet\" {\n        let name = req.query().unwrapOr(\"world\")\n        return Response.fromText(format(\"hi {name}\\n\"))\n    }\n    if path == \"/echo\" && *req.method() == Method.Post {\n        return Response.ok()\n            .withHeader(\"content-type\", req.header(\"content-type\").unwrapOr(\"application/octet-stream\"))\n            .withBody(req.intoBody())\n    }\n    if path == \"/old\" {\n        return Response.redirect(\"/greet\")\n    }\n    Response.new(StatusCode.NOT_FOUND).withTextBody(\"not found\\n\")\n}\n\nasync func main() -> Result<(), http.Error> {\n    let args = env.args()\n    let addr = if args.len() > 1 { args[1].clone() } else { \"127.0.0.1:8080\".toString() }\n    println(\"listening on http://{addr}\")\n    http.serve(addr.asStr(), router).await\n}",
+  "code": "package main\n\nimport \"env\"\nimport \"http\"\nimport { Method, Request, Response, StatusCode } from \"http\"\nimport { Bytes } from \"bytes\"\n\nasync func router(req: Request) -> Response {\n    let path = req.path()\n    if path == \"/\" {\n        return Response.fromText(\"hello from vertex\\n\".toString())\n    }\n    if path == \"/health\" && *req.method() == Method.Get {\n        return Response.ok()\n            .withHeader(\"content-type\", \"application/json\")\n            .withBody(Bytes.fromStatic(\"{\\\"status\\\":\\\"ok\\\"}\\n\".asBytes()))\n    }\n    if path == \"/greet\" {\n        let name = req.query().unwrapOr(\"world\")\n        return Response.fromText(format(\"hi {name}\\n\"))\n    }\n    if path == \"/echo\" && *req.method() == Method.Post {\n        return Response.ok()\n            .withHeader(\"content-type\", req.header(\"content-type\").unwrapOr(\"application/octet-stream\"))\n            .withBody(req.intoBody())\n    }\n    if path == \"/old\" {\n        return Response.redirect(\"/greet\")\n    }\n    Response.new(StatusCode.NOT_FOUND).withTextBody(\"not found\\n\")\n}\n\nasync func main() raises http.Error {\n    let args = env.args()\n    let addr = if args.len() > 1 { args[1].clone() } else { \"127.0.0.1:8080\".toString() }\n    println(\"listening on http://{addr}\")\n    http.serve(addr.asStr(), router).await?\n}",
   "output": "",
   "run": false
  }

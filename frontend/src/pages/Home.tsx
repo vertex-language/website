@@ -128,7 +128,7 @@ const production = [
     items: [
       'Ownership and borrowing checked at compile time',
       'No data races between threads',
-      'No null: Option and Result instead',
+      'No null, and every error shows in the signature',
       'Kernels checked for GPU races with --gpu\u2011check',
       'Secrets zeroed when they go out of scope',
     ],

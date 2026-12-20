@@ -7,7 +7,7 @@ import "io"
 import { File } from "fs"
 import { BlockingWriter } from "io"
 
-func main() -> io.Result<()> {
+func main() raises io.Error {
     var log = File.createBlocking("app.log")?
     log.writeAllBlocking(b"started\n")?
 
@@ -17,5 +17,4 @@ func main() -> io.Result<()> {
     let meta = fs.metadataBlocking("app.log")?
     println("{} bytes, file: {}", meta.len(), meta.isFile())
     fs.removeFileBlocking("app.log")?
-    Ok(())
 }

@@ -1,7 +1,7 @@
 {
   "site": "https://vertexlang.org",
   "siteName": "Vertex",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "ogImage": "https://vertexlang.org/og-image.png",
   "routes": {
     "/": {
@@ -17,8 +17,8 @@
       ]
     },
     "/download": {
-      "title": "Download Vertex v0.2.0 | Vertex",
-      "description": "Install Vertex v0.2.0 on macOS, Linux or Windows with one command. Includes the vertex CLI, vsc compiler, and standard library.",
+      "title": "Download Vertex v0.3.0 | Vertex",
+      "description": "Install Vertex v0.3.0 on macOS, Linux or Windows with one command. Includes the vertex CLI, vsc compiler, and standard library.",
       "type": "website",
       "priority": "0.9",
       "breadcrumbs": [
@@ -66,7 +66,7 @@
     },
     "/packages": {
       "title": "Package Reference | Vertex",
-      "description": "API reference for every package in the Vertex standard library and all 17 official pure-Vertex modules.",
+      "description": "API reference for every package in the Vertex standard library and all 22 official pure-Vertex modules.",
       "type": "website",
       "priority": "0.9",
       "breadcrumbs": [
@@ -294,7 +294,7 @@
     },
     "/docs/errors": {
       "title": "Handle errors | Vertex Docs",
-      "description": "Return failures as values and decide where to handle them.",
+      "description": "Say what can fail, pass errors up, and handle them where it makes sense.",
       "type": "article",
       "priority": "0.8",
       "breadcrumbs": [
@@ -669,6 +669,26 @@
         {
           "name": "Install Vertex",
           "path": "/docs/install"
+        }
+      ]
+    },
+    "/docs/llm": {
+      "title": "Language models | Vertex Docs",
+      "description": "Run language models on your own machine, on the GPU or the CPU.",
+      "type": "article",
+      "priority": "0.8",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Docs",
+          "path": "/docs"
+        },
+        {
+          "name": "Language models",
+          "path": "/docs/llm"
         }
       ]
     },
@@ -3032,6 +3052,26 @@
         }
       ]
     },
+    "/packages/gguf": {
+      "title": "gguf — Package Reference | Vertex",
+      "description": "GGUF reader, writer and split-model loader, memory-mapped with zero copies.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "gguf",
+          "path": "/packages/gguf"
+        }
+      ]
+    },
     "/packages/hf": {
       "title": "hf — Package Reference | Vertex",
       "description": "Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.",
@@ -3049,6 +3089,126 @@
         {
           "name": "hf",
           "path": "/packages/hf"
+        }
+      ]
+    },
+    "/packages/tokenizer": {
+      "title": "tokenizer — Package Reference | Vertex",
+      "description": "BPE, Unigram, WordPiece and WordLevel tokenizers, from tokenizer.json, GGUF or Tiktoken files.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "tokenizer",
+          "path": "/packages/tokenizer"
+        }
+      ]
+    },
+    "/packages/jinja": {
+      "title": "jinja — Package Reference | Vertex",
+      "description": "Sandboxed Jinja templates, including the chat templates that come with models.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "jinja",
+          "path": "/packages/jinja"
+        }
+      ]
+    },
+    "/packages/nn": {
+      "title": "nn — Package Reference | Vertex",
+      "description": "Neural network layers, and loading their weights from .safetensors and .gguf files.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "nn",
+          "path": "/packages/nn"
+        }
+      ]
+    },
+    "/packages/llm": {
+      "title": "llm — Package Reference | Vertex",
+      "description": "Run language models on your own machine: fetch one by name, chat with it and stream the reply.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "llm",
+          "path": "/packages/llm"
+        }
+      ]
+    },
+    "/packages/llm/arch": {
+      "title": "llm/arch — Package Reference | Vertex",
+      "description": "The model families llm can run, one folder each.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "llm/arch",
+          "path": "/packages/llm/arch"
+        }
+      ]
+    },
+    "/packages/llm/arch/qwen": {
+      "title": "llm/arch/qwen — Package Reference | Vertex",
+      "description": "Alibaba's Qwen models.",
+      "type": "article",
+      "priority": "0.7",
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Packages",
+          "path": "/packages"
+        },
+        {
+          "name": "llm/arch/qwen",
+          "path": "/packages/llm/arch/qwen"
         }
       ]
     },

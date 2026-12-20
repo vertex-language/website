@@ -2,8 +2,9 @@
 // Generates the API reference from Vertex sources: every public function,
 // type, method, field, variant and constant, with its doc comment.
 //
-//   node scripts/gen-api.mjs --vertex ../vertex --module http=../http \
-//        --module tls=../tls --module crypto=../crypto
+//   node scripts/gen-api.mjs [--vertex ../vertex] [--module http=../http ...]
+//
+// The official modules default to sibling checkouts: ../http, ../tls, ../crypto and so on.
 //
 // A bare import such as "sync" merges the package of that name from std,
 // alloc and core, so the reference does too. Output goes to
@@ -17,7 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const outDir = path.join(here, '../frontend/src/content/api')
 
 const args = process.argv.slice(2)
-let vertexDir = null
+let vertexDir = path.join(here, '../../vertex')
 const modules = []
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--vertex') vertexDir = args[++i]
@@ -26,7 +27,15 @@ for (let i = 0; i < args.length; i++) {
     modules.push({ name, dir })
   }
 }
-if (!vertexDir) throw new Error('pass --vertex PATH')
+// The official modules, in the order the site lists them.
+if (!modules.length) {
+  const names = ['http', 'tls', 'websocket', 'url', 'crypto', 'serial', 'json', 'regex', 'indexmap', 'tensor', 'safetensors', 'gguf', 'hf', 'tokenizer', 'jinja', 'nn', 'llm', 'window', 'quote', 'syntax', 'darwin', 'windows']
+  for (const name of names) {
+    const dir = path.join(here, '../..', name)
+    if (!fs.existsSync(path.join(dir, 'vs.mod'))) throw new Error(`${name} isn't checked out at ${dir}`)
+    modules.push({ name, dir })
+  }
+}
 
 // Which packages the site documents, and how they're grouped.
 const groups = [
@@ -260,7 +269,7 @@ function parseFile(text, pkg) {
         sig += (sig ? '\n' : '') + piece.replace(/\s+$/, '')
         if (done) break
         const next = (lines[j + 1] ?? '').trim()
-        if (parens === 0 && !/^(->|where|\+|,|\))/.test(next)) break
+        if (parens === 0 && !/^(->|raises\b|where|\+|,|\))/.test(next)) break
       }
       return sig
         .split('\n')
@@ -521,6 +530,11 @@ const moduleSummaries = {
   indexmap: 'Insertion-order-preserving IndexMap and IndexSet collections.',
   safetensors: 'Safe, zero-copy .safetensors reader, writer and sharded checkpoint loader.',
   hf: 'Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.',
+  gguf: 'GGUF reader, writer and split-model loader, memory-mapped with zero copies.',
+  jinja: 'Sandboxed Jinja templates, including the chat templates that come with models.',
+  tokenizer: 'BPE, Unigram, WordPiece and WordLevel tokenizers, from tokenizer.json, GGUF or Tiktoken files.',
+  nn: 'Neural network layers, and loading their weights from .safetensors and .gguf files.',
+  llm: 'Run language models on your own machine: fetch one by name, chat with it and stream the reply.',
   quote: 'Token templating (quote, quoteSpanned, formatIdent) for procedural macros.',
   syntax: 'Vertex syntax tree and parser for procedural macros.',
 }

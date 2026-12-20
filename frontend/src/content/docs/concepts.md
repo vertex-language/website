@@ -18,7 +18,7 @@ A trait describes behavior. Generics work over any type that has it and are spec
 
 ## Errors as values
 
-A function that can fail returns a `Result`. `?` passes an error up to the caller, and there are no exceptions. [Learn more](/docs/errors)
+A function that can fail says what it `raises`. `?` passes an error up to the caller, and `try … except` handles it. [Learn more](/docs/errors)
 
 ## Classes
 

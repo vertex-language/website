@@ -5,7 +5,7 @@ package main
 import "fs"
 import "io"
 
-func main() -> io.Result<()> {
+func main() raises io.Error {
     fs.createDirAllBlocking("demo/assets")?
     fs.writeTextBlocking("demo/readme.txt", "hi")?
     var names = vec[]
@@ -18,5 +18,4 @@ func main() -> io.Result<()> {
         println("{n}")
     }
     fs.removeDirAllBlocking("demo")?
-    Ok(())
 }

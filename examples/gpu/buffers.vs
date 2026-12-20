@@ -11,7 +11,7 @@ kernel func scale(k: float32, xs: &mut [float32]) {
     }
 }
 
-async func main() -> gpu.Result<()> {
+async func main() raises gpu.Error {
     let dev = gpu.Device.default()?
     println("{} ({})", dev.name(), dev.backend())
 
@@ -19,5 +19,4 @@ async func main() -> gpu.Result<()> {
     scale.on(&dev).launch(xs.len(), (3.0, &mut xs)).await?
     scale.on(&dev).launch(xs.len(), (0.5, &mut xs)).await?
     println("{:?}", xs.download().await?) // [1.5, 3.0, 4.5, 6.0]
-    Ok(())
 }

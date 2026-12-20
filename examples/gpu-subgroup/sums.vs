@@ -13,10 +13,9 @@ kernel func subgroupSums(x: &[float32], sums: &mut [float32]) {
     }
 }
 
-func main() -> gpu.Result<()> {
+func main() raises gpu.Error {
     let x: Vec<float32> = vec[1.0; 256]
     var sums: Vec<float32> = vec[0.0; 256]
     subgroupSums.launchBlocking(x.len(), (&x, &mut sums))?
     println("each subgroup adds up to {}", sums[0])
-    Ok(())
 }

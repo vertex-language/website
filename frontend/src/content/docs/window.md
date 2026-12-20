@@ -16,7 +16,7 @@ package main
 import "window"
 import { Window, WindowOptions, Event, Key, NamedKey, LogicalSize } from "window"
 
-async func main() -> window.Result<()> {
+async func main() raises window.Error {
     let win = Window.open(
         WindowOptions.new()
             .withTitle("Vertex")
@@ -30,7 +30,6 @@ async func main() -> window.Result<()> {
             _ => {}
         }
     }
-    Ok(())
 }
 ```
 
@@ -49,6 +48,6 @@ async func main() -> window.Result<()> {
 | macOS | AppKit, through the [`darwin`](/docs/platforms) bindings |
 | Windows | Win32, through the [`windows`](/docs/platforms) bindings |
 
-On other systems `Window.open` returns an `Unsupported` error. `window/testing` provides a headless backend for tests.
+On other systems `Window.open` raises an `Unsupported` error. `window/testing` provides a headless backend for tests.
 
 See [`window`](/packages/window) for every function and type.

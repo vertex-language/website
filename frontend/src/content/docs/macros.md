@@ -24,9 +24,10 @@ import { DeriveInput, parseMacroInput } from "syntax"
 
 @deriveMacro(TypeName)
 public func deriveTypeName(input: TokenStream) -> TokenStream {
-    let input: DeriveInput = match parseMacroInput(input) {
-        Ok(i) => i
-        Err(e) => return e.toCompileError()
+    let input: DeriveInput = try {
+        parseMacroInput(input)?
+    } except e {
+        return e.toCompileError()
     }
     let name = &input.ident
     quote {

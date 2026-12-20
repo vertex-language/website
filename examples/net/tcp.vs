@@ -8,18 +8,18 @@ import "task"
 import { TcpListener, TcpStream } from "net"
 import { Reader, Writer } from "io"
 
-async func echo(var stream: TcpStream) -> io.Result<()> {
+async func echo(var stream: TcpStream) raises io.Error {
     var buf = [0u8; 1024]
     loop {
         let n = stream.read(&mut buf).await?
         if n == 0 {
-            return Ok(())
+            return
         }
         stream.writeAll(&buf[..n]).await?
     }
 }
 
-async func main() -> io.Result<()> {
+async func main() raises io.Error {
     let listener = TcpListener.bind("127.0.0.1:7000").await?
     println("echo server on {}", listener.localAddress()?)
     loop {

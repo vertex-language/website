@@ -80,14 +80,16 @@ RawPointerType -> `*` ( `mut` | `const` ) TypeNoBounds
 ```grammar
 BareFunctionType ->
     ForLifetimes? FunctionTypeQualifiers `func`
-       `(` FunctionParametersMaybeNamedVariadic? `)` BareFunctionReturnType?
+       `(` FunctionParametersMaybeNamedVariadic? `)`
+       RaisesClause? BareFunctionReturnType?
 
 FunctionTypeQualifiers ->
       `unsafe` (`extern` Abi?)?
     | `extern` Abi?
 
 FunctionValueType ->
-    ForLifetimes? `func` `(` MaybeNamedFunctionParameters? `)` BareFunctionReturnType?
+    ForLifetimes? `func` `(` MaybeNamedFunctionParameters? `)`
+        RaisesClause? BareFunctionReturnType?
 
 BareFunctionReturnType -> `->` TypeNoBounds
 

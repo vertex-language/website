@@ -19,7 +19,7 @@
    "TcpListener",
    "TcpStream"
   ],
-  "code": "package main\n\nimport \"io\"\nimport \"task\"\nimport { TcpListener, TcpStream } from \"net\"\nimport { Reader, Writer } from \"io\"\n\nasync func echo(var stream: TcpStream) -> io.Result<()> {\n    var buf = [0u8; 1024]\n    loop {\n        let n = stream.read(&mut buf).await?\n        if n == 0 {\n            return Ok(())\n        }\n        stream.writeAll(&buf[..n]).await?\n    }\n}\n\nasync func main() -> io.Result<()> {\n    let listener = TcpListener.bind(\"127.0.0.1:7000\").await?\n    println(\"echo server on {}\", listener.localAddress()?)\n    loop {\n        let (stream, peer) = listener.accept().await?\n        println(\"connection from {peer}\")\n        task.spawn(echo(stream))\n    }\n}",
+  "code": "package main\n\nimport \"io\"\nimport \"task\"\nimport { TcpListener, TcpStream } from \"net\"\nimport { Reader, Writer } from \"io\"\n\nasync func echo(var stream: TcpStream) raises io.Error {\n    var buf = [0u8; 1024]\n    loop {\n        let n = stream.read(&mut buf).await?\n        if n == 0 {\n            return\n        }\n        stream.writeAll(&buf[..n]).await?\n    }\n}\n\nasync func main() raises io.Error {\n    let listener = TcpListener.bind(\"127.0.0.1:7000\").await?\n    println(\"echo server on {}\", listener.localAddress()?)\n    loop {\n        let (stream, peer) = listener.accept().await?\n        println(\"connection from {peer}\")\n        task.spawn(echo(stream))\n    }\n}",
   "output": "",
   "run": false
  }

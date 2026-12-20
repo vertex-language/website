@@ -7,18 +7,17 @@ import testing from "websocket/testing"
 import { Request, Response } from "http"
 import { Message, WebSocket } from "websocket"
 
-async func echo(var ws: WebSocket) -> websocket.Result<()> {
+async func echo(var ws: WebSocket) raises websocket.Error {
     while let Some(msg) = ws.recv().await? {
         ws.send(msg).await?
     }
-    Ok(())
 }
 
 async func app(req: Request) -> Response {
     websocket.upgrade(&req, echo)
 }
 
-async func main() -> websocket.Result<()> {
+async func main() raises websocket.Error {
     // A real handshake through `app`, over an in-memory connection.
     var ws = testing.connect(app, "/ws").await?
     ws.sendText("hello").await?
@@ -26,5 +25,4 @@ async func main() -> websocket.Result<()> {
         Some(Message.Text(text)) => println("got {text}")
         other => println("unexpected {:?}", other)
     }
-    Ok(())
 }

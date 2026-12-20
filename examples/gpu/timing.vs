@@ -11,7 +11,7 @@ kernel func square(xs: &mut [float32]) {
     }
 }
 
-func main() -> gpu.Result<()> {
+func main() raises gpu.Error {
     let dev = gpu.Device.default()?
     let queue = dev.queue()?
     var xs = dev.zeros<float32>(1 << 20)?
@@ -21,5 +21,4 @@ func main() -> gpu.Result<()> {
     end.wait()?
     let took = end.elapsedSince(&start)?
     println("squared {} floats in {:?}", xs.len(), took)
-    Ok(())
 }

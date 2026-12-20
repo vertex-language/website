@@ -6,7 +6,7 @@ import { Aes256Gcm, SymmetricKey, sealBox, unbox } from "crypto"
 import "crypto"
 import "random"
 
-func main() -> Result<(), crypto.Error> {
+func main() raises crypto.Error {
     let key = SymmetricKey.generate(32)?
 
     let sealed = sealBox(&key, b"top secret payload")?
@@ -22,9 +22,10 @@ func main() -> Result<(), crypto.Error> {
 
     // Any change to the ciphertext or the associated data fails to open.
     ciphertext[0] ^= 1
-    match aead.open(&nonce, ciphertext.asSlice(), b"header v1") {
-        Ok(_) => println("tampered ciphertext opened (unexpected)")
-        Err(e) => println("tampered ciphertext: {e}")
+    try {
+        let _ = aead.open(&nonce, ciphertext.asSlice(), b"header v1")?
+        println("tampered ciphertext opened (unexpected)")
+    } except e {
+        println("tampered ciphertext: {e}")
     }
-    Ok(())
 }

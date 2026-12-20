@@ -10,7 +10,7 @@ func mlp(x: &Tensor<float32>, w1: &Tensor<float32>, b1: &Tensor<float32>, w2: &T
     hidden.matmul(w2) + b2
 }
 
-func main() -> tensor.Result<()> {
+func main() raises tensor.Error {
     let (batch, inputs, hidden, outputs): (uint, uint, uint, uint) = (4, 8, 16, 3)
     // Deterministic weights, small enough to keep tanh out of saturation.
     let x = (tensor.arange<float32>(0.0, (batch * inputs) as float64, 1.0) * 0.37f32 + 0.1f32).sin().reshape(&[batch, inputs])
@@ -24,5 +24,4 @@ func main() -> tensor.Result<()> {
     println("{:?}", y)
     println("row sums {}", y.sum(-1))
     println("largest {}", y.max(..).itemBlocking()?)
-    Ok(())
 }

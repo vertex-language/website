@@ -7,7 +7,7 @@ import { Request, Response } from "http"
 import { Message, WebSocket } from "websocket"
 
 // Numbers each message and sends it back, until the client says bye.
-async func room(var ws: WebSocket) -> websocket.Result<()> {
+async func room(var ws: WebSocket) raises websocket.Error {
     ws.sendText("welcome").await?
     var count = 0
     while let Some(Message.Text(text)) = ws.recv().await? {
@@ -17,7 +17,6 @@ async func room(var ws: WebSocket) -> websocket.Result<()> {
         count += 1
         ws.sendText(&format("#{count} {}", text.asStr().toUppercase())).await?
     }
-    Ok(())
 }
 
 async func app(req: Request) -> Response {
@@ -27,7 +26,7 @@ async func app(req: Request) -> Response {
     }
 }
 
-async func main() -> websocket.Result<()> {
+async func main() raises websocket.Error {
     // A real handshake through `app`, over an in-memory connection.
     var ws = testing.connect(app, "/live").await?
     for line in ["hello", "is anyone there?", "bye"] {
@@ -36,5 +35,4 @@ async func main() -> websocket.Result<()> {
     while let Some(Message.Text(reply)) = ws.recv().await? {
         println("{reply}")
     }
-    Ok(())
 }

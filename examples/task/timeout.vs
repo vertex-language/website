@@ -12,8 +12,9 @@ async func slow() -> &static string {
 }
 
 async func main() {
-    match task.timeout(Duration.fromMillis(100), slow()).await {
-        Ok(v) => println("{v}")
-        Err(_) => println("timed out after 100ms")
+    try {
+        println("{}", task.timeout(Duration.fromMillis(100), slow()).await?)
+    } except {
+        println("timed out after 100ms")
     }
 }

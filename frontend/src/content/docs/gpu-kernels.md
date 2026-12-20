@@ -45,12 +45,11 @@ kernel func sums(xs: &[float32], out: &mut [float32]) {
     }
 }
 
-func main() -> gpu.Result<()> {
+func main() raises gpu.Error {
     let xs: Vec<float32> = vec[1.0; 1024]
     var out: Vec<float32> = vec[0.0; 4]
     sums.launchBlocking(xs.len(), (&xs, &mut out))?
     println("{:?}", out) // [256.0, 256.0, 256.0, 256.0]
-    Ok(())
 }
 ```
 
@@ -91,12 +90,11 @@ kernel func axpy<T: gpu.Float>(a: T, x: &[T], y: &mut [T]) {
     }
 }
 
-func main() -> gpu.Result<()> {
+func main() raises gpu.Error {
     let x: Vec<float16> = vec[1.0; 8]
     var y: Vec<float16> = vec[0.5; 8]
     axpy.launchBlocking(y.len(), (2.0 as float16, &x, &mut y))?
     println("{}", y[7]) // 2.5
-    Ok(())
 }
 ```
 

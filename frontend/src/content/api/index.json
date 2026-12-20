@@ -256,7 +256,7 @@
     {
      "name": "gpu",
      "summary": "Kernels, devices, buffers and queues: run code on the GPU.",
-     "items": 94
+     "items": 98
     },
     {
      "name": "gpu/subgroup",
@@ -266,7 +266,7 @@
     {
      "name": "gpu/cuda",
      "summary": "NVIDIA tensor-core matrix multiply and asynchronous copies.",
-     "items": 16
+     "items": 23
     },
     {
      "name": "gpu/metal",
@@ -471,7 +471,7 @@
     {
      "name": "tensor",
      "summary": "N-dimensional arrays on any GPU device, or on the CPU.",
-     "items": 47
+     "items": 78
     },
     {
      "name": "safetensors",
@@ -479,9 +479,44 @@
      "items": 21
     },
     {
+     "name": "gguf",
+     "summary": "GGUF reader, writer and split-model loader, memory-mapped with zero copies.",
+     "items": 25
+    },
+    {
      "name": "hf",
      "summary": "Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.",
      "items": 28
+    },
+    {
+     "name": "tokenizer",
+     "summary": "BPE, Unigram, WordPiece and WordLevel tokenizers, from tokenizer.json, GGUF or Tiktoken files.",
+     "items": 16
+    },
+    {
+     "name": "jinja",
+     "summary": "Sandboxed Jinja templates, including the chat templates that come with models.",
+     "items": 14
+    },
+    {
+     "name": "nn",
+     "summary": "Neural network layers, and loading their weights from .safetensors and .gguf files.",
+     "items": 34
+    },
+    {
+     "name": "llm",
+     "summary": "Run language models on your own machine: fetch one by name, chat with it and stream the reply.",
+     "items": 26
+    },
+    {
+     "name": "llm/arch",
+     "summary": "The model families `llm` can run, one folder each.",
+     "items": 4
+    },
+    {
+     "name": "llm/arch/qwen",
+     "summary": "Alibaba's Qwen models.",
+     "items": 2
     },
     {
      "name": "window",

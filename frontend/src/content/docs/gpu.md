@@ -37,7 +37,7 @@ kernel func scale(k: float32, xs: &mut [float32]) {
     }
 }
 
-async func main() -> gpu.Result<()> {
+async func main() raises gpu.Error {
     let dev = gpu.Device.default()?
     println("{} ({})", dev.name(), dev.backend())
 
@@ -45,7 +45,6 @@ async func main() -> gpu.Result<()> {
     scale.on(&dev).launch(xs.len(), (3.0, &mut xs)).await?
     scale.on(&dev).launch(xs.len(), (0.5, &mut xs)).await?
     println("{:?}", xs.download().await?) // [1.5, 3.0, 4.5, 6.0]
-    Ok(())
 }
 ```
 
@@ -72,9 +71,9 @@ When there's no GPU, the CPU fallback runs the kernels instead, with the same re
 
 ## Handle errors
 
-Launches and buffer operations return a `gpu.Result`. `gpu.Error` says what went wrong: `NoDevice`, `OutOfMemory`, `Unsupported(why)`, `Driver(step)`, `Failed`, or `Panic`.
+Launches and buffer operations raise a `gpu.Error`, which says what went wrong: `NoDevice`, `OutOfMemory`, `Unsupported(why)`, `Driver(step)`, `Failed`, or `Panic`.
 
-A panic inside a kernel, such as a failed bounds check, an overflow, `unwrap()` on `None`, or a failed `assert`, ends that thread and makes the launch return an error, on every backend. It doesn't take the GPU down with it, so later launches still work.
+A panic inside a kernel, such as a failed bounds check, an overflow, `unwrap()` on `None`, or a failed `assert`, ends that thread and makes the launch raise an error, on every backend. It doesn't take the GPU down with it, so later launches still work.
 
 ```text
 error: kernel `shift` panicked at main.vs:7:5 (thread (3, 0, 0)): index out of bounds

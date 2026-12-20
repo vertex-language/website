@@ -8,7 +8,7 @@ const KEYWORDS = new Set([
   'extern', 'false', 'for', 'func', 'if', 'impl', 'implement', 'import', 'in', 'internal',
   'let', 'loop', 'macro', 'match', 'mut', 'package', 'public', 'ref', 'return', 'safe', 'self',
   'Self', 'static', 'struct', 'trait', 'true', 'type', 'unsafe', 'var', 'where', 'while',
-  'from', 'union',
+  'from', 'union', 'raises', 'raise', 'try', 'except',
 ])
 
 // Words that are keywords only before another word: `kernel func`, `group var`, `weak var`.

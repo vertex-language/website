@@ -7,7 +7,7 @@
    "Url.withQueryParam",
    "Url.resolve"
   ],
-  "code": "package main\n\nimport { Url, ParseError } from \"url\"\n\nfunc main() -> Result<(), ParseError> {\n    let api = Url.parse(\"https://api.example.com/v1/\")?\n    println(\"{}\", api.clone().joinPath(\"users\")?.joinPath(\"ada/lovelace\")?)\n    println(\"{}\", api.clone().joinPath(\"search\")?.withQueryParam(\"q\", \"café & co\"))\n\n    let page = Url.parse(\"https://example.com/docs/intro\")?\n    println(\"{}\", page.resolve(\"../img/a.png\")?)\n    println(\"{}\", page.resolve(\"//cdn.example.com/x\")?)\n    Ok(())\n}",
+  "code": "package main\n\nimport { Url, ParseError } from \"url\"\n\nfunc main() raises ParseError {\n    let api = Url.parse(\"https://api.example.com/v1/\")?\n    println(\"{}\", api.clone().joinPath(\"users\")?.joinPath(\"ada/lovelace\")?)\n    println(\"{}\", api.clone().joinPath(\"search\")?.withQueryParam(\"q\", \"café & co\"))\n\n    let page = Url.parse(\"https://example.com/docs/intro\")?\n    println(\"{}\", page.resolve(\"../img/a.png\")?)\n    println(\"{}\", page.resolve(\"//cdn.example.com/x\")?)\n}",
   "output": "https://api.example.com/v1/users/ada%2Flovelace\nhttps://api.example.com/v1/search?q=caf%C3%A9+%26+co\nhttps://example.com/img/a.png\nhttps://cdn.example.com/x",
   "run": true
  },
@@ -20,7 +20,7 @@
    "Url.queryParam",
    "Url.portOrDefault"
   ],
-  "code": "package main\n\nimport { Url, ParseError } from \"url\"\n\nfunc main() -> Result<(), ParseError> {\n    let url = Url.parse(\"HTTPS://user:pw@Example.COM:443/a/./b/../c%20d?q=caf%C3%A9+au+lait#top\")?\n    println(\"{}\", url)\n    println(\"scheme:   {}\", url.scheme())\n    println(\"host:     {:?}\", url.hostStr())\n    println(\"port:     {:?} (default {:?})\", url.port(), url.portOrDefault())\n    println(\"path:     {}\", url.path())\n    println(\"q:        {:?}\", url.queryParam(\"q\"))\n    println(\"fragment: {:?}\", url.fragment())\n    Ok(())\n}",
+  "code": "package main\n\nimport { Url, ParseError } from \"url\"\n\nfunc main() raises ParseError {\n    let url = Url.parse(\"HTTPS://user:pw@Example.COM:443/a/./b/../c%20d?q=caf%C3%A9+au+lait#top\")?\n    println(\"{}\", url)\n    println(\"scheme:   {}\", url.scheme())\n    println(\"host:     {:?}\", url.hostStr())\n    println(\"port:     {:?} (default {:?})\", url.port(), url.portOrDefault())\n    println(\"path:     {}\", url.path())\n    println(\"q:        {:?}\", url.queryParam(\"q\"))\n    println(\"fragment: {:?}\", url.fragment())\n}",
   "output": "https://user:pw@example.com/a/c%20d?q=caf%C3%A9+au+lait#top\nscheme:   https\nhost:     Some(\"example.com\")\nport:     None (default Some(443))\npath:     /a/c%20d\nq:        Some(\"café au lait\")\nfragment: Some(\"top\")",
   "run": true
  },

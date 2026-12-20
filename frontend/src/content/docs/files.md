@@ -8,19 +8,18 @@ package main
 import "fs"
 import "io"
 
-func main() -> io.Result<()> {
+func main() raises io.Error {
     fs.writeTextBlocking("notes.txt", "buy milk\ncall mom\nship it\n")?
     let text = fs.readTextBlocking("notes.txt")?
     for (i, line) in text.lines().enumerate() {
         println("{}. {line}", i + 1)
     }
-    Ok(())
 }
 ```
 
 ## Read and write whole files
 
-`fs.writeTextBlocking` and `fs.readTextBlocking` read and write a whole file as text. They return an `io.Result`, so `?` passes any error up.
+`fs.writeTextBlocking` and `fs.readTextBlocking` read and write a whole file as text. They raise an `io.Error` when something goes wrong, and `?` passes it up.
 
 ## Blocking and async
 

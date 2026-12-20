@@ -23,7 +23,7 @@ const SITE = (siteIdx >= 0 ? args[siteIdx + 1] : process.env.SITE_URL || 'https:
 
 // Extract release version from release.ts
 const releaseSrc = fs.readFileSync(path.join(contentDir, 'release.ts'), 'utf8')
-const releaseVersion = releaseSrc.match(/version:\s*'([^']+)'/)?.[1] ?? 'v0.2.0'
+const releaseVersion = releaseSrc.match(/version:\s*'([^']+)'/)?.[1] ?? 'v0.3.0'
 const today = new Date().toISOString().slice(0, 10)
 
 function stripMarkdown(s) {
@@ -98,7 +98,7 @@ addRoute('/learn', {
 
 addRoute('/packages', {
   title: 'Package Reference | Vertex',
-  description: 'API reference for every package in the Vertex standard library and all 17 official pure-Vertex modules.',
+  description: 'API reference for every package in the Vertex standard library and all 22 official pure-Vertex modules.',
   type: 'website',
   priority: '0.9',
   breadcrumbs: [

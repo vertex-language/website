@@ -16,13 +16,12 @@ vertex add safetensors
 import "safetensors"
 import { Checkpoint } from "safetensors"
 
-func inspect(path: &string) -> safetensors.Result<()> {
+func inspect(path: &string) raises safetensors.Error {
     let ckpt = Checkpoint.openBlocking(path)?
     println("loaded {} tensors across {} shard(s)", ckpt.len(), ckpt.shardCount())
 
     let emb = ckpt.tensor("model.embed_tokens.weight")?
     println("{} {:?} ({} bytes)", emb.dtype().asStr(), emb.shape(), emb.nbytes())
-    Ok(())
 }
 ```
 

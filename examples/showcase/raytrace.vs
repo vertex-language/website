@@ -40,7 +40,7 @@ kernel func trace(width: uint, height: uint, light: &mut [float32]) {
     }
 }
 
-func main() -> gpu.Result<()> {
+func main() raises gpu.Error {
     let (width, height): (uint, uint) = (60, 20)
     var light: Vec<float32> = vec[0.0; width * height]
     trace.launchBlocking(light.len(), (width, height, &mut light))?
@@ -51,5 +51,4 @@ func main() -> gpu.Result<()> {
         println("{line}")
     }
     println("on {}", gpu.Device.default()?.name())
-    Ok(())
 }

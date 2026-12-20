@@ -2,8 +2,8 @@
 // for: Result, Result.map, Result.mapErr, Result.unwrapOr, Result.andThen
 package main
 
-func parsePort(s: &string) -> Result<uint16, string> {
-    s.parse().mapErr(func(_) { format("{s:?} isn't a port") })
+func parsePort(s: &string) raises string -> uint16 {
+    s.parse().mapErr(func(_) { format("{s:?} isn't a port") })?
 }
 
 func main() {

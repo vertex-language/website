@@ -125,17 +125,26 @@ const RUSTY_CLAUSE = [
   /,? as in Rust(?: \([^)]*\))?/g,
   /\s*\(exceptions? [\d, and]+\)/g,
   /,? \(?exceptions? \d+\)?/g,
+  /^Mojo's typed errors\.$/,
+]
+// Where a comparison is part of a sentence worth keeping.
+const REWORDED = [
+  [/^Python's (`try … except`) with blocks, as an expression/, '$1 with blocks, an expression'],
+  [/^Go's package clause\./, 'The package clause.'],
+  [/, unlike Go's built-ins/, ''],
+  [/^Go's (`import "fs"`) shorthand \(binding the last path segment as a package\), or TypeScript's (`import)/, '$1, which binds the last path segment as a package, or $2'],
 ]
 
 function cleanSentence(s) {
-  return RUSTY_CLAUSE.reduce((acc, re) => acc.replace(re, ''), s)
+  const reworded = REWORDED.reduce((acc, [re, to]) => acc.replace(re, to), s)
+  return RUSTY_CLAUSE.reduce((acc, re) => acc.replace(re, ''), reworded)
 }
 
 function cleanProse(text) {
   return text
     .split(/(?<=[.!?:])\s+(?=[A-Z`*(])/)
     .map(cleanSentence)
-    .filter((s) => !RUSTY.test(s))
+    .filter((s) => s && !RUSTY.test(s))
     .join(' ')
 }
 
@@ -173,7 +182,7 @@ function clean(body) {
       continue
     }
     if (mode === 'changes') {
-      const m = /^- (Added|Changed|Removed) (.+?)(?: \(exceptions? [^)]*\))?: (.*)$/.exec(line)
+      const m = /^- (Added|Changed|Removed) (.+?)(?: \((?:exceptions? [^)]*|v2 errors)\))?: (.*)$/.exec(line)
       if (m) {
         if (bullet) added.push(bullet)
         bullet = null

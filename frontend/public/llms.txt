@@ -1,6 +1,6 @@
 # Vertex
 
-> Vertex (v0.2.0) is a general-purpose programming language for AI, cloud, systems and apps. It compiles to fast native code on macOS, Linux and Windows, runs GPU kernels on Metal, CUDA and AMD HIP, checks ownership and borrowing at compile time, and uses Apple Pkl vs.mod / vs.sum for package management.
+> Vertex (v0.3.0) is a general-purpose programming language for AI, cloud, systems and apps. It compiles to fast native code on macOS, Linux and Windows, runs GPU kernels on Metal, CUDA and AMD HIP, checks ownership and borrowing at compile time, and uses Apple Pkl vs.mod / vs.sum for package management.
 
 ## Install
 - macOS / Linux: `curl -fsSL https://vertex-language.github.io/install.sh | sh`
@@ -24,7 +24,7 @@
 - [Cryptography](https://vertexlang.org/docs/crypto): Hash, encrypt, sign and exchange keys, in pure Vertex.
 - [Dependencies](https://vertexlang.org/docs/dependencies): Add modules to your project with vertex add, configure optional features and platform targets in vs.mod, and pin exact commits and checksums in vs.sum.
 - [Enums and matching](https://vertexlang.org/docs/enums): Model data that can take one of several shapes.
-- [Handle errors](https://vertexlang.org/docs/errors): Return failures as values and decide where to handle them.
+- [Handle errors](https://vertexlang.org/docs/errors): Say what can fail, pass errors up, and handle them where it makes sense.
 - [Files and I/O](https://vertexlang.org/docs/files): Read and write files, and handle what goes wrong.
 - [Functions and closures](https://vertexlang.org/docs/functions): Declare functions and pass them around as values.
 - [Write kernels](https://vertexlang.org/docs/gpu-kernels): Groups, shared memory, subgroups and generic kernels.
@@ -43,6 +43,7 @@
 - [Hugging Face Hub](https://vertexlang.org/docs/hf): Find, download, verify and cache models, datasets and spaces from the Hugging Face Hub using standard $HF_HUB_CACHE and HF_* environment variables.
 - [HTTP](https://vertexlang.org/docs/http): Serve and fetch HTTP, with HTTPS built in.
 - [Install Vertex](https://vertexlang.org/docs/install): Install the latest release with one command on macOS, Linux or Windows, or build it from source.
+- [Language models](https://vertexlang.org/docs/llm): Run language models on your own machine, on the GPU or the CPU.
 - [Macros](https://vertexlang.org/docs/macros): Generate code at compile time with hygienic declarative macro items and procedural macro modules.
 - [Ownership and borrowing](https://vertexlang.org/docs/ownership): How Vertex manages memory without a garbage collector.
 - [Packages and modules](https://vertexlang.org/docs/packages): Organize code into packages, and packages into modules.
@@ -165,7 +166,14 @@
 - [indexmap](https://vertexlang.org/packages/indexmap) (Official modules): Insertion-order-preserving IndexMap and IndexSet collections.
 - [tensor](https://vertexlang.org/packages/tensor) (Official modules): N-dimensional arrays on any GPU device, or on the CPU.
 - [safetensors](https://vertexlang.org/packages/safetensors) (Official modules): Safe, zero-copy .safetensors reader, writer and sharded checkpoint loader.
+- [gguf](https://vertexlang.org/packages/gguf) (Official modules): GGUF reader, writer and split-model loader, memory-mapped with zero copies.
 - [hf](https://vertexlang.org/packages/hf) (Official modules): Community Hugging Face Hub client with resumable downloads and $HF_HUB_CACHE.
+- [tokenizer](https://vertexlang.org/packages/tokenizer) (Official modules): BPE, Unigram, WordPiece and WordLevel tokenizers, from tokenizer.json, GGUF or Tiktoken files.
+- [jinja](https://vertexlang.org/packages/jinja) (Official modules): Sandboxed Jinja templates, including the chat templates that come with models.
+- [nn](https://vertexlang.org/packages/nn) (Official modules): Neural network layers, and loading their weights from .safetensors and .gguf files.
+- [llm](https://vertexlang.org/packages/llm) (Official modules): Run language models on your own machine: fetch one by name, chat with it and stream the reply.
+- [llm/arch](https://vertexlang.org/packages/llm/arch) (Official modules): The model families llm can run, one folder each.
+- [llm/arch/qwen](https://vertexlang.org/packages/llm/arch/qwen) (Official modules): Alibaba's Qwen models.
 - [window](https://vertexlang.org/packages/window) (Official modules): Windows, input, the clipboard and native dialogs, over each system's own APIs.
 - [window/clipboard](https://vertexlang.org/packages/window/clipboard) (Official modules): The system clipboard.
 - [window/dialog](https://vertexlang.org/packages/window/dialog) (Official modules): Native file and message dialogs.

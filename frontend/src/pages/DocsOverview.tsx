@@ -30,7 +30,7 @@ const paths = [
 
 const sections = [
   { title: 'Ownership and borrowing', text: 'One owner per value, checked borrows, no garbage collector.', to: '/docs/ownership' },
-  { title: 'Handle errors', text: 'Return a Result and pass errors up with ?.', to: '/docs/errors' },
+  { title: 'Handle errors', text: 'Say what a function raises, pass errors up with ?, and handle them with try.', to: '/docs/errors' },
   { title: 'Async', text: 'Async functions, tasks and the built-in runtime.', to: '/docs/async' },
   { title: 'Run code on the GPU', text: 'Kernels in Vertex, on Metal, CUDA, AMD HIP or the CPU.', to: '/docs/gpu' },
   { title: 'Macros', text: 'Hygienic declarative macro items and procedural @derive macros.', to: '/docs/macros' },

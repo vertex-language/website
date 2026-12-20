@@ -29,8 +29,8 @@ ItemList -> Terminator* Item ( Separation Item )* Terminator*
 ```
 
 - `SourceFile`: A source file: an optional package declaration, imports, then items.
-- `PackageDeclaration`: Go's package clause. Attributes on it apply to the whole package, and a `///` comment above it is the package's documentation.
-- `ImportDeclaration`: Go's `import "fs"` shorthand (binding the last path segment as a package), or TypeScript's `import … from "…"` for named items, an aliased package, or both.
+- `PackageDeclaration`: The package clause. Attributes on it apply to the whole package, and a `///` comment above it is the package's documentation.
+- `ImportDeclaration`: `import "fs"`, which binds the last path segment as a package, or `import … from "…"` for named items, an aliased package, or both.
 - `ImportClause`: A package binding (`import geo from "./geometry"`), named bindings (`import { HashMap } from "collections"`), or both (`import http, { Error as HttpError } from "http"`).
 - `NamedImports`: `{ A, B as C }`.
 - `ImportSpec`: An imported item name, optionally renamed with `as`.
@@ -107,7 +107,7 @@ VisItem ->
 Function ->
     FunctionQualifiers `func` Receiver? IDENTIFIER GenericParams?
         `(` FunctionParameters? `)`
-        FunctionReturnType? WhereClause?
+        RaisesClause? FunctionReturnType? WhereClause?
         BlockExpression?
 
 Receiver -> `(` OuterAttribute* `var`? IDENTIFIER `:` Type `)`
@@ -135,11 +135,16 @@ FunctionParam -> OuterAttribute* ( FunctionParamPattern | `...` )
 FunctionParamPattern -> PatternNoTopAlt `:` ( Type | `...` )
 
 FunctionReturnType -> `->` Type
+
+RaisesClause -> `raises` ErrorType
+
+ErrorType -> TypeNoBounds _except one that ends in a function type_
 ```
 
 - `[^extern-safe]`: The `safe` function qualifier is only allowed semantically within `extern` blocks.
-- `[^kernel]`: `kernel func f` is `@kernel func f`, a GPU kernel. It is allowed only on a top-level function without a `Receiver`.
+- `[^kernel]`: `kernel func f` is `@kernel func f`, a GPU kernel. It is allowed only on a top-level function without a `Receiver` or a `RaisesClause`, and not one that returns a `Result`.
 
+- `RaisesClause` and `ErrorType`: `func f() raises E -> T` is `func f() -> Result<T, E>`, and the body's value is wrapped in `Ok`; without `-> T`, `T` is `()`. The clause belongs to the parameter list right before it. A function type as the error type needs parentheses, `raises (func(int)) -> T`, because the `->` could belong to either.
 - `Receiver`: `func (t: &Task) isOpen()`. `var` makes it a mutable binding, as on any parameter: `func (var t: Task) bumped()`.
 
 ### Type aliases

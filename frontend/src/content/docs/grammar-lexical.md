@@ -51,6 +51,7 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `dyn`
     | `else`
     | `enum`
+    | `except`
     | `extern`
     | `false`
     | `for`
@@ -67,6 +68,8 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `mut`
     | `package`
     | `public`
+    | `raise`
+    | `raises`
     | `ref`
     | `return`
     | `self`
@@ -75,6 +78,7 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `struct`
     | `trait`
     | `true`
+    | `try`
     | `type`
     | `unsafe`
     | `use`
@@ -102,7 +106,6 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `priv`
     | `pub`
     | `super`
-    | `try`
     | `typeof`
     | `unsized`
     | `virtual`
@@ -131,7 +134,7 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `c_float` | `c_double` | `c_void`
 ```
 
-- `BUILTIN_NAMES`: Built-in names. They are reserved and can't be redeclared, unlike Go's built-ins.
+- `BUILTIN_NAMES`: Built-in names. They are reserved and can't be redeclared.
 
 - `write` and `concat` are built-ins without being reserved, since `write` is a common method name and slices have a `concat` method: `write(f, "…", args)` is the built-in only when its second argument is a string literal, and `concat(…)` only when every argument is a literal.
 

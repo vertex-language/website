@@ -49,7 +49,7 @@ export const groups: DocGroup[] = [
     book: 'docs',
     title: 'Libraries',
     tab: 'Libraries',
-    pages: ['std', 'files', 'http', 'websocket', 'url', 'crypto', 'tls', 'serial', 'regex', 'safetensors', 'hf', 'window', 'platforms'],
+    pages: ['std', 'files', 'http', 'websocket', 'url', 'crypto', 'tls', 'serial', 'regex', 'safetensors', 'hf', 'llm', 'window', 'platforms'],
   },
   { book: 'docs', title: 'Tools', tab: 'Tools', pages: ['cli', 'testing', 'c'] },
   {

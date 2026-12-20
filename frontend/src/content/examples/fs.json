@@ -6,7 +6,7 @@
    "writeText",
    "readText"
   ],
-  "code": "package main\n\nimport \"fs\"\nimport \"io\"\n\nasync func main() -> io.Result<()> {\n    fs.writeText(\"greeting.txt\", \"hello from an async task\").await?\n    let text = fs.readText(\"greeting.txt\").await?\n    println(\"{text}\")\n    fs.removeFile(\"greeting.txt\").await?\n    Ok(())\n}",
+  "code": "package main\n\nimport \"fs\"\nimport \"io\"\n\nasync func main() raises io.Error {\n    fs.writeText(\"greeting.txt\", \"hello from an async task\").await?\n    let text = fs.readText(\"greeting.txt\").await?\n    println(\"{text}\")\n    fs.removeFile(\"greeting.txt\").await?\n}",
   "output": "hello from an async task",
   "run": true
  },
@@ -18,7 +18,7 @@
    "readDirBlocking",
    "DirEntry"
   ],
-  "code": "package main\n\nimport \"fs\"\nimport \"io\"\n\nfunc main() -> io.Result<()> {\n    fs.createDirAllBlocking(\"demo/assets\")?\n    fs.writeTextBlocking(\"demo/readme.txt\", \"hi\")?\n    var names = vec[]\n    for entry in fs.readDirBlocking(\"demo\")? {\n        let kind = if entry.isDir() { \"dir\" } else { \"file\" }\n        names.push(format(\"{} ({kind})\", entry.fileName()))\n    }\n    names.sort()\n    for n in &names {\n        println(\"{n}\")\n    }\n    fs.removeDirAllBlocking(\"demo\")?\n    Ok(())\n}",
+  "code": "package main\n\nimport \"fs\"\nimport \"io\"\n\nfunc main() raises io.Error {\n    fs.createDirAllBlocking(\"demo/assets\")?\n    fs.writeTextBlocking(\"demo/readme.txt\", \"hi\")?\n    var names = vec[]\n    for entry in fs.readDirBlocking(\"demo\")? {\n        let kind = if entry.isDir() { \"dir\" } else { \"file\" }\n        names.push(format(\"{} ({kind})\", entry.fileName()))\n    }\n    names.sort()\n    for n in &names {\n        println(\"{n}\")\n    }\n    fs.removeDirAllBlocking(\"demo\")?\n}",
   "output": "assets (dir)\nreadme.txt (file)",
   "run": true
  },
@@ -30,7 +30,7 @@
    "OpenOptions",
    "metadataBlocking"
   ],
-  "code": "package main\n\nimport \"fs\"\nimport \"io\"\nimport { File } from \"fs\"\nimport { BlockingWriter } from \"io\"\n\nfunc main() -> io.Result<()> {\n    var log = File.createBlocking(\"app.log\")?\n    log.writeAllBlocking(b\"started\\n\")?\n\n    var again = File.options().write(true).append(true).openBlocking(\"app.log\")?\n    again.writeAllBlocking(b\"stopped\\n\")?\n\n    let meta = fs.metadataBlocking(\"app.log\")?\n    println(\"{} bytes, file: {}\", meta.len(), meta.isFile())\n    fs.removeFileBlocking(\"app.log\")?\n    Ok(())\n}",
+  "code": "package main\n\nimport \"fs\"\nimport \"io\"\nimport { File } from \"fs\"\nimport { BlockingWriter } from \"io\"\n\nfunc main() raises io.Error {\n    var log = File.createBlocking(\"app.log\")?\n    log.writeAllBlocking(b\"started\\n\")?\n\n    var again = File.options().write(true).append(true).openBlocking(\"app.log\")?\n    again.writeAllBlocking(b\"stopped\\n\")?\n\n    let meta = fs.metadataBlocking(\"app.log\")?\n    println(\"{} bytes, file: {}\", meta.len(), meta.isFile())\n    fs.removeFileBlocking(\"app.log\")?\n}",
   "output": "16 bytes, file: true",
   "run": true
  },
@@ -41,7 +41,7 @@
    "writeTextBlocking",
    "readTextBlocking"
   ],
-  "code": "package main\n\nimport \"fs\"\nimport \"io\"\n\nfunc main() -> io.Result<()> {\n    fs.writeTextBlocking(\"notes.txt\", \"buy milk\\ncall mom\\nship it\\n\")?\n    let text = fs.readTextBlocking(\"notes.txt\")?\n    for (i, line) in text.lines().enumerate() {\n        println(\"{}. {line}\", i + 1)\n    }\n    fs.removeFileBlocking(\"notes.txt\")?\n    Ok(())\n}",
+  "code": "package main\n\nimport \"fs\"\nimport \"io\"\n\nfunc main() raises io.Error {\n    fs.writeTextBlocking(\"notes.txt\", \"buy milk\\ncall mom\\nship it\\n\")?\n    let text = fs.readTextBlocking(\"notes.txt\")?\n    for (i, line) in text.lines().enumerate() {\n        println(\"{}. {line}\", i + 1)\n    }\n    fs.removeFileBlocking(\"notes.txt\")?\n}",
   "output": "1. buy milk\n2. call mom\n3. ship it",
   "run": true
  }

@@ -5,9 +5,8 @@ package main
 
 import "http"
 
-async func main() -> Result<(), http.Error> {
+async func main() raises http.Error {
     let res = http.get("https://example.com").await?
     println("{}", res.status())
     println("{}", res.text()?)
-    Ok(())
 }

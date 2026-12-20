@@ -44,12 +44,12 @@ Code samples come from [`vertex/docs/snippets`](https://github.com/vertex-langua
 
 ## Generated content
 
-Some of the site is generated from the other repositories. Run these from this folder, with `vertex`, `obsidian`, `http`, `tls` and `crypto` checked out beside it:
+Some of the site is generated from the other repositories. Run these from this folder, with `vertex` and the official modules (`http`, `tls`, `crypto` and the rest) checked out beside it:
 
 | Command | Writes | From |
 | --- | --- | --- |
-| `node scripts/gen-api.mjs --vertex ../vertex --module http=../http --module tls=../tls --module crypto=../crypto` | `frontend/src/content/api/` | The public API of the standard library and the official modules |
-| `node scripts/check-examples.mjs` | `frontend/src/content/examples/` | `examples/<package>/*.vs`, built and run with the installed `vertex`. `examples/showcase/` feeds the home page and needs a `vertex` built from main: set `VERTEX` and `VSC` to its binaries |
+| `node scripts/gen-api.mjs` | `frontend/src/content/api/` | The public API of the standard library and the official modules |
+| `node scripts/check-examples.mjs` | `frontend/src/content/examples/` | `examples/<package>/*.vs`, built and run with the installed `vertex`. `examples/showcase/` feeds the home page. Set `VERTEX` to use another `vertex` |
 | `node scripts/gen-grammar.mjs` | `frontend/src/content/docs/grammar-*.md` | `vertex/src/doc/reference/grammar.md` |
 | `node scripts/gen-seo.mjs` | `frontend/public/{meta.json,sitemap.xml,robots.txt,llms.txt}` | Per-route SEO metadata, sitemap, robots rules and AI index (`backend/main.go` injects `<head>` tags per route) |
 

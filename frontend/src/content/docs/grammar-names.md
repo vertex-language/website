@@ -26,7 +26,7 @@ PathIdentSegment ->
 
 GenericArgs ->
       `<` GenericArgList? `>`
-    | `(` TypeList? `)` (`->` TypeNoBounds)?
+    | `(` TypeList? `)` RaisesClause? (`->` TypeNoBounds)?
 
 GenericArgList ->
     ( GenericArg `,` )* GenericArg `,`?

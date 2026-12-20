@@ -30,7 +30,7 @@ Build or inspect untyped JSON documents with `json.Value` and the `json.value(..
 import "json"
 import { fromStr, toString, Value } from "json"
 
-func main() -> json.Result<()> {
+func main() raises json.Error {
     let payload = json.value({
         "model": "vertex-1",
         "temperature": 0.5,
@@ -39,7 +39,6 @@ func main() -> json.Result<()> {
     let encoded = toString(&payload)?
     let parsed: Value = fromStr(encoded.asStr())?
     println("{}", parsed["model"].asStr().unwrapOr(""))
-    Ok(())
 }
 ```
 
