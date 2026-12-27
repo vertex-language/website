@@ -8,7 +8,7 @@
    "WebSocket.recv",
    "WebSocket.send"
   ],
-  "code": "package main\n\nimport \"http\"\nimport \"websocket\"\nimport { Request, Response } from \"http\"\nimport { WebSocket } from \"websocket\"\n\nasync func echo(var ws: WebSocket) raises websocket.Error {\n    // Ends when the client closes.\n    while let Some(msg) = ws.recv().await? {\n        ws.send(msg).await?\n    }\n}\n\nasync func app(req: Request) -> Response {\n    match req.path() {\n        \"/ws\" => websocket.upgrade(&req, echo)\n        _ => Response.notFound()\n    }\n}\n\nasync func main() raises http.Error {\n    http.serve(\":8080\", app).await?\n}",
+  "code": "package main\n\nimport \"http\"\nimport \"websocket\"\nimport { Request, Response } from \"http\"\nimport { WebSocket } from \"websocket\"\n\nasync func echo(var ws: WebSocket) -> error<websocket.Error> {\n    // Ends when the client closes.\n    while let Some(msg) = ws.recv().await? {\n        ws.send(msg).await?\n    }\n}\n\nasync func app(req: Request) -> Response {\n    match req.path() {\n        \"/ws\" => websocket.upgrade(&req, echo)\n        _ => Response.notFound()\n    }\n}\n\nasync func main() -> error {\n    http.serve(\":8080\", app).await?\n}",
   "output": "",
   "run": false
  },
@@ -19,7 +19,7 @@
    "WebSocket.sendText",
    "Message"
   ],
-  "code": "package main\n\nimport \"websocket\"\nimport testing from \"websocket/testing\"\nimport { Request, Response } from \"http\"\nimport { Message, WebSocket } from \"websocket\"\n\nasync func echo(var ws: WebSocket) raises websocket.Error {\n    while let Some(msg) = ws.recv().await? {\n        ws.send(msg).await?\n    }\n}\n\nasync func app(req: Request) -> Response {\n    websocket.upgrade(&req, echo)\n}\n\nasync func main() raises websocket.Error {\n    // A real handshake through `app`, over an in-memory connection.\n    var ws = testing.connect(app, \"/ws\").await?\n    ws.sendText(\"hello\").await?\n    match ws.recv().await? {\n        Some(Message.Text(text)) => println(\"got {text}\")\n        other => println(\"unexpected {:?}\", other)\n    }\n}",
+  "code": "package main\n\nimport \"websocket\"\nimport testing from \"websocket/testing\"\nimport { Request, Response } from \"http\"\nimport { Message, WebSocket } from \"websocket\"\n\nasync func echo(var ws: WebSocket) -> error<websocket.Error> {\n    while let Some(msg) = ws.recv().await? {\n        ws.send(msg).await?\n    }\n}\n\nasync func app(req: Request) -> Response {\n    websocket.upgrade(&req, echo)\n}\n\nasync func main() -> error {\n    // A real handshake through `app`, over an in-memory connection.\n    var ws = testing.connect(app, \"/ws\").await?\n    ws.sendText(\"hello\").await?\n    match ws.recv().await? {\n        Some(Message.Text(text)) => println(\"got {text}\")\n        other => println(\"unexpected {:?}\", other)\n    }\n}",
   "output": "got hello",
   "run": true
  }

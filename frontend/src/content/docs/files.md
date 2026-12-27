@@ -6,9 +6,8 @@ Read and write files, and handle what goes wrong.
 package main
 
 import "fs"
-import "io"
 
-func main() raises io.Error {
+func main() -> error {
     fs.writeTextBlocking("notes.txt", "buy milk\ncall mom\nship it\n")?
     let text = fs.readTextBlocking("notes.txt")?
     for (i, line) in text.lines().enumerate() {
@@ -19,7 +18,7 @@ func main() raises io.Error {
 
 ## Read and write whole files
 
-`fs.writeTextBlocking` and `fs.readTextBlocking` read and write a whole file as text. They raise an `io.Error` when something goes wrong, and `?` passes it up.
+`fs.writeTextBlocking` and `fs.readTextBlocking` read and write a whole file as text. They return an `io.Error` when something goes wrong, and `?` passes it up.
 
 ## Blocking and async
 

@@ -2,11 +2,10 @@
 // for: parseRequestHead, encodeChunked, ChunkDecoder
 package main
 
-import "http"
 import { parseRequestHead, encodeChunked, ChunkDecoder } from "http"
 import { ByteBuffer } from "bytes"
 
-func main() raises http.Error {
+func main() -> error {
     let raw = "GET /items?limit=10 HTTP/1.1\r\nHost: example.com\r\nAccept: */*\r\n\r\n".asBytes()
     if let Some((head, consumed)) = parseRequestHead(raw)? {
         println("{} {} ({consumed} of {} bytes)", head.method, head.target, raw.len())

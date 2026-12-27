@@ -3,9 +3,8 @@
 package main
 
 import "fs"
-import "io"
 
-async func main() raises io.Error {
+async func main() -> error {
     fs.writeText("greeting.txt", "hello from an async task").await?
     let text = fs.readText("greeting.txt").await?
     println("{text}")

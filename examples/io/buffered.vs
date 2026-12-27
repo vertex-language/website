@@ -3,11 +3,10 @@
 package main
 
 import "fs"
-import "io"
 import { File } from "fs"
 import { BufReader } from "io"
 
-func main() raises io.Error {
+func main() -> error {
     fs.writeTextBlocking("log.txt", "INFO start\nWARN disk 91%\nINFO done\n")?
     let reader = BufReader.new(File.openBlocking("log.txt")?)
     for line in reader.linesBlocking() {

@@ -126,12 +126,12 @@ kernel func histogram(pixels: &[uint32], bins: &mut [uint32]) {
 func main() {
     let pixels: Vec<uint32> = vec[0, 1, 1, 3, 3, 3, 2, 0]
     var bins: Vec<uint32> = vec[0; 4]
-    try {
-        histogram.launchBlocking(pixels.len(), (&pixels, &mut bins))?
-        println("{:?}", bins)
-    } except e {
-        println("error: {e}")
+    let err = histogram.launchBlocking(pixels.len(), (&pixels, &mut bins))
+    if err != nil {
+        println("error: {err}")
+        return
     }
+    println("{:?}", bins)
 }`,
     command: 'vertex run --gpu-check histogram.vs',
     output: `error: kernel \`histogram\` panicked at histogram.vs:8:9 (thread (2, 0, 0)): data race detected on GPU memory read (--gpu-check)`,

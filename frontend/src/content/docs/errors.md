@@ -2,44 +2,65 @@
 
 Say what can fail, pass errors up, and handle them where it makes sense.
 
-A function that can fail says so with `raises`, before the `->`. Errors are ordinary values, so the compiler knows every call that can fail and checks that you deal with it.
+A function that can fail returns an `error` last. Errors are ordinary values, so the compiler knows every call that can fail and checks that you deal with it.
 
 ```snippet:errors
 ```
 
-## Raise an error
+## Return an error
 
-`raises E` goes in the signature, and `raise` fails with an error. The last value of the function is its result, as in any other function.
+`-> (T, error)` returns a `T` or fails. Success is just the value, as in any other function. To fail, write `return (nil, err)`. `error("…")` makes an error from a message, with no import, and fills in `{x}` as `println` does.
 
 ```vertex
 package main
 
-func half(n: int) raises string -> int {
+func half(n: int) -> (int, error) {
     if n % 2 != 0 {
-        raise format("{n} is odd")
+        return (nil, error("{n} is odd"))
     }
     n / 2
 }
 
-func main() raises string {
+func main() -> error {
     println("{}", half(10)?)
     println("{}", half(7).unwrapOr(0))
 }
 ```
 
-A function that returns nothing leaves out the `->`: `func save(text: &string) raises io.Error`. A `kernel func` can't raise, because a GPU thread has no caller to return an error to.
-
-## Pass an error up
-
-`?` after a call gives you its value. If the call failed, `?` returns the error from your function instead. It works in any function that raises, including `main`:
+A function that returns nothing says `-> error`, and fails with `return err`:
 
 ```vertex
 package main
 
 import "fs"
-import "io"
 
-func main() raises io.Error {
+func save(path: &string, text: &string) -> error {
+    if text.isEmpty() {
+        return error("nothing to save")
+    }
+    fs.writeTextBlocking(path, text)?
+}
+
+func main() {
+    let err = save("notes.txt", "")
+    if err != nil {
+        println("not saved: {err}")
+    }
+}
+```
+
+With several values, write one `nil` for each: `-> (string, uint16, error)` fails with `return (nil, nil, err)`. A `kernel func` can't return an error, because a GPU thread has no caller to return it to.
+
+## Pass an error up
+
+`?` after a call gives you its value. If the call failed, `?` returns the error from your function instead. It works in any function that returns an `error`, including `main`:
+
+```vertex
+package main
+
+import "fs"
+
+func main() -> error {
     fs.writeTextBlocking("notes.txt", "buy milk")?
     let text = fs.readTextBlocking("notes.txt")?
     println("{text}")
@@ -48,21 +69,44 @@ func main() raises io.Error {
 
 When an error gets out of `main`, the program prints it and exits with a failure code.
 
-## Handle an error
-
-A `?` or `raise` inside `try` goes to `except`, which has the error under the name you give it. `match` on it to tell errors apart, and `raise` it again to pass it on.
-
-`try … except` is an expression, so it can give a value. Leave the name out when you don't need the error:
+`.context("…")` says what you were doing, before the error goes up. This prints `Error: loading the config: ` and what went wrong:
 
 ```vertex
-let port = try { readPort("app.conf")? } except { 8080 }
+package main
+
+import "fs"
+import { ErrorContext } from "error"
+
+func main() -> error {
+    let text = fs.readTextBlocking("missing.conf").context("loading the config")?
+    println("{text}")
+}
 ```
 
-`return`, `break` and `continue` work in both blocks, and leave the function or the loop around them.
+## Handle an error
 
-## Combine error types
+Give the error a name, and check it on the next line:
 
-`?` and `raise` convert an error with `From`. Give your error type a `From` for each error it can hold, and one function can pass up all of them:
+```vertex
+package main
+
+import "fs"
+
+func main() {
+    let (text, err) = fs.readTextBlocking("missing.txt")
+    if err != nil {
+        println("can't read it: {err}")
+        return
+    }
+    println("{text}")
+}
+```
+
+You can't use `text` where the call failed, so the block leaves with `return`, `break` or `continue`, or the rest goes in an `else`. Skipping the check is a compile error. The value has no `nil`: it only exists where there was no error.
+
+## Use an exact error type
+
+A plain `error` holds any error. When callers need to tell errors apart, name the type with `error<E>`, and they can `match` on it. `?` converts an error with `From`, so give your type a `From` for each error it can hold:
 
 ```vertex
 package main
@@ -85,24 +129,25 @@ implement From<ParseIntError> for ConfigError {
     func from(e: ParseIntError) -> Self { ConfigError.Parse(e) }
 }
 
-func readPort(path: &string) raises ConfigError -> uint16 {
+func readPort(path: &string) -> (uint16, error<ConfigError>) {
     let text = fs.readTextBlocking(path)?
     text.trim().parse<uint16>()?
 }
 
-func main() raises io.Error {
+func main() -> error {
     fs.writeTextBlocking("good.txt", "8080")?
     fs.writeTextBlocking("bad.txt", "eighty")?
 
     for path in ["good.txt", "bad.txt", "missing.txt"] {
-        try {
-            println("{path}: port {}", readPort(path)?)
-        } except e {
-            match e {
+        let (port, err) = readPort(path)
+        if err != nil {
+            match err {
                 ConfigError.Io(_) => println("{path}: can't read it")
                 ConfigError.Parse(e) => println("{path}: {e}")
             }
+            continue
         }
+        println("{path}: port {port}")
     }
 }
 ```
@@ -115,11 +160,11 @@ bad.txt: invalid digit found in string
 missing.txt: can't read it
 ```
 
-In a `try` block, every error has the same type. When they differ, name the type to convert them to, with `try raises ConfigError { … }`.
+A type of your own becomes a plain `error` with `?` once it implements `Display` and `Error`. `err.is<E>()` and `err.downcastRef<E>()` find out which error a plain one holds.
 
 ## Work with the result
 
-Without `?`, a call that can fail gives you a `Result`, which is either `Ok(value)` or `Err(error)`. Use its helpers when they're shorter than a `try`:
+A call that can fail is a `Result`, which is either `Ok(value)` or `Err(error)`. Use its helpers when they're shorter than a check:
 
 | | |
 | :--- | :--- |
@@ -129,11 +174,11 @@ Without `?`, a call that can fail gives you a `Result`, which is either `Ok(valu
 | `isOk()`, `isErr()` | Whether it worked |
 | `unwrap()` | The value, or a panic |
 
-`raises E -> T` and `-> Result<T, E>` are the same type, so either kind of function can call the other.
+`(T, error<E>)` and `Result<T, E>` are the same type, so either kind of function can call the other.
 
-In a function that raises, and in a `try` block, a call whose error you neither handle nor pass on is a compile error. Write `let _ = save()` to ignore it on purpose.
+A call whose error you neither handle nor pass on is a compile error. Write `let _ = save()` to ignore it on purpose.
 
 ## Next
 
 - [`result`](/packages/result): every method of `Result`
-- [`error`](/packages/error): the `Error` trait, and `AnyError` for any error at all
+- [`error`](/packages/error): the `Error` trait, and `AnyError`, which a plain `error` is

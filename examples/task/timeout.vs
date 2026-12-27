@@ -12,9 +12,10 @@ async func slow() -> &static string {
 }
 
 async func main() {
-    try {
-        println("{}", task.timeout(Duration.fromMillis(100), slow()).await?)
-    } except {
+    let (text, err) = task.timeout(Duration.fromMillis(100), slow()).await
+    if err != nil {
         println("timed out after 100ms")
+        return
     }
+    println("{text}")
 }

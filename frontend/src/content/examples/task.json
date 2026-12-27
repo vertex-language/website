@@ -28,7 +28,7 @@
    "timeout",
    "TimedOut"
   ],
-  "code": "package main\n\nimport \"task\"\nimport \"time\"\nimport { Duration } from \"time\"\n\nasync func slow() -> &static string {\n    time.sleep(Duration.fromSecs(5)).await\n    \"finished\"\n}\n\nasync func main() {\n    try {\n        println(\"{}\", task.timeout(Duration.fromMillis(100), slow()).await?)\n    } except {\n        println(\"timed out after 100ms\")\n    }\n}",
+  "code": "package main\n\nimport \"task\"\nimport \"time\"\nimport { Duration } from \"time\"\n\nasync func slow() -> &static string {\n    time.sleep(Duration.fromSecs(5)).await\n    \"finished\"\n}\n\nasync func main() {\n    let (text, err) = task.timeout(Duration.fromMillis(100), slow()).await\n    if err != nil {\n        println(\"timed out after 100ms\")\n        return\n    }\n    println(\"{text}\")\n}",
   "output": "timed out after 100ms",
   "run": true
  }

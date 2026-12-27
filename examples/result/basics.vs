@@ -2,8 +2,8 @@
 // for: Result, Result.map, Result.mapErr, Result.unwrapOr, Result.andThen
 package main
 
-func parsePort(s: &string) raises string -> uint16 {
-    s.parse().mapErr(func(_) { format("{s:?} isn't a port") })?
+func parsePort(s: &string) -> (uint16, error) {
+    s.parse().mapErr(func(_) { error("{s:?} isn't a port") })?
 }
 
 func main() {
@@ -15,7 +15,7 @@ func main() {
     println("{:?}", doubled)
 
     let checked = parsePort("80").andThen(func(p) {
-        if p < 1024 { Err("needs root".toString()) } else { Ok(p) }
+        if p < 1024 { Err(error("needs root")) } else { Ok(p) }
     })
     println("{:?}", checked)
 }

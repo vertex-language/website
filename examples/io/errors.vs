@@ -6,13 +6,13 @@ import "fs"
 import { ErrorKind } from "io"
 
 func main() {
-    try {
-        let text = fs.readTextBlocking("does-not-exist.txt")?
-        println("found {} bytes", text.len())
-    } except e {
-        match e.kind() {
+    let (text, err) = fs.readTextBlocking("does-not-exist.txt")
+    if err != nil {
+        match err.kind() {
             ErrorKind.NotFound => println("no such file")
-            _ => println("other error: {e}")
+            _ => println("other error: {err}")
         }
+        return
     }
+    println("found {} bytes", text.len())
 }

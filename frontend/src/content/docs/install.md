@@ -49,12 +49,12 @@ less install.sh && sh install.sh
 
 | Setting | Default | What it does |
 | :--- | :--- | :--- |
-| `VERTEX_VERSION` | `latest` | The release tag to install, such as `v0.3.0` |
+| `VERTEX_VERSION` | `latest` | The release tag to install, such as `v0.4.0` |
 | `VERTEX_HOME` | `~/.vertex` | Where to install |
 | `VERTEX_NO_MODIFY_PATH` | unset | Set to `1` to leave your shell profile, or your user `PATH` on Windows, alone |
 
 ```bash
-curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.3.0 sh
+curl -fsSL https://vertex-language.github.io/install.sh | VERTEX_VERSION=v0.4.0 sh
 ```
 
 ## What gets installed

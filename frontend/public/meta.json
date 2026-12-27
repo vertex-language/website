@@ -1,7 +1,7 @@
 {
   "site": "https://vertexlang.org",
   "siteName": "Vertex",
-  "version": "v0.3.0",
+  "version": "v0.4.0",
   "ogImage": "https://vertexlang.org/og-image.png",
   "routes": {
     "/": {
@@ -17,8 +17,8 @@
       ]
     },
     "/download": {
-      "title": "Download Vertex v0.3.0 | Vertex",
-      "description": "Install Vertex v0.3.0 on macOS, Linux or Windows with one command. Includes the vertex CLI, vsc compiler, and standard library.",
+      "title": "Download Vertex v0.4.0 | Vertex",
+      "description": "Install Vertex v0.4.0 on macOS, Linux or Windows with one command. Includes the vertex CLI, vsc compiler, and standard library.",
       "type": "website",
       "priority": "0.9",
       "breadcrumbs": [

@@ -18,6 +18,8 @@ TypeNoBounds ->
     | TraitObjectTypeOneBound
     | TypePath
     | TupleType
+    | FallibleType
+    | ErrorType
     | NeverType
     | RawPointerType
     | ReferenceType
@@ -48,6 +50,16 @@ TupleType ->
       `(` `)`
     | `(` ( Type `,` )+ Type? `)`
 ```
+
+*Types that can be an error*
+
+```grammar
+FallibleType -> `(` ( Type `,` )+ ErrorType `,`? `)`
+
+ErrorType -> `error` ( `<` Type `>` )?
+```
+
+- `FallibleType` and `ErrorType`: `(T, error<E>)` is `Result<T, E>`, and `(A, B, error<E>)` is `Result<(A, B), E>`. A plain `error` is the type `AnyError`. `error` goes last: anywhere else among the types it is an error. As a function's return type, `error<E>` is `Result<(), E>`; elsewhere only a plain `error` is a type on its own.
 
 ### Array types
 
@@ -81,7 +93,7 @@ RawPointerType -> `*` ( `mut` | `const` ) TypeNoBounds
 BareFunctionType ->
     ForLifetimes? FunctionTypeQualifiers `func`
        `(` FunctionParametersMaybeNamedVariadic? `)`
-       RaisesClause? BareFunctionReturnType?
+       BareFunctionReturnType?
 
 FunctionTypeQualifiers ->
       `unsafe` (`extern` Abi?)?
@@ -89,7 +101,7 @@ FunctionTypeQualifiers ->
 
 FunctionValueType ->
     ForLifetimes? `func` `(` MaybeNamedFunctionParameters? `)`
-        RaisesClause? BareFunctionReturnType?
+        BareFunctionReturnType?
 
 BareFunctionReturnType -> `->` TypeNoBounds
 

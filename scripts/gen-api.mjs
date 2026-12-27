@@ -269,7 +269,7 @@ function parseFile(text, pkg) {
         sig += (sig ? '\n' : '') + piece.replace(/\s+$/, '')
         if (done) break
         const next = (lines[j + 1] ?? '').trim()
-        if (parens === 0 && !/^(->|raises\b|where|\+|,|\))/.test(next)) break
+        if (parens === 0 && !/^(->|where|\+|,|\))/.test(next)) break
       }
       return sig
         .split('\n')
@@ -548,10 +548,10 @@ for (const { name, dir } of modules) {
   const entriesFor = bindings.has(name) ? bindingEntries : moduleEntries
   const src = fs.existsSync(path.join(dir, 'src')) ? path.join(dir, 'src') : dir
   const roots = [src]
-  // Subpackages (crypto/x509, http/…): folders under the module that hold .vs files, outside examples and tests.
+  // Subpackages (crypto/x509, http/…): folders under the module that hold .vs files, outside examples, tests and benches.
   const walk = (d, rel) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (!e.isDirectory() || ['examples', 'tests', 'target', '.git', 'testdata'].includes(e.name)) continue
+      if (!e.isDirectory() || ['examples', 'tests', 'benches', 'target', '.git', 'testdata'].includes(e.name)) continue
       const full = path.join(d, e.name)
       const sub = rel ? `${rel}/${e.name}` : e.name
       if (vsFiles(full).length) {

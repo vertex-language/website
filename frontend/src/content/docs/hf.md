@@ -19,7 +19,7 @@ package main
 
 import "hf"
 
-async func main() raises hf.Error {
+async func main() -> error {
     let hub = hf.Client.new()
     let repo = hub.model("openai-community/gpt2")?
 

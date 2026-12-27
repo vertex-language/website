@@ -24,7 +24,7 @@ kernel func sums(xs: &[float32], out: &mut [float32]) {
     }
 }
 
-func main() raises gpu.Error {
+func main() -> error {
     let xs: Vec<float32> = vec[1.0; 1024]
     var out: Vec<float32> = vec[0.0; 4]
     sums.launchBlocking(xs.len(), (&xs, &mut out))?

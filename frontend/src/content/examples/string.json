@@ -18,7 +18,7 @@
    "String.fromUtf8",
    "ToString"
   ],
-  "code": "package main\n\nfunc main() {\n    let bytes = vec[104, 105]\n    try {\n        let text = string.fromUtf8(bytes)?\n        println(\"decoded {text:?}\")\n    } except e {\n        println(\"not UTF-8: {e}\")\n    }\n    let n = 42.toString()\n    println(\"{n} has {} digits\", n.len())\n}",
+  "code": "package main\n\nfunc main() {\n    let bytes = vec[104, 105]\n    let (text, err) = string.fromUtf8(bytes)\n    if err != nil {\n        println(\"not UTF-8: {err}\")\n    } else {\n        println(\"decoded {text:?}\")\n    }\n    let n = 42.toString()\n    println(\"{n} has {} digits\", n.len())\n}",
   "output": "decoded \"hi\"\n42 has 2 digits",
   "run": true
  }

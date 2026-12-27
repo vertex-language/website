@@ -3,11 +3,10 @@
 package main
 
 import "fs"
-import "io"
 import { File } from "fs"
 import { BlockingWriter } from "io"
 
-func main() raises io.Error {
+func main() -> error {
     var log = File.createBlocking("app.log")?
     log.writeAllBlocking(b"started\n")?
 

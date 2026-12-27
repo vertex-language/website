@@ -15,9 +15,9 @@ async func work() {
     }
 }
 
-async func main() {
+async func main() -> error {
     let worker = task.spawn(work())
-    signal.ctrlC().await
+    signal.ctrlC().await?
     println("stopping")
     worker.cancel()
 }

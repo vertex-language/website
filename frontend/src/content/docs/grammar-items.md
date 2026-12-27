@@ -135,16 +135,11 @@ FunctionParam -> OuterAttribute* ( FunctionParamPattern | `...` )
 FunctionParamPattern -> PatternNoTopAlt `:` ( Type | `...` )
 
 FunctionReturnType -> `->` Type
-
-RaisesClause -> `raises` ErrorType
-
-ErrorType -> TypeNoBounds _except one that ends in a function type_
 ```
 
 - `[^extern-safe]`: The `safe` function qualifier is only allowed semantically within `extern` blocks.
-- `[^kernel]`: `kernel func f` is `@kernel func f`, a GPU kernel. It is allowed only on a top-level function without a `Receiver` or a `RaisesClause`, and not one that returns a `Result`.
+- `[^kernel]`: `kernel func f` is `@kernel func f`, a GPU kernel. It is allowed only on a top-level function without a `Receiver`, and not one that returns an `error` or a `Result`.
 
-- `RaisesClause` and `ErrorType`: `func f() raises E -> T` is `func f() -> Result<T, E>`, and the body's value is wrapped in `Ok`; without `-> T`, `T` is `()`. The clause belongs to the parameter list right before it. A function type as the error type needs parentheses, `raises (func(int)) -> T`, because the `->` could belong to either.
 - `Receiver`: `func (t: &Task) isOpen()`. `var` makes it a mutable binding, as on any parameter: `func (var t: Task) bumped()`.
 
 ### Type aliases

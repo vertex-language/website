@@ -2,12 +2,11 @@
 // for: PrivateKey.sharedSecret, PrivateKey.generate
 package main
 
-import "crypto"
 import { Sha256, X25519MlKem768 } from "crypto"
 import x25519 from "crypto/x25519"
 import hybrid from "crypto/hybrid"
 
-func main() raises crypto.Error {
+func main() -> error {
     let alice = x25519.PrivateKey.generate()
     let bob = x25519.PrivateKey.generate()
     let aliceSecret = alice.sharedSecret(&bob.publicKey())?

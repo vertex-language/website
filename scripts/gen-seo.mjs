@@ -23,7 +23,7 @@ const SITE = (siteIdx >= 0 ? args[siteIdx + 1] : process.env.SITE_URL || 'https:
 
 // Extract release version from release.ts
 const releaseSrc = fs.readFileSync(path.join(contentDir, 'release.ts'), 'utf8')
-const releaseVersion = releaseSrc.match(/version:\s*'([^']+)'/)?.[1] ?? 'v0.3.0'
+const releaseVersion = releaseSrc.match(/version:\s*'([^']+)'/)?.[1] ?? 'v0.4.0'
 const today = new Date().toISOString().slice(0, 10)
 
 function stripMarkdown(s) {

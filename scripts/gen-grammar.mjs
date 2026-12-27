@@ -129,7 +129,8 @@ const RUSTY_CLAUSE = [
 ]
 // Where a comparison is part of a sentence worth keeping.
 const REWORDED = [
-  [/^Python's (`try … except`) with blocks, as an expression/, '$1 with blocks, an expression'],
+  [/^Go's `x, err := f\(\)` and (`if err != nil`), as one form/, '`let (x, err) = f()` and $1, as one form'],
+  [/^Go's `nil`, for a failed/, 'Used for a failed'],
   [/^Go's package clause\./, 'The package clause.'],
   [/, unlike Go's built-ins/, ''],
   [/^Go's (`import "fs"`) shorthand \(binding the last path segment as a package\), or TypeScript's (`import)/, '$1, which binds the last path segment as a package, or $2'],
@@ -182,7 +183,7 @@ function clean(body) {
       continue
     }
     if (mode === 'changes') {
-      const m = /^- (Added|Changed|Removed) (.+?)(?: \((?:exceptions? [^)]*|v2 errors)\))?: (.*)$/.exec(line)
+      const m = /^- (Added|Changed|Removed) (.+?)(?: \((?:exceptions? [^)]*|errors)\))?: (.*)$/.exec(line)
       if (m) {
         if (bullet) added.push(bullet)
         bullet = null

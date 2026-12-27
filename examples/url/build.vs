@@ -2,9 +2,9 @@
 // for: Url.joinPath, Url.withQueryParam, Url.resolve
 package main
 
-import { Url, ParseError } from "url"
+import { Url } from "url"
 
-func main() raises ParseError {
+func main() -> error {
     let api = Url.parse("https://api.example.com/v1/")?
     println("{}", api.clone().joinPath("users")?.joinPath("ada/lovelace")?)
     println("{}", api.clone().joinPath("search")?.withQueryParam("q", "café & co"))

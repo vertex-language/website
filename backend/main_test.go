@@ -15,7 +15,7 @@ func TestSEOHeadInjectionAnd404(t *testing.T) {
 	metaJSON := `{
   "site": "https://vertexlang.org",
   "siteName": "Vertex",
-  "version": "v0.3.0",
+  "version": "v0.4.0",
   "ogImage": "https://vertexlang.org/og-image.png",
   "routes": {
     "/": {

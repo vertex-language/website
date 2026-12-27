@@ -51,7 +51,6 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `dyn`
     | `else`
     | `enum`
-    | `except`
     | `extern`
     | `false`
     | `for`
@@ -66,10 +65,9 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `loop`
     | `match`
     | `mut`
+    | `nil`
     | `package`
     | `public`
-    | `raise`
-    | `raises`
     | `ref`
     | `return`
     | `self`
@@ -78,7 +76,6 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
     | `struct`
     | `trait`
     | `true`
-    | `try`
     | `type`
     | `unsafe`
     | `use`
@@ -136,6 +133,7 @@ SHEBANG_NESTED_BLOCK_COMMENT ->
 
 - `BUILTIN_NAMES`: Built-in names. They are reserved and can't be redeclared.
 
+- `error` is a built-in without being reserved, so a method, a field, a variable or a package can have the name: `log.error(…)` is an ordinary call, and `error("…")` always the built-in.
 - `write` and `concat` are built-ins without being reserved, since `write` is a common method name and slices have a `concat` method: `write(f, "…", args)` is the built-in only when its second argument is a string literal, and `concat(…)` only when every argument is a literal.
 
 ### Identifiers

@@ -7,7 +7,7 @@
    "Command.outputBlocking",
    "ExitStatus"
   ],
-  "code": "package main\n\nimport \"io\"\nimport { Command } from \"process\"\n\nfunc main() raises io.Error {\n    let out = Command.new(\"echo\").arg(\"hello from a child process\").outputBlocking()?\n    print(\"{}\", String.fromUtf8(out.stdout).unwrap())\n    println(\"success: {}\", out.status.success())\n}",
+  "code": "package main\n\nimport { Command } from \"process\"\n\nfunc main() -> error {\n    let out = Command.new(\"echo\").arg(\"hello from a child process\").outputBlocking()?\n    print(\"{}\", String.fromUtf8(out.stdout).unwrap())\n    println(\"success: {}\", out.status.success())\n}",
   "output": "hello from a child process\nsuccess: true",
   "run": true
  }

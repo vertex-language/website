@@ -6,7 +6,7 @@
    "BufReader",
    "BufReader.linesBlocking"
   ],
-  "code": "package main\n\nimport \"fs\"\nimport \"io\"\nimport { File } from \"fs\"\nimport { BufReader } from \"io\"\n\nfunc main() raises io.Error {\n    fs.writeTextBlocking(\"log.txt\", \"INFO start\\nWARN disk 91%\\nINFO done\\n\")?\n    let reader = BufReader.new(File.openBlocking(\"log.txt\")?)\n    for line in reader.linesBlocking() {\n        let line = line?\n        if line.startsWith(\"WARN\") {\n            println(\"{line}\")\n        }\n    }\n    fs.removeFileBlocking(\"log.txt\")?\n}",
+  "code": "package main\n\nimport \"fs\"\nimport { File } from \"fs\"\nimport { BufReader } from \"io\"\n\nfunc main() -> error {\n    fs.writeTextBlocking(\"log.txt\", \"INFO start\\nWARN disk 91%\\nINFO done\\n\")?\n    let reader = BufReader.new(File.openBlocking(\"log.txt\")?)\n    for line in reader.linesBlocking() {\n        let line = line?\n        if line.startsWith(\"WARN\") {\n            println(\"{line}\")\n        }\n    }\n    fs.removeFileBlocking(\"log.txt\")?\n}",
   "output": "WARN disk 91%",
   "run": true
  },
@@ -18,7 +18,7 @@
    "ErrorKind",
    "Error.kind"
   ],
-  "code": "package main\n\nimport \"fs\"\nimport { ErrorKind } from \"io\"\n\nfunc main() {\n    try {\n        let text = fs.readTextBlocking(\"does-not-exist.txt\")?\n        println(\"found {} bytes\", text.len())\n    } except e {\n        match e.kind() {\n            ErrorKind.NotFound => println(\"no such file\")\n            _ => println(\"other error: {e}\")\n        }\n    }\n}",
+  "code": "package main\n\nimport \"fs\"\nimport { ErrorKind } from \"io\"\n\nfunc main() {\n    let (text, err) = fs.readTextBlocking(\"does-not-exist.txt\")\n    if err != nil {\n        match err.kind() {\n            ErrorKind.NotFound => println(\"no such file\")\n            _ => println(\"other error: {err}\")\n        }\n        return\n    }\n    println(\"found {} bytes\", text.len())\n}",
   "output": "no such file",
   "run": true
  }

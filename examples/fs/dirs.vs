@@ -3,9 +3,8 @@
 package main
 
 import "fs"
-import "io"
 
-func main() raises io.Error {
+func main() -> error {
     fs.createDirAllBlocking("demo/assets")?
     fs.writeTextBlocking("demo/readme.txt", "hi")?
     var names = vec[]

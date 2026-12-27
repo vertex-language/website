@@ -11,7 +11,7 @@ struct Point {
 }
 
 implement fmt.Display for Point {
-    func fmt(&self, f: &mut fmt.Formatter) raises fmt.Error {
+    func fmt(&self, f: &mut fmt.Formatter) -> error<fmt.Error> {
         write(f, "({}, {})", self.x, self.y)?
     }
 }

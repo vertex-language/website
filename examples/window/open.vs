@@ -3,10 +3,9 @@
 // run: build
 package main
 
-import "window"
 import { Window, WindowOptions, Event, Key, NamedKey, LogicalSize } from "window"
 
-async func main() raises window.Error {
+async func main() -> error {
     let win = Window.open(
         WindowOptions.new()
             .withTitle("Vertex")

@@ -40,7 +40,7 @@ kernel func trace(width: uint, height: uint, light: &mut [float32]) {
     }
 }
 
-func main() raises gpu.Error {
+func main() -> error {
     let (width, height): (uint, uint) = (60, 20)
     var light: Vec<float32> = vec[0.0; width * height]
     trace.launchBlocking(light.len(), (width, height, &mut light))?

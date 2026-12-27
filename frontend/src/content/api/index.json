@@ -36,7 +36,7 @@
     {
      "name": "error",
      "summary": "The Error trait, shared by every error type.",
-     "items": 13
+     "items": 15
     },
     {
      "name": "cmp",
@@ -76,7 +76,7 @@
     {
      "name": "mem",
      "summary": "Sizes, swaps and other low-level memory helpers.",
-     "items": 31
+     "items": 32
     },
     {
      "name": "num",

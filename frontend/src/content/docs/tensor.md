@@ -16,7 +16,7 @@ package main
 import "tensor"
 import { Tensor } from "tensor"
 
-func main() raises tensor.Error {
+func main() -> error {
     let x: Tensor<float32> = tensor.fromSlice(&[1.0, 2.0, 3.0, 4.0, 5.0, 6.0], &[2, 3])
     let w = tensor.ones<float32>(&[3, 2])
     let b = tensor.fromSlice(&[0.5f32, -0.5], &[2])
@@ -40,7 +40,7 @@ Nothing names a backend. Tensors go on `gpu.Device.default()`, so `VERTEX_GPU=cp
 | | |
 | :--- | :--- |
 | Element types | `float32`, `float16`, `bfloat16`, `int32` and `uint32` |
-| Creation | `zeros`, `ones`, `full`, `arange`, `linspace`, `eye` and `fromSlice`; `tryZeros` and `tryUpload` raise an error when memory runs out |
+| Creation | `zeros`, `ones`, `full`, `arange`, `linspace`, `eye` and `fromSlice`; `tryZeros` and `tryUpload` fail with an error when memory runs out |
 | Arithmetic | `+`, `-`, `*` and `/` between tensors with broadcasting, or with a scalar on either side; unary `-`, `maximum`, `minimum`, `clamp` and `abs` |
 | Math | `exp`, `log`, `sqrt`, `rsqrt`, `tanh`, `sigmoid`, `sin`, `cos`, `pow` and `powScalar` |
 | Reductions | `sum`, `max`, `min` and `mean`, over every axis (`..`), one axis, or one axis kept as size 1 with `tensor.keep(axis)` |
@@ -58,7 +58,7 @@ Broadcasting reads the smaller tensor through strides, so it copies nothing. Red
 
 An operation sends its kernel to the GPU and returns without waiting. The GPU runs kernels in order, and the program waits when it reads a tensor. To time something, call `tensor.finishBlocking()` before and after it.
 
-A kernel that fails is reported later: the next read or `finishBlocking()` raises the error, or the next operation panics.
+A kernel that fails is reported later: the next read or `finishBlocking()` returns the error, or the next operation panics.
 
 ## Today's limits
 

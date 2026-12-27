@@ -1,6 +1,6 @@
 # Vertex
 
-> Vertex (v0.3.0) is a general-purpose programming language for AI, cloud, systems and apps. It compiles to fast native code on macOS, Linux and Windows, runs GPU kernels on Metal, CUDA and AMD HIP, checks ownership and borrowing at compile time, and uses Apple Pkl vs.mod / vs.sum for package management.
+> Vertex (v0.4.0) is a general-purpose programming language for AI, cloud, systems and apps. It compiles to fast native code on macOS, Linux and Windows, runs GPU kernels on Metal, CUDA and AMD HIP, checks ownership and borrowing at compile time, and uses Apple Pkl vs.mod / vs.sum for package management.
 
 ## Install
 - macOS / Linux: `curl -fsSL https://vertex-language.github.io/install.sh | sh`

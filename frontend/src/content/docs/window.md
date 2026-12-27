@@ -13,10 +13,9 @@ vertex add window
 ```vertex
 package main
 
-import "window"
 import { Window, WindowOptions, Event, Key, NamedKey, LogicalSize } from "window"
 
-async func main() raises window.Error {
+async func main() -> error {
     let win = Window.open(
         WindowOptions.new()
             .withTitle("Vertex")
@@ -48,6 +47,6 @@ async func main() raises window.Error {
 | macOS | AppKit, through the [`darwin`](/docs/platforms) bindings |
 | Windows | Win32, through the [`windows`](/docs/platforms) bindings |
 
-On other systems `Window.open` raises an `Unsupported` error. `window/testing` provides a headless backend for tests.
+On other systems `Window.open` fails with an `Unsupported` error. `window/testing` provides a headless backend for tests.
 
 See [`window`](/packages/window) for every function and type.

@@ -30,7 +30,7 @@ ExpressionWithoutBlockNoAttrs ->
     | BreakExpression
     | RangeExpression
     | ReturnExpression
-    | RaiseExpression
+    | NilExpression
     | UnderscoreExpression
     | BuiltinExpression
 
@@ -44,7 +44,6 @@ ExpressionWithBlockNoAttrs ->
     | LoopExpression
     | IfExpression
     | MatchExpression
-    | TryExceptExpression
 
 BuiltinExpression ->
       VecExpression
@@ -77,7 +76,7 @@ VecExpression -> `vec` `[` ArrayElements? `]`
 | `\|\|` | left to right       |
 | `..` `..=` | Require parentheses |
 | `=` `+=` `-=` `*=` `/=` `%=` `&=` `\|=` `^=` `<<=` `>>=` | right to left |
-| `return` `break` `raise` function literals  | |
+| `return` `break` function literals  | |
 
 ### Literal expressions
 
@@ -331,7 +330,7 @@ FieldExpression -> Expression `.` IDENTIFIER
 ```grammar
 FunctionLiteral ->
     `async`?
-    `func` `(` ClosureParameters? `)` RaisesClause? ( `->` TypeNoBounds )?
+    `func` `(` ClosureParameters? `)` ( `->` TypeNoBounds )?
     BlockExpression
 
 ClosureParameters -> ClosureParam (`,` ClosureParam)* `,`?
@@ -339,7 +338,7 @@ ClosureParameters -> ClosureParam (`,` ClosureParam)* `,`?
 ClosureParam -> OuterAttribute* PatternNoTopAlt ( `:` Type )?
 ```
 
-- `FunctionLiteral`: `func(t) { t.isOpen() }`. No `move`; a literal that escapes takes ownership of its captures. With `raises E` and no `->`, the success type is inferred.
+- `FunctionLiteral`: `func(t) { t.isOpen() }`. No `move`; a literal that escapes takes ownership of its captures. A literal that can fail says so, as a function does: `func(t) -> error { … }`; `(_, error)` leaves the value's type to be inferred.
 
 ### Loop expressions
 
@@ -495,17 +494,6 @@ MatchGuardScrutinee -> Expression _except [ExcludedMatchConditions]_
 
 - `MatchArmWithBody`: One arm and its body.
 
-### Try expressions
-
-*`try … except` expressions*
-
-```grammar
-TryExceptExpression ->
-    `try` RaisesClause? BlockExpression `except` IDENTIFIER? BlockExpression
-```
-
-- `TryExceptExpression`: `try … except` with blocks, an expression like `if … else`. A `?` or `raise` in the first block goes to the second, which can name the error. There is exactly one `except` and it catches every error; a `PascalCase` name in it is an error, since it would look like a filter. With a `RaisesClause`, errors convert to its type with `From`; without one they must all have the same type.
-
 ### Return expressions
 
 *`return` expressions*
@@ -514,15 +502,11 @@ TryExceptExpression ->
 ReturnExpression -> `return` Expression?
 ```
 
-### Raise expressions
-
-*`raise` expressions*
-
 ```grammar
-RaiseExpression -> `raise` Expression
+NilExpression -> `nil`
 ```
 
-- `RaiseExpression`: `raise e` is `Err(e)?`, of type `never`.
+- `NilExpression`: Used for a failed `return (nil, err)` and in an [ErrorCheck](/docs/grammar-statements#statements). It has no type and is an error anywhere else.
 
 ### Await expressions
 

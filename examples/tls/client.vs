@@ -7,7 +7,7 @@ import "env"
 import "tls"
 import { Reader, Writer } from "io"
 
-async func main() raises tls.Error {
+async func main() -> error {
     let args = env.args()
     let addr = if args.len() > 1 { args[1].clone() } else { "example.com:443".toString() }
     let host = match addr.rfind(":") {
@@ -25,15 +25,15 @@ async func main() raises tls.Error {
     println("  certificate:  {} (issued by {})", leaf.subject(), leaf.issuer())
 
     let request = format("GET / HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\nUser-Agent: vertex-tls\r\n\r\n")
-    try { stream.writeAll(request.asBytes()).await? } except e {
-        println("write failed: {e}")
+    let err = stream.writeAll(request.asBytes()).await
+    if err != nil {
+        println("write failed: {err}")
         return
     }
     var body: Vec<uint8> = Vec.new()
-    try {
-        let _ = stream.readToEnd(&mut body).await?
-    } except e {
-        println("(read ended: {e})")
+    let (_, err) = stream.readToEnd(&mut body).await
+    if err != nil {
+        println("(read ended: {err})")
     }
     let text = string.fromUtf8Lossy(body.asSlice()).intoOwned()
     match text.find("\r\n") {

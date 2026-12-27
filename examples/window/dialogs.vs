@@ -3,11 +3,10 @@
 // run: build
 package main
 
-import "window"
 import "window/clipboard"
 import { FileDialog, MessageDialog, MessageLevel, MessageButtons } from "window/dialog"
 
-async func main() raises window.Error {
+async func main() -> error {
     let path = FileDialog.new()
         .withTitle("Open Project")
         .withFilter("Vertex", &["vs"])

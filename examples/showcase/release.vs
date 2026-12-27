@@ -1,12 +1,11 @@
 // title: Sign a release with a post-quantum signature
 package main
 
-import "crypto"
 import mldsa from "crypto/mldsa"
 import { Blake3 } from "crypto"
 import { MlDsa65 } from "crypto/mldsa"
 
-func main() raises crypto.Error {
+func main() -> error {
     let release = "vertex-darwin-aarch64.tar.gz: 5964854 bytes".asBytes()
     let digest = Blake3.hash(release)
 
@@ -20,10 +19,8 @@ func main() raises crypto.Error {
     println("verified   ok")
 
     let tampered = Blake3.hash("vertex-darwin-aarch64.tar.gz: 5964855 bytes".asBytes())
-    try {
-        publicKey.verify(tampered.asBytes(), "vertex release".asBytes(), &signature)?
-        println("tampered   accepted?!")
-    } except e {
-        println("tampered   rejected: {}", e.message())
+    let err = publicKey.verify(tampered.asBytes(), "vertex release".asBytes(), &signature)
+    if err != nil {
+        println("tampered   rejected: {}", err.message())
     }
 }

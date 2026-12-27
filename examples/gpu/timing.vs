@@ -11,7 +11,7 @@ kernel func square(xs: &mut [float32]) {
     }
 }
 
-func main() raises gpu.Error {
+func main() -> error {
     let dev = gpu.Device.default()?
     let queue = dev.queue()?
     var xs = dev.zeros<float32>(1 << 20)?

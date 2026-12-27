@@ -13,7 +13,7 @@ vertex add websocket
 A session is an `async func` that takes the `WebSocket`. `recv()` returns the next whole message, and `None` once the client closes. Pings, pongs, fragments and the close handshake are handled for you.
 
 ```vertex
-async func echo(var ws: WebSocket) raises websocket.Error {
+async func echo(var ws: WebSocket) -> error<websocket.Error> {
     // Ends when the client closes.
     while let Some(msg) = ws.recv().await? {
         ws.send(msg).await?

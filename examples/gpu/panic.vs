@@ -11,10 +11,10 @@ kernel func shift(xs: &mut [float32]) {
 
 func main() {
     var xs: Vec<float32> = vec[1.0; 4]
-    try {
-        shift.launchBlocking(xs.len(), (&mut xs,))?
-        println("ok")
-    } except e {
-        println("error: {e}")
+    let err = shift.launchBlocking(xs.len(), (&mut xs,))
+    if err != nil {
+        println("error: {err}")
+        return
     }
+    println("ok")
 }

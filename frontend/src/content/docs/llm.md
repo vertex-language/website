@@ -15,7 +15,7 @@ package main
 
 import "llm"
 
-func main() raises llm.Error {
+func main() -> error {
     // Downloads 1.2 GB the first time.
     let model = llm.openBlocking("qwen3:0.6b")?
     let reply = model.generateBlocking("Why is the sky blue?")?
@@ -35,7 +35,7 @@ package main
 import "llm"
 import { Event, GenerateOptions } from "llm"
 
-func main() raises llm.Error {
+func main() -> error {
     let model = llm.openBlocking("qwen3:0.6b")?
     var chat = model.newChat()?.withSystem("Answer in one sentence.")
     let opts = GenerateOptions.new().withTemperature(0.6).withMaxTokens(500)

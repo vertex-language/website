@@ -88,8 +88,9 @@ export function Download() {
 
       <section className="container download-section">
         <aside className="notice">
-          <strong>New in {release.version}:</strong> a function says what it <code>raises</code>, <code>raise</code> fails with an
-          error, and <code>try … except</code> handles it. <Link to="/docs/errors">Read how errors work</Link>.
+          <strong>New in {release.version}:</strong> a function that can fail returns <code>(T, error)</code>, and{' '}
+          <code>if err != nil</code> handles it. <code>raises</code>, <code>raise</code> and <code>try … except</code> are gone, so
+          code for 0.3 must change. <Link to="/docs/errors">Read how errors work</Link>.
         </aside>
       </section>
 

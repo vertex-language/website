@@ -4,11 +4,11 @@ package main
 
 func main() {
     let bytes = vec[104, 105]
-    try {
-        let text = string.fromUtf8(bytes)?
+    let (text, err) = string.fromUtf8(bytes)
+    if err != nil {
+        println("not UTF-8: {err}")
+    } else {
         println("decoded {text:?}")
-    } except e {
-        println("not UTF-8: {e}")
     }
     let n = 42.toString()
     println("{n} has {} digits", n.len())

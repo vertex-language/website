@@ -20,23 +20,24 @@ implement From<ParseIntError> for ConfigError {
     func from(e: ParseIntError) -> Self { ConfigError.Parse(e) }
 }
 
-func readPort(path: &string) raises ConfigError -> uint16 {
+func readPort(path: &string) -> (uint16, error<ConfigError>) {
     let text = fs.readTextBlocking(path)?
     text.trim().parse<uint16>()?
 }
 
-func main() raises io.Error {
+func main() -> error {
     fs.writeTextBlocking("good.txt", "8080")?
     fs.writeTextBlocking("bad.txt", "eighty")?
 
     for path in ["good.txt", "bad.txt", "missing.txt"] {
-        try {
-            println("{path}: port {}", readPort(path)?)
-        } except e {
-            match e {
+        let (port, err) = readPort(path)
+        if err != nil {
+            match err {
                 ConfigError.Io(_) => println("{path}: can't read it")
                 ConfigError.Parse(e) => println("{path}: {e}")
             }
+            continue
         }
+        println("{path}: port {port}")
     }
 }

@@ -16,7 +16,7 @@ vertex add safetensors
 import "safetensors"
 import { Checkpoint } from "safetensors"
 
-func inspect(path: &string) raises safetensors.Error {
+func inspect(path: &string) -> error<safetensors.Error> {
     let ckpt = Checkpoint.openBlocking(path)?
     println("loaded {} tensors across {} shard(s)", ckpt.len(), ckpt.shardCount())
 

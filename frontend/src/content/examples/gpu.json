@@ -8,7 +8,7 @@
    "Buffer",
    "Buffer.download"
   ],
-  "code": "package main\n\nimport \"gpu\"\n\nkernel func scale(k: float32, xs: &mut [float32]) {\n    let i = gpu.index()\n    if i < xs.len() {\n        xs[i] *= k\n    }\n}\n\nasync func main() raises gpu.Error {\n    let dev = gpu.Device.default()?\n    println(\"{} ({})\", dev.name(), dev.backend())\n\n    var xs = dev.upload(&[1.0, 2.0, 3.0, 4.0])?\n    scale.on(&dev).launch(xs.len(), (3.0, &mut xs)).await?\n    scale.on(&dev).launch(xs.len(), (0.5, &mut xs)).await?\n    println(\"{:?}\", xs.download().await?) // [1.5, 3.0, 4.5, 6.0]\n}",
+  "code": "package main\n\nimport \"gpu\"\n\nkernel func scale(k: float32, xs: &mut [float32]) {\n    let i = gpu.index()\n    if i < xs.len() {\n        xs[i] *= k\n    }\n}\n\nasync func main() -> error {\n    let dev = gpu.Device.default()?\n    println(\"{} ({})\", dev.name(), dev.backend())\n\n    var xs = dev.upload(&[1.0, 2.0, 3.0, 4.0])?\n    scale.on(&dev).launch(xs.len(), (3.0, &mut xs)).await?\n    scale.on(&dev).launch(xs.len(), (0.5, &mut xs)).await?\n    println(\"{:?}\", xs.download().await?) // [1.5, 3.0, 4.5, 6.0]\n}",
   "output": "Apple M1 (Metal)\n[1.5, 3.0, 4.5, 6.0]",
   "run": true
  },
@@ -20,7 +20,7 @@
    "localIndex",
    "groupId"
   ],
-  "code": "package main\n\nimport \"gpu\"\n\n@groupSize(256)\nkernel func sums(xs: &[float32], out: &mut [float32]) {\n    group var part: [float32; 256]\n    let i = gpu.index()\n    let t = gpu.localIndex()\n    part[t] = if i < xs.len() { xs[i] } else { 0.0 }\n    gpu.barrier()\n    var step: uint = 128\n    while step > 0 {\n        if t < step {\n            part[t] += part[t + step]\n        }\n        gpu.barrier()\n        step /= 2\n    }\n    if t == 0 {\n        out[gpu.groupId().x as uint] = part[0]\n    }\n}\n\nfunc main() raises gpu.Error {\n    let xs: Vec<float32> = vec[1.0; 1024]\n    var out: Vec<float32> = vec[0.0; 4]\n    sums.launchBlocking(xs.len(), (&xs, &mut out))?\n    println(\"{:?}\", out) // [256.0, 256.0, 256.0, 256.0]\n}",
+  "code": "package main\n\nimport \"gpu\"\n\n@groupSize(256)\nkernel func sums(xs: &[float32], out: &mut [float32]) {\n    group var part: [float32; 256]\n    let i = gpu.index()\n    let t = gpu.localIndex()\n    part[t] = if i < xs.len() { xs[i] } else { 0.0 }\n    gpu.barrier()\n    var step: uint = 128\n    while step > 0 {\n        if t < step {\n            part[t] += part[t + step]\n        }\n        gpu.barrier()\n        step /= 2\n    }\n    if t == 0 {\n        out[gpu.groupId().x as uint] = part[0]\n    }\n}\n\nfunc main() -> error {\n    let xs: Vec<float32> = vec[1.0; 1024]\n    var out: Vec<float32> = vec[0.0; 4]\n    sums.launchBlocking(xs.len(), (&xs, &mut out))?\n    println(\"{:?}\", out) // [256.0, 256.0, 256.0, 256.0]\n}",
   "output": "[256.0, 256.0, 256.0, 256.0]",
   "run": true
  },
@@ -30,7 +30,7 @@
   "for": [
    "Error"
   ],
-  "code": "package main\n\nimport \"gpu\"\n\nkernel func shift(xs: &mut [float32]) {\n    let i = gpu.index()\n    xs[i + 1] = xs[i] // the last thread reads past the end\n}\n\nfunc main() {\n    var xs: Vec<float32> = vec[1.0; 4]\n    try {\n        shift.launchBlocking(xs.len(), (&mut xs,))?\n        println(\"ok\")\n    } except e {\n        println(\"error: {e}\")\n    }\n}",
+  "code": "package main\n\nimport \"gpu\"\n\nkernel func shift(xs: &mut [float32]) {\n    let i = gpu.index()\n    xs[i + 1] = xs[i] // the last thread reads past the end\n}\n\nfunc main() {\n    var xs: Vec<float32> = vec[1.0; 4]\n    let err = shift.launchBlocking(xs.len(), (&mut xs,))\n    if err != nil {\n        println(\"error: {err}\")\n        return\n    }\n    println(\"ok\")\n}",
   "output": "error: kernel `shift` panicked at main.vs:7:5 (thread (3, 0, 0)): index out of bounds",
   "run": true
  },
@@ -40,7 +40,7 @@
   "for": [
    "Device.default"
   ],
-  "code": "package main\n\nimport \"gpu\"\n\nkernel func saxpy(a: float32, x: &[float32], y: &mut [float32]) {\n    let i = gpu.index()\n    if i < y.len() {\n        y[i] = a * x[i] + y[i]\n    }\n}\n\nfunc main() raises gpu.Error {\n    let x: Vec<float32> = vec[1.0; 1_000_000]\n    var y: Vec<float32> = vec[2.0; 1_000_000]\n    saxpy.launchBlocking(y.len(), (2.0, &x, &mut y))?\n    println(\"{}\", y[0]) // 4\n}",
+  "code": "package main\n\nimport \"gpu\"\n\nkernel func saxpy(a: float32, x: &[float32], y: &mut [float32]) {\n    let i = gpu.index()\n    if i < y.len() {\n        y[i] = a * x[i] + y[i]\n    }\n}\n\nfunc main() -> error {\n    let x: Vec<float32> = vec[1.0; 1_000_000]\n    var y: Vec<float32> = vec[2.0; 1_000_000]\n    saxpy.launchBlocking(y.len(), (2.0, &x, &mut y))?\n    println(\"{}\", y[0]) // 4\n}",
   "output": "4",
   "run": true
  },
@@ -53,8 +53,8 @@
    "Queue.record",
    "Event.elapsedSince"
   ],
-  "code": "package main\n\nimport \"gpu\"\n\nkernel func square(xs: &mut [float32]) {\n    let i = gpu.index()\n    if i < xs.len() {\n        xs[i] = xs[i] * xs[i]\n    }\n}\n\nfunc main() raises gpu.Error {\n    let dev = gpu.Device.default()?\n    let queue = dev.queue()?\n    var xs = dev.zeros<float32>(1 << 20)?\n    let start = queue.record()?\n    square.on(&queue).launchBlocking(xs.len(), (&mut xs,))?\n    let end = queue.record()?\n    end.wait()?\n    let took = end.elapsedSince(&start)?\n    println(\"squared {} floats in {:?}\", xs.len(), took)\n}",
-  "output": "squared 1048576 floats in 35.408749ms",
+  "code": "package main\n\nimport \"gpu\"\n\nkernel func square(xs: &mut [float32]) {\n    let i = gpu.index()\n    if i < xs.len() {\n        xs[i] = xs[i] * xs[i]\n    }\n}\n\nfunc main() -> error {\n    let dev = gpu.Device.default()?\n    let queue = dev.queue()?\n    var xs = dev.zeros<float32>(1 << 20)?\n    let start = queue.record()?\n    square.on(&queue).launchBlocking(xs.len(), (&mut xs,))?\n    let end = queue.record()?\n    end.wait()?\n    let took = end.elapsedSince(&start)?\n    println(\"squared {} floats in {:?}\", xs.len(), took)\n}",
+  "output": "squared 1048576 floats in 3.135583ms",
   "run": true
  }
 ]

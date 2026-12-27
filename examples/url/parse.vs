@@ -2,9 +2,9 @@
 // for: Url, Url.parse, Url.queryParam, Url.portOrDefault
 package main
 
-import { Url, ParseError } from "url"
+import { Url } from "url"
 
-func main() raises ParseError {
+func main() -> error {
     let url = Url.parse("HTTPS://user:pw@Example.COM:443/a/./b/../c%20d?q=caf%C3%A9+au+lait#top")?
     println("{}", url)
     println("scheme:   {}", url.scheme())
